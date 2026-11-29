@@ -636,8 +636,8 @@ export const getEventJson = async (req, res)=>{
         return res.status(400).json({success:false,message:"wrong api request"})
     };
 
-    if (authorizationLevel === -1){
-        console.log("Authorization failed. Temp user access required");
+    if (authorizationLevel !== 1 && authorizationLevel !== 2 && authorizationLevel !== 3){
+        console.log("Authorization failed. Temp user tried eventData access");
         return res.status(403).json({message: "Authorization failed"});
     };
     const client = await pool.connect();

@@ -177,3 +177,29 @@ export const requireModuleInSlot = async (req, res, next) => {
         next(error);
     }
 }
+
+export const requireOwnOrganization = async (req, res, next) => {
+    const organizationID = req.params.organizationID;
+    const userOrganizationID = req.user?.organizationID;
+
+    if (!organizationID || !userOrganizationID) {
+        return res.status(400).json({ message: "Missing organization" });
+    }
+
+    try {
+        const result = await pool.query(
+            `SELECT 1 FROM organizations
+             WHERE organization_id = $1 AND organization_id = $2`,
+            [organizationID, userOrganizationID]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ message: "Organization not found" });
+        }
+
+        next();
+    } catch (error) {
+        next(error);
+    }
+};
+
