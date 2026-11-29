@@ -343,14 +343,13 @@ function bindSlotCreation() {
         }
         
         
-        const response = await fetch(apiURL + "/api/v1/events/create/event/slot", {
+        const response = await fetch(apiURL + "/api/v1/events/create/" + eventID + "/slot", {
             method: "POST",
             credentials: "include",
             headers:{"Content-Type": "application/json"},
             body: JSON.stringify({
                 endDate: slotDay + "T" + slotEndTime,
                 startDate: slotDay + "T" + slotStartTime,
-                eventID: eventID
             })
         });
         const responseJson = await response.json()
@@ -396,8 +395,6 @@ function bindSlotSaving() {
                 credentials: "include",
                 headers:{"Content-Type": "application/json"},
                 body: JSON.stringify({
-                    slotID: selectedSlotUUID,
-                    eventId: eventID,
                     startTime: startTime,
                     endTime: endTime
                 })
@@ -435,7 +432,7 @@ function bindSlotSaving() {
                 const moduleID = moduleElement.id;
 
                 const response = await fetch(
-                    apiURL + "/api/v1/events/update/event/slot/module",
+                    apiURL + "/api/v1/events/update/" + eventID + "/" + selectedSlotUUID + "/" + moduleID,
                     {
                         method: "PATCH",
                         credentials: "include",
@@ -443,11 +440,9 @@ function bindSlotSaving() {
                             "Content-Type": "application/json"
                         },
                         body: JSON.stringify({
-                            slotID: selectedSlotUUID,
                             locationInfo:locationInfo,
                             generalInfo: moduleInfo,
                             moduleName:moduleName,
-                            moduleID:moduleID,
                             capacity:capacity,
                             isEntangled:isEntangled
                         })
@@ -1118,7 +1113,8 @@ function copyUserListFromSlotLogic (){
     for (const button of copyUserListButtons){
         button.addEventListener("click", async () => {
             const moduleID = button.parentElement.parentElement.id;
-            const response = await fetch(apiURL + "/api/v1/users/assigned/" + eventID + "/" + moduleID, {
+            const slotID = SlotAndModuleEditPanel.dataset.idOfSelectedSlot;
+            const response = await fetch(apiURL + "/api/v1/users/assigned/" + eventID + "/" + slotID + "/" + moduleID, {
                 method: "GET",
                 credentials: "include"
             }); 
@@ -1312,12 +1308,11 @@ function addSlotEditingPanelLogic() {
         addModuleButton.onclick = async () => {
             const selectedSlotUUID = SlotAndModuleEditPanel.dataset.idOfSelectedSlot;
             // Create a new module on the server
-            const response = await fetch(apiURL + "/api/v1/events/create/event/slot/module", {
+            const response = await fetch(apiURL + "/api/v1/events/create/" + eventID + "/" + selectedSlotUUID + "/module", {
                 method: "POST",
                 credentials: "include",
                 headers:{"Content-Type": "application/json"},
                 body: JSON.stringify({
-                    slotID: selectedSlotUUID,
                     locationInfo: "",
                     generalInfo: "",
                     moduleName: "",

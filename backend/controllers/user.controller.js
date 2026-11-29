@@ -309,7 +309,7 @@ export const getEventUsers = async (req, res) => {
 export const savePref = async (req,res) => { //saves the user preference to database using a list of json objects called userPref which contains pref value and module id
     const {userId} = req.user;
     let {userPref} = req.body;
-    const eventID = req.params.eventID;
+    const {eventID} = req.params;
     let moduleIDs = [];
     let preferenceValues = [];
     if (!Array.isArray(userPref)) {
@@ -384,6 +384,8 @@ export const savePref = async (req,res) => { //saves the user preference to data
 }
 
 export const getAssignedUsers = async (req, res) => {
+    const eventID = req.params.eventID;
+    const slotID = req.params.slotID;
     const moduleID = req.params.moduleID;
     const client = await pool.connect();
 
@@ -393,8 +395,12 @@ export const getAssignedUsers = async (req, res) => {
             FROM assignments a
             JOIN users u
                 ON u.user_id = a.user_id
+            JOIN modules m
+                ON m.module_id = a.module_id
             WHERE a.module_id = $1
-        `, [moduleID]);
+                AND m.slot_id = $2
+                AND a.event_id = $3
+        `, [moduleID, slotID, eventID]);
         
         const users = userResult.rows.map(row => row.name)
 

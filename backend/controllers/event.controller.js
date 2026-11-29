@@ -34,7 +34,7 @@ export const newSlot = async (req, res) => {
         //adding new slot to slots table
         const startDate = req.body.startDate;
         const endDate = req.body.endDate;
-        const eventID = req.body.eventID;
+        const eventID = req.params.eventID;
 
         const result = await client.query(`INSERT INTO 
             slots (event_id, start_time, end_time) 
@@ -61,7 +61,7 @@ export const newModule = async (req, res) => {
     try{
         // User data is already validated and attached by middleware
         //adding new module to modules table
-        const slotID = req.body.slotID;
+        const slotID = req.params.slotID;
         const locationInfo = req.body.locationInfo;
         const generalInfo = req.body.generalInfo;
         const moduleName = req.body.moduleName;
@@ -173,11 +173,11 @@ export const updateModule = async (req,res) =>{
     const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
-        const slotID = req.body.slotID;
+        const slotID = req.params.slotID;
         const locationInfo = req.body.locationInfo;
         const generalInfo = req.body.generalInfo;
         const moduleName = req.body.moduleName;
-        const moduleID = req.body.moduleID;
+        const moduleID = req.params.moduleID;
         let capacity = req.body.capacity;
         const isEntangled = req.body.isEntangled;
         if (!slotID || !moduleID){
@@ -325,21 +325,105 @@ export const disableUserChoiceInSlot = async (req,res) =>{
 };
 
 export const changeSlotAssignments = async (req,res) => {
-    const moduleIDs = req.body.moduleIDs;
-    const newAssignments = req.body.assignments;
-    const eventID = req.params.eventID;
+    const { moduleIDs, assignments } = req.body ?? {};
+    const { eventID, slotID } = req.params;
+    const organizationID = req.user.organizationID;
+
+    if (!Array.isArray(moduleIDs) || moduleIDs.length === 0 ||
+        !Array.isArray(assignments)) {
+        return res.status(400).json({
+            success: false,
+            message: "moduleIDs and assignments must be arrays, and moduleIDs cannot be empty"
+        });
+    }
+
+    if (moduleIDs.some(id => typeof id !== "string") ||
+        new Set(moduleIDs).size !== moduleIDs.length ||
+        assignments.some(assignment =>
+            !assignment || typeof assignment.moduleID !== "string" ||
+            typeof assignment.userID !== "string"
+        )) {
+        return res.status(400).json({ success: false, message: "Invalid or duplicate assignment IDs" });
+    }
+
+    const assignmentModuleIDs = assignments.map(assignment => assignment.moduleID);
+    const assignmentUserIDs = assignments.map(assignment => assignment.userID);
+    const moduleIDSet = new Set(moduleIDs);
+
+    if (assignmentModuleIDs.some(moduleID => !moduleIDSet.has(moduleID)) ||
+        new Set(assignmentUserIDs).size !== assignmentUserIDs.length) {
+        return res.status(400).json({
+            success: false,
+            message: "Assignments must use the selected modules and each user can only be assigned once per slot"
+        });
+    }
+
     const client = await pool.connect();
-    try{
+    let transactionStarted = false;
+    try {
         await client.query("BEGIN");
+        transactionStarted = true;
+
+        const moduleResult = await client.query(`
+            SELECT module_id, capacity
+            FROM modules
+            WHERE slot_id = $1
+              AND module_id = ANY($2::uuid[])
+            FOR UPDATE
+        `, [slotID, moduleIDs]);
+
+        if (moduleResult.rowCount !== moduleIDs.length) {
+            await client.query("ROLLBACK");
+            transactionStarted = false;
+            return res.status(400).json({ success: false, message: "Every selected module must belong to this slot" });
+        }
+
+        const moduleByID = new Map(moduleResult.rows.map(module => [module.module_id, module]));
+        if (assignments.some(assignment => !moduleByID.has(assignment.moduleID))) {
+            await client.query("ROLLBACK");
+            transactionStarted = false;
+            return res.status(400).json({ success: false, message: "Every assignment must use a module in this slot" });
+        }
+
+        if (assignmentUserIDs.length > 0) {
+            const userResult = await client.query(`
+                SELECT DISTINCT u.user_id
+                FROM users u
+                JOIN users_in_events uie ON uie.user_id = u.user_id
+                WHERE uie.event_id = $1
+                  AND u.organization_id = $2
+                  AND u.authorization_level = 1
+                  AND u.user_id = ANY($3::uuid[])
+            `, [eventID, organizationID, assignmentUserIDs]);
+
+            if (userResult.rowCount !== new Set(assignmentUserIDs).size) {
+                await client.query("ROLLBACK");
+                transactionStarted = false;
+                return res.status(400).json({ success: false, message: "Every assigned user must be an attendee in this event" });
+            }
+        }
+
+        const assignedCountByModule = new Map();
+        for (const assignment of assignments) {
+            assignedCountByModule.set(
+                assignment.moduleID,
+                (assignedCountByModule.get(assignment.moduleID) ?? 0) + 1
+            );
+        }
+        for (const [moduleID, assignedCount] of assignedCountByModule) {
+            const capacity = Number(moduleByID.get(moduleID).capacity);
+            if (capacity > 0 && assignedCount > capacity) {
+                await client.query("ROLLBACK");
+                transactionStarted = false;
+                return res.status(400).json({ success: false, message: "An assignment exceeds its module capacity" });
+            }
+        }
 
         await client.query(`
             DELETE FROM assignments
             WHERE event_id = $2
             AND module_id = ANY($1::uuid[])
         `, [moduleIDs, eventID]);
-
-        const assignmentModuleIDs = newAssignments.map(a => a.moduleID);
-        const assignmentUserIDs = newAssignments.map(a => a.userID);
 
         await client.query(`
             INSERT INTO assignments
@@ -356,13 +440,16 @@ export const changeSlotAssignments = async (req,res) => {
             [assignmentModuleIDs,assignmentUserIDs,eventID ]
         );
         await client.query("COMMIT");
+        transactionStarted = false;
         return res.status(200).json({success:true,message:""})
 
-    }catch(error){
-        await client.query("ROLLBACK");
+    } catch(error) {
+        if (transactionStarted) {
+            await client.query("ROLLBACK");
+        }
         console.error(error);
         res.status(500).json({success:false,message:'Database error'});
-    }finally{
+    } finally {
         client.release();
     }
 };
@@ -463,7 +550,7 @@ export const deleteSlot = async (req,res) => {
 };
 
 export const deleteModule = async (req,res) => {
-     const client = await pool.connect();
+    const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
         const moduleID = req.params.moduleID
@@ -495,20 +582,37 @@ export const deleteModule = async (req,res) => {
 
 export const deleteAssignments = async (req,res) => {
     const moduleIDs = req.body.moduleIDs;
+    const eventID = req.params.eventID;
     const client = await pool.connect();
     try{
+        //check moduleIDs
+        const slotIDs = await client.query(`
+            SELECT DISTINCT slot_id FROM modules
+            WHERE module_id = ANY($1::uuid[])`,
+            [moduleIDs]
+        )
+        const eventCheck = await client.query(`
+            SELECT DISTINCT event_id FROM slots
+            WHERE slot_id = ANY($1::uuid[])`,
+            [slotIDs.rows.map(row => row.slot_id)]
+        )
+        if (eventCheck.rows.length !== 1 || eventCheck.rows[0].event_id !== eventID){
+            return res.status(400).json({success:false,message:"invalid ID's for this request"})
+        }
+
         const result = await client.query(`
             SELECT * FROM events
             WHERE event_id = $1`,
-            [req.params.eventID]
+            [eventID]
         )
         if (result.rows.length !== 1){
             return res.status(500).json({success:false, message:"Database error" })
         }
         await client.query(`
             DELETE FROM assignments 
-            WHERE module_id = ANY($1 :: uuid[])`,
-            [moduleIDs]
+            WHERE module_id = ANY($1 :: uuid[])
+            AND event_id = $2`,
+            [moduleIDs, eventID]
         )
         return res.status(200).json({success:true, message:"Deleted assignments from database" , modules:moduleIDs})
 
