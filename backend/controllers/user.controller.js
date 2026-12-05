@@ -3,8 +3,9 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import { JWT_SECRET, JWT_EXPIRES_IN ,TEMP_USER_DELETION_INTERVAL} from "../config/env.js";
+import { createAppError } from "../middlewares/app.error.js";
 
-export const getAllUsers = async (req, res) => {
+export const getAllUsers = async (req, res, next) => {
     const client = await pool.connect();
     try{
         const organizationId = req.params.organizationID;
@@ -20,14 +21,13 @@ export const getAllUsers = async (req, res) => {
         res.json(users.rows);
 
     }catch(error){
-        console.error(error);
-        res.status(500).send('Database error');
+        return next(error);
     }finally{
         client.release();
     }
 }
 
-export const newTempUser = async (req, res) => {
+export const newTempUser = async (req, res, next) => {
     const client = await pool.connect();
 
     const reqID = req.params.ID;
@@ -38,7 +38,7 @@ export const newTempUser = async (req, res) => {
         // Ownership check
         if (req.user.authorizationLevel === 2) {
             if (!reqID || !organizationID) {
-                return res.status(400).json({ message: "Missing event or organization" });
+                return next(createAppError("Missing event or organization", 400));
             }
             
             const result = await pool.query(
@@ -48,11 +48,11 @@ export const newTempUser = async (req, res) => {
             );
 
             if (result.rowCount === 0) {
-                return res.status(404).json({ message: "Event not found" });
+                return next(createAppError("Event not found", 404));
             }
         } else if (req.user.authorizationLevel === 3) {
             if (!reqID) {
-                return res.status(400).json({ message: "Missing organization" });
+                return next(createAppError("Missing organization", 400));
             }
         }
         // User data is already validated and attached by middleware
@@ -71,7 +71,7 @@ export const newTempUser = async (req, res) => {
 
             const authorizationLevel = 1 - reqAuthLevel ;
             if(!organizationID){
-                return res.status(400).json({success:false , message:"no organization id"})
+                return next(createAppError("No organization ID", 400));
             };
             try {
                 await client.query("BEGIN");
@@ -134,15 +134,14 @@ export const newTempUser = async (req, res) => {
         }
 
     } catch(error) {
-        console.error(error);
-        return res.status(500).json({message:"Database error"});
+        return next(error);
 
     } finally {
         client.release();
     }
 };
 
-export const newUser = async (req, res) => {
+export const newUser = async (req, res, next) => {
     const client = await pool.connect();
     // check for valid token in the request cookies
     let transactionStarted = false;
@@ -155,7 +154,7 @@ export const newUser = async (req, res) => {
         const newUserPassword = req.body.password;
 
         if(!newUserName || !newUserPassword){
-            return res.status(400).json({message: "Missing username or password"});
+            return next(createAppError("Missing username or password", 400));
         };
 
         const salt = await bcrypt.genSalt(10);
@@ -165,9 +164,7 @@ export const newUser = async (req, res) => {
         );
 
         if (existing.rows.length > 0) {
-            return res.status(409).json({
-                message: "Username already exists"
-            });
+            return next(createAppError("Username already exists", 409));
         };
         
         await client.query("BEGIN");
@@ -213,25 +210,19 @@ export const newUser = async (req, res) => {
             await client.query("ROLLBACK");
         }
         if (error.code === "23505") {
-            return res.status(409).json({
-                message: "Username already exists"
-            });
+            return next(createAppError("Username already exists", 409));
         }
-        console.error(error);
-        return res.status(500).send('Database error');
+        return next(error);
     }finally{
         client.release();
     }
 }
 
 //deletes the users given in the request selectedUsers array from the database
-export const deleteUsers = async (req,res) => {
+export const deleteUsers = async (req,res, next) => {
     const {selectedUsers} = req.body;
     if (!Array.isArray(selectedUsers) || selectedUsers.length === 0) {
-        return res.status(400).json({
-            success: false,
-            message: "No users selected"
-        });
+        return next(createAppError("No users selected", 400));
     }
     const maxDeletionLevelPos = req.user.authorizationLevel - 1;
     const maxDeletionLevelNeg = maxDeletionLevelPos * (-1);
@@ -258,24 +249,23 @@ export const deleteUsers = async (req,res) => {
             [selectedUsers,organizationID,maxDeletionLevelPos,maxDeletionLevelNeg]
         );
         if (result.rowCount !== selectedUsers.length) {
-            return res.status(200).json({
-                success: false,
-                message: `couldnt delete ${selectedUsers.length - result.rowCount} user/s`
-            });
+            return next(createAppError(
+                `couldnt delete ${selectedUsers.length - result.rowCount} user/s`,
+                409
+            ));
         }
         return res.status(200).json({success:true, message:"deleted users from database"});
 
 
     }catch(error){
-        console.error(error);
-        return res.status(500).send('Database error');
+        return next(error);
     }finally{
         client.release();
     }
 }
 
 //returns all users in a specified event to the client
-export const getEventUsers = async (req, res) => {
+export const getEventUsers = async (req, res, next) => {
     const client = await pool.connect();
 
     try {
@@ -298,25 +288,22 @@ export const getEventUsers = async (req, res) => {
         return res.status(200).json({ users: users.rows });
 
     } catch (error) {
-        console.error(error);
-        return res.status(500).json({ message: "Database error" });
+        return next(error);
 
     } finally {
         client.release();
     }
 };
 
-export const savePref = async (req,res) => { //saves the user preference to database using a list of json objects called userPref which contains pref value and module id
+export const savePref = async (req,res, next) => { //saves the user preference to database using a list of json objects called userPref which contains pref value and module id
     const {userId} = req.user;
     let {userPref} = req.body;
     const {eventID} = req.params;
     let moduleIDs = [];
+    const maxPreferenceValue = parseInt(process.env.PREFERENCE_RANGE, 10);
     let preferenceValues = [];
     if (!Array.isArray(userPref)) {
-        return res.status(400).json({
-            success: false,
-            message: "userPref must be an array"
-        });
+        return next(createAppError("userPref must be an array", 400));
     }
     const client = await pool.connect();
 
@@ -328,10 +315,7 @@ export const savePref = async (req,res) => { //saves the user preference to data
             [userPref.map(pref => pref.moduleID), eventID]);
     
         if (moduleIdValidationQuery.rows.length !== userPref.length) {
-            return res.status(400).json({
-                success: false,
-                message: "One or more moduleIDs are invalid for the given eventID"
-            });
+            return next(createAppError("One or more moduleIDs are invalid for the given eventID", 400));
         }
         
         const result = await client.query(`
@@ -341,7 +325,7 @@ export const savePref = async (req,res) => { //saves the user preference to data
             JOIN modules m ON s.slot_id = m.slot_id
             WHERE s.choice_enabled = false AND e.event_id = $1
             `,[eventID]);
-        console.log(userPref);
+        //console.log(userPref);
 
         for (const row of result.rows) {
             const index = userPref.findIndex(pref => pref.moduleID === row.module_id);
@@ -360,30 +344,34 @@ export const savePref = async (req,res) => { //saves the user preference to data
             preferenceValues.push(preferenceValue);
         }
 
-
+        if (moduleIDs.length !== preferenceValues.length) {
+            return next(createAppError("moduleIDs and preferenceValues length mismatch", 400));
+        }
+        
         await client.query(`
             INSERT INTO user_preferences (user_id, module_id, preference_value)
-            SELECT $1,module_id,preference_value
+            SELECT $1, module_id, preference_value
             FROM unnest($2::uuid[], $3::integer[])
-            AS t(module_id, preference_value)
+                AS t(module_id, preference_value)
+            WHERE preference_value BETWEEN 0 AND $4
             ON CONFLICT (user_id, module_id)
-            DO UPDATE SET preference_value = EXCLUDED.preference_value
+            DO UPDATE SET
+                preference_value = EXCLUDED.preference_value
             `,
-            [userId,moduleIDs,preferenceValues]
-        )
+            [userId, moduleIDs, preferenceValues, maxPreferenceValue]
+        );
 
         return res.status(200).json({success:true,message:"updated the preference settings of the user"+ userId})
 
     } catch(error) {
-        console.error(error);
-        return res.status(500).json({message:"Database error"});
+        return next(error);
 
     } finally {
         client.release();
     }
 }
 
-export const getAssignedUsers = async (req, res) => {
+export const getAssignedUsers = async (req, res, next) => {
     const eventID = req.params.eventID;
     const slotID = req.params.slotID;
     const moduleID = req.params.moduleID;
@@ -407,22 +395,20 @@ export const getAssignedUsers = async (req, res) => {
         return res.status(200).json({success: true,assignedUsers: users});
 
     } catch (error) {
-
-        console.error(error);
-        return res.status(500).json({success: false,message: "Database error"});
+        return next(error);
 
     } finally {
         client.release();
     }
 };
 
-export const newUserPassword = async (req, res) => {
+export const newUserPassword = async (req, res, next) => {
 
     const userID = req.params.userID;
     const reqUserID = req.user.userId;
 
     if (!userID || !reqUserID){
-        return res.status(400).json({success: false, message: "Missing userID"});
+        return next(createAppError("Missing userID", 400));
     }
 
     const client = await pool.connect();
@@ -431,7 +417,7 @@ export const newUserPassword = async (req, res) => {
             const userOrg = await client.query(`SELECT organization_id FROM users WHERE user_id = $1`,[userID]);
             const reqUserOrg = await client.query(`SELECT organization_id FROM users WHERE user_id = $1`,[reqUserID]);
             if (userOrg.rows[0].organization_id !== reqUserOrg.rows[0].organization_id) {
-                return res.status(403).json({success: false, message: "Access denied"});
+                return next(createAppError("Access denied", 403));
             }
         }
 
@@ -444,10 +430,10 @@ export const newUserPassword = async (req, res) => {
         )
 
         if (!userquery.rows[0]){
-            return res.status(404).json({success: false});
+            return next(createAppError("User not found", 404));
         };
         if ((req.user.authorizationLevel - 1) < userquery.rows[0].authorization_level){
-            return res.status(403).json({success: false});
+            return next(createAppError("Access denied", 403));
         };
 
         const organizationID = userquery.rows[0].organization_id;
@@ -482,20 +468,18 @@ export const newUserPassword = async (req, res) => {
         });
 
     } catch (error) {
-
-        console.error(error);
-        return res.status(500).json({success: false,message: "Database error"});
+        return next(error);
 
     } finally {
         client.release();
     }
 }
 
-export const getUserPasswordID = async (req, res) => {
+export const getUserPasswordID = async (req, res, next) => {
     const userID = req.params.userID;
     const reqUserID = req.user.userId;
     if (!userID || !reqUserID){
-        return res.status(400).json({success: false, message: "Missing userID"});
+        return next(createAppError("Missing userID", 400));
     }
     const client = await pool.connect();
     try{
@@ -503,22 +487,20 @@ export const getUserPasswordID = async (req, res) => {
             const userOrg = await client.query(`SELECT organization_id FROM users WHERE user_id = $1`,[userID]);
             const reqUserOrg = await client.query(`SELECT organization_id FROM users WHERE user_id = $1`,[reqUserID]);
             if (userOrg.rows[0].organization_id !== reqUserOrg.rows[0].organization_id) {
-                return res.status(403).json({success: false, message: "Access denied"});
+                return next(createAppError("Access denied", 403));
             }
         }
 
         const result = await client.query(`SELECT password_id,authorization_level FROM users WHERE user_id = $1`,[userID]);
         if (result.rows.length === 0) {
-            return res.status(404).json({success: false, message: "User not found"});
+            return next(createAppError("User not found", 404));
         }
         if (req.user.authorizationLevel <= result.rows[0].authorization_level) {
-            return res.status(403).json({success: false});
+            return next(createAppError("Access denied", 403));
         }
         return res.status(200).json({success: true, passwordID: result.rows[0].password_id});
     } catch (error) {
-
-        console.error(error);
-        return res.status(500).json({success: false,message: "Database error"});
+        return next(error);
 
     } finally {
         client.release();

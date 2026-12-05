@@ -218,20 +218,8 @@ body {
     padding-left: 5px;
     overflow: hidden;
 }
-.calendarModule.preferenceLevel1{
-    background-color: #FC1919;
-}
-.calendarModule.preferenceLevel2{
-    background-color: #FD750F;
-}
-.calendarModule.preferenceLevel3{
-    background-color: #FFFF00;
-}
-.calendarModule.preferenceLevel4{
-    background-color: #8DF500;
-}
-.calendarModule.preferenceLevel5{
-    background-color: #12EB00;
+.calendarModule.hasPreference{
+    background-color: hsl(var(--preference-hue), 100%, 50%);
 }
 .calendarModule.preferenceLevelnull{
     background-color: blue;

@@ -9,6 +9,7 @@ import userRouter from './routes/user.routes.js';
 import authRouter from './routes/auth.routes.js';
 import organizationRouter from './routes/organization.routes.js';
 import errorMiddleware from './middlewares/error.middleware.js';
+import { createAppError } from './middlewares/app.error.js';
 import cookieParser from 'cookie-parser';
 import cors from "cors";
 
@@ -28,6 +29,10 @@ app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/events', eventRouter);
 app.use('/api/v1/organization', organizationRouter);
+
+app.use((req, res, next) => {
+    next(createAppError("Not found", 404));
+});
 
 // Error handling middleware (must be last)
 app.use(errorMiddleware);

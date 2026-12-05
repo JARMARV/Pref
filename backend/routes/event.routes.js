@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAdmin, requireUser, verifyToken,requireOwnEvent,requireSlotInEvent,requireModuleInSlot } from '../middlewares/auth.middleware.js';
+import { asyncHandler } from '../middlewares/async.handler.js';
 
 import { 
         newEvent,
@@ -28,34 +29,34 @@ const eventRouter = Router();
 
 //--creation--
 
-eventRouter.post('/create/event', requireAdmin, newEvent);
-eventRouter.post('/create/:eventID/slot', requireAdmin, requireOwnEvent, newSlot);
-eventRouter.post('/create/:eventID/:slotID/module', requireAdmin,requireOwnEvent,requireSlotInEvent, newModule);
+eventRouter.post('/create/event', requireAdmin, asyncHandler(newEvent));
+eventRouter.post('/create/:eventID/slot', requireAdmin, asyncHandler(requireOwnEvent), asyncHandler(newSlot));
+eventRouter.post('/create/:eventID/:slotID/module', requireAdmin,asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent), asyncHandler(newModule));
 
 
 //--aquisition--
 
-eventRouter.get('/event/:eventID', verifyToken,requireOwnEvent, getEventJson);
-eventRouter.get('/', requireAdmin, getOrganizationEvents);
-eventRouter.get('/user', verifyToken, getEventsConnectedToUser);
-eventRouter.get('/pref/:eventID', requireUser,requireOwnEvent, getEventPref );
+eventRouter.get('/event/:eventID', verifyToken,asyncHandler(requireOwnEvent), asyncHandler(getEventJson));
+eventRouter.get('/', requireAdmin, asyncHandler(getOrganizationEvents));
+eventRouter.get('/user', verifyToken, asyncHandler(getEventsConnectedToUser));
+eventRouter.get('/pref/:eventID', requireUser,asyncHandler(requireOwnEvent), asyncHandler(getEventPref) );
 
 
 //--updation--
 
-eventRouter.patch('/update/:eventID', requireAdmin,requireOwnEvent, updateEvent);
-eventRouter.patch('/update/:eventID/:slotID', requireAdmin, requireOwnEvent,requireSlotInEvent, updateSlot);
-eventRouter.patch('/update/:eventID/:slotID/:moduleID', requireAdmin, requireOwnEvent, requireSlotInEvent,requireModuleInSlot, updateModule);
-eventRouter.patch('/lock/:eventID', requireAdmin,requireOwnEvent, lockEvent);
-eventRouter.patch('/disable-user-choice/:eventID/:slotID', requireAdmin, requireOwnEvent, requireSlotInEvent, disableUserChoiceInSlot);
-eventRouter.patch('/assignments/:eventID/:slotID', requireAdmin,requireOwnEvent, requireSlotInEvent, changeSlotAssignments);
+eventRouter.patch('/update/:eventID', requireAdmin,asyncHandler(requireOwnEvent), asyncHandler(updateEvent));
+eventRouter.patch('/update/:eventID/:slotID', requireAdmin, asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent), asyncHandler(updateSlot));
+eventRouter.patch('/update/:eventID/:slotID/:moduleID', requireAdmin, asyncHandler(requireOwnEvent), asyncHandler(requireSlotInEvent),asyncHandler(requireModuleInSlot), asyncHandler(updateModule));
+eventRouter.patch('/lock/:eventID', requireAdmin,asyncHandler(requireOwnEvent), asyncHandler(lockEvent));
+eventRouter.patch('/disable-user-choice/:eventID/:slotID', requireAdmin, asyncHandler(requireOwnEvent), asyncHandler(requireSlotInEvent), asyncHandler(disableUserChoiceInSlot));
+eventRouter.patch('/assignments/:eventID/:slotID', requireAdmin,asyncHandler(requireOwnEvent), asyncHandler(requireSlotInEvent), asyncHandler(changeSlotAssignments));
 
 //--deletion--
 
-eventRouter.delete('/event/:eventID', requireAdmin,requireOwnEvent, deleteEvent);
-eventRouter.delete('/event/:eventID/:slotID', requireAdmin,requireOwnEvent,requireSlotInEvent, deleteSlot);
-eventRouter.delete('/event/:eventID/:slotID/:moduleID',requireAdmin,requireOwnEvent,requireSlotInEvent,requireModuleInSlot, deleteModule);
-eventRouter.delete('/assignments/:eventID', requireAdmin,requireOwnEvent, deleteAssignments)
+eventRouter.delete('/event/:eventID', requireAdmin,asyncHandler(requireOwnEvent), asyncHandler(deleteEvent));
+eventRouter.delete('/event/:eventID/:slotID', requireAdmin,asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent), asyncHandler(deleteSlot));
+eventRouter.delete('/event/:eventID/:slotID/:moduleID',requireAdmin,asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent),asyncHandler(requireModuleInSlot), asyncHandler(deleteModule));
+eventRouter.delete('/assignments/:eventID', requireAdmin,asyncHandler(requireOwnEvent), asyncHandler(deleteAssignments))
 
 
 export default eventRouter;

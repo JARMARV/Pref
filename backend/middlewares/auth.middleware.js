@@ -1,19 +1,20 @@
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../config/env.js";
 import pool from "../postgre_database/database.js";
+import { createAppError } from "./app.error.js";
 // Middleware to verify JWT token and extract user data
 export const verifyToken = (req, res, next) => {
     try {
         const token = req.cookies.token;
         
         if (!token) {
-            return res.status(401).json({ message: "No token provided" });
+            return next(createAppError("No token provided", 401));
         }
 
         const decoded = jwt.verify(token, JWT_SECRET);
         
         if (!decoded) {
-            return res.status(401).json({ message: "Invalid token" });
+            return next(createAppError("Invalid token", 401));
         }
         
         // Attach decoded token data to request object
@@ -26,11 +27,11 @@ export const verifyToken = (req, res, next) => {
 
         // Validate required fields
         if (!req.user.userId || req.user.authorizationLevel === undefined || !req.user.organizationID) {
-            return res.status(400).json({ message: "Invalid token data" });
+            return next(createAppError("Invalid token data", 400));
         }
         next();
     } catch (error) {
-        return res.status(401).json({ message: "Token verification failed" });
+        return next(error);
     }
 };
 
@@ -39,7 +40,7 @@ export const requireSuperUser = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.authorizationLevel !== 3) {
             console.log("Authorization failed. Admin access required");
-            return res.status(403).json({ message: "Authorization failed. Admin access required" });
+            return next(createAppError("Authorization failed. Admin access required", 403));
         }
         next();
     });
@@ -50,7 +51,7 @@ export const requireAdmin = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.authorizationLevel < 2) {
             console.log("Authorization failed. Admin access required");
-            return res.status(403).json({ message: "Authorization failed. Admin access required" });
+            return next(createAppError("Authorization failed. Admin access required", 403));
         }
         next();
     });
@@ -61,7 +62,7 @@ export const requireUser = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.authorizationLevel !== 1) {
             console.log("Authorization failed. Admin access required");
-            return res.status(403).json({ message: "Authorization failed. Admin access required" });
+            return next(createAppError("Authorization failed. Admin access required", 403));
         }
         next();
     });
@@ -72,7 +73,7 @@ export const requireTempUser = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.authorizationLevel > 0) {
             console.log("Authorization failed. Temp user access required");
-            return res.status(403).json({ message: "Authorization failed" });
+            return next(createAppError("Authorization failed", 403));
         }
         next();
     });
@@ -83,7 +84,7 @@ export const requireOwnEvent = async (req, res, next) => {
     const organizationID = req.user?.organizationID;
 
     if (!eventID || !organizationID) {
-        return res.status(400).json({ message: "Missing event or organization" });
+        return next(createAppError("Missing event or organization", 400));
     }
 
     try {
@@ -94,7 +95,7 @@ export const requireOwnEvent = async (req, res, next) => {
         );
 
         if (result.rowCount === 0) {
-            return res.status(404).json({ message: "Event not found" });
+            return next(createAppError("Event not found", 404));
         }
 
         next();
@@ -108,7 +109,7 @@ export const requireUserInEvent = async (req, res, next) => {
     const userID = req.user?.userId;
 
     if (!eventID || !userID) {
-        return res.status(400).json({ message: "Missing event or organization" });
+        return next(createAppError("Missing event or organization", 400));
     }
 
     try {
@@ -119,7 +120,7 @@ export const requireUserInEvent = async (req, res, next) => {
         );
 
         if (result.rowCount === 0) {
-            return res.status(404).json({ message: "User is not assigned to this event" });
+            return next(createAppError("User is not assigned to this event", 404));
         }
 
         next();
@@ -133,7 +134,7 @@ export const requireSlotInEvent = async (req, res, next) => {
     const slotID = req.params.slotID;
 
     if (!eventID || !slotID) {
-        return res.status(400).json({ message: "Missing event or slot" });
+        return next(createAppError("Missing event or slot", 400));
     }
 
     try {
@@ -144,7 +145,7 @@ export const requireSlotInEvent = async (req, res, next) => {
         );
 
         if (result.rowCount === 0) {
-            return res.status(404).json({ message: "Slot not found" });
+            return next(createAppError("Slot not found", 404));
         }
 
         next();
@@ -158,7 +159,7 @@ export const requireModuleInSlot = async (req, res, next) => {
     const moduleID = req.params.moduleID;
 
     if (!slotID || !moduleID) {
-        return res.status(400).json({ message: "Missing slot or module" });
+        return next(createAppError("Missing slot or module", 400));
     }
 
     try {
@@ -169,7 +170,7 @@ export const requireModuleInSlot = async (req, res, next) => {
         );
 
         if (result.rowCount === 0) {
-            return res.status(404).json({ message: "Module not found" });
+            return next(createAppError("Module not found", 404));
         }
 
         next();
@@ -183,7 +184,7 @@ export const requireOwnOrganization = async (req, res, next) => {
     const userOrganizationID = req.user?.organizationID;
 
     if (!organizationID || !userOrganizationID) {
-        return res.status(400).json({ message: "Missing organization" });
+        return next(createAppError("Missing organization", 400));
     }
 
     try {
@@ -194,7 +195,7 @@ export const requireOwnOrganization = async (req, res, next) => {
         );
 
         if (result.rowCount === 0) {
-            return res.status(404).json({ message: "Organization not found" });
+            return next(createAppError("Organization not found", 404));
         }
 
         next();

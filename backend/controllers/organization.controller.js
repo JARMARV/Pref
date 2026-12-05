@@ -1,7 +1,8 @@
 import pool from "../postgre_database/database.js";
+import { createAppError } from "../middlewares/app.error.js";
 
 
-export const getAllOrganizations = async (req, res) => {
+export const getAllOrganizations = async (req, res, next) => {
     const client = await pool.connect();
     try {
         const result = await client.query(`
@@ -15,12 +16,7 @@ export const getAllOrganizations = async (req, res) => {
             organizations: result.rows
         });
     } catch (error) {
-        console.error("Failed to get organizations:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Failed to retrieve organizations"
-        });
+        return next(error);
     } finally {
         if (client) {
             client.release();
@@ -28,13 +24,14 @@ export const getAllOrganizations = async (req, res) => {
     }
 };
 
-export const createOrganization = async (req, res) => {
+export const createOrganization = async (req, res, next) => {
     const client = await pool.connect();
     const organizationName = req.params.name;
-    if (!organizationName || organizationName === null){
-        return res.status(400).json({success:false,message:"error no organization name provided"});
-    };
     try {
+        if (!organizationName) {
+            return next(createAppError("Organization name is required", 400));
+        }
+
         const response = await client.query(`
             INSERT INTO organizations
             (organization_name) VALUES($1)
@@ -43,12 +40,7 @@ export const createOrganization = async (req, res) => {
         );
         return res.status(200).json({success:true,message:"created new organization with name: " + organizationName, organization:response.rows[0]});
     } catch (error) {
-        console.error();
-
-        return res.status(500).json({
-            success: false,
-            message: ""
-        });
+        return next(error);
     } finally {
         if (client) {
             client.release();
@@ -56,17 +48,12 @@ export const createOrganization = async (req, res) => {
     }
 }
 
-export const deleteOrganization = async (req, res) => {
+export const deleteOrganization = async (req, res, next) => {
     const client = await pool.connect();
     try {
         
     } catch (error) {
-        console.error();
-
-        return res.status(500).json({
-            success: false,
-            message: ""
-        });
+        return next(error);
     } finally {
         if (client) {
             client.release();
@@ -74,17 +61,12 @@ export const deleteOrganization = async (req, res) => {
     }
 }
 
-export const updateOrganization = async (req, res) => {
+export const updateOrganization = async (req, res, next) => {
     const client = await pool.connect();
     try {
         
     } catch (error) {
-        console.error();
-
-        return res.status(500).json({
-            success: false,
-            message: ""
-        });
+        return next(error);
     } finally {
         if (client) {
             client.release();

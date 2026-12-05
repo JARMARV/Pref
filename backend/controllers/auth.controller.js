@@ -2,16 +2,17 @@ import pool from "../postgre_database/database.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET, JWT_EXPIRES_IN } from "../config/env.js";
+import { createAppError } from "../middlewares/app.error.js";
 
 //sign in request handler
-export const signIn=async (req,res) => {
+export const signIn=async (req,res,next) => {
     const client = await pool.connect();
     try{
         const name = req.body.name;
         const password = req.body.password;
         const organizationName = req.body.organizationName;
         if (!name || !password){
-            return res.status(400).json({success:false,message:"not enough information"})
+            return next(createAppError("not enough information", 400));
         }
         let organizationID = null
         if(organizationName){
@@ -24,10 +25,7 @@ export const signIn=async (req,res) => {
                 [organizationName]
             );
             if (organization.rows.length === 0) {
-                return res.status(404).json({
-                    success: false,
-                    message: "Organization not found"
-                });
+                return next(createAppError("Organization not found", 404));
             }
             organizationID = organization.rows[0].organization_id;
         }
@@ -36,10 +34,10 @@ export const signIn=async (req,res) => {
         [name,organizationID]);
 
         if (users.rows.length === 0) {
-            return res.status(404).json({ message: "User not found" });
+            return next(createAppError("User not found", 404));
         //spit out error if there are multiple matching users which should theoretically not be possible
         } else if (users.rows.length > 1) {
-            return res.status(400).json({ message: "Multiple users found with the same credentials" });
+            return next(createAppError("Multiple users found with the same credentials", 400));
         //if the user is found sign them in and give them a token cookie
         }else if (users.rows.length === 1) {
             const user = users.rows[0];
@@ -68,7 +66,7 @@ export const signIn=async (req,res) => {
                     userAuth: user.authorization_level
                 });
             }else{
-                return res.status(400).json({ message: "User not found" });
+                return next(createAppError("User not found", 400));
             }
         }
     }finally{

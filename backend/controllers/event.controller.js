@@ -1,7 +1,8 @@
 import pool from "../postgre_database/database.js";
 import solver from "javascript-lp-solver";
+import { createAppError } from "../middlewares/app.error.js";
 //creation
-export const newEvent = async (req, res) => {
+export const newEvent = async (req, res, next) => {
     const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
@@ -20,14 +21,13 @@ export const newEvent = async (req, res) => {
         );
         return res.status(200).json({success:true,message:"Created new event",eventID:response.rows[0].event_id})
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const newSlot = async (req, res) => {
+export const newSlot = async (req, res, next) => {
     const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
@@ -48,15 +48,14 @@ export const newSlot = async (req, res) => {
         return res.status(200).json({success:true,message:"Created new Slot",slotID:slotID})
 
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 
 };
 
-export const newModule = async (req, res) => {
+export const newModule = async (req, res, next) => {
     const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
@@ -75,8 +74,7 @@ export const newModule = async (req, res) => {
         return res.status(200).json({success:true,message:"Created new module",moduleID:moduleID})
 
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
@@ -84,7 +82,7 @@ export const newModule = async (req, res) => {
 };
 
 //updation
-export const updateEvent = async (req,res) => {
+export const updateEvent = async (req,res,next) => {
      const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
@@ -94,14 +92,14 @@ export const updateEvent = async (req,res) => {
         const eventName = req.body.eventName;
 
         if (!eventID||!startDate||!endDate||!eventName){
-            return res.status(400).json({ success:false, message:"missing information"})
+            return next(createAppError("missing information", 400));
         }
         const adminCheck = await client.query("SELECT organization_id FROM events WHERE event_id = $1",[eventID]);
         if (!adminCheck.rows[0] || !adminCheck.rows[0].organization_id){
-            return res.status(403).json({success:false,message:"user is not an admin of any organization"})
+            return next(createAppError("user is not an admin of any organization", 403));
         }
         if (adminCheck.rows[0].organization_id !== req.user.organizationID){
-            return res.status(403).json({success:false,message:"user is not an admin of the organization that owns this event"})
+            return next(createAppError("user is not an admin of the organization that owns this event", 403));
         }
 
         const result = await client.query(`UPDATE events SET 
@@ -114,27 +112,23 @@ export const updateEvent = async (req,res) => {
             [startDate,endDate,eventName,eventID]
         );
         if (result.rowCount === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "Event not found"
-            });
+            return next(createAppError("Event not found", 404));
         }
         return res.status(200).json({success:true,message:"Updated event" ,eventID: result.rows[0].event_id})
 
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const updateSlot = async (req,res) => {
+export const updateSlot = async (req,res,next) => {
      const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
         if (! req.params.slotID || ! req.params.eventID){
-            return res.status(400).json({success:false,message:"false parameters for this request"})
+            return next(createAppError("false parameters for this request", 400));
         };
         const slotID = req.params.slotID;
         const eventID = req.params.eventID;
@@ -143,7 +137,7 @@ export const updateSlot = async (req,res) => {
 
 
         if (!slotID || !eventID){
-            return res.status(400).json({ success:false, message:"missing information"})
+            return next(createAppError("missing information", 400));
         }
         const result = await client.query(`UPDATE slots SET 
             start_time = $1::timestamp AT TIME ZONE 'Europe/Berlin',
@@ -154,22 +148,18 @@ export const updateSlot = async (req,res) => {
             [startTime,endTime,slotID,eventID]
         );
         if (result.rowCount === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "Slot not found"
-            });
+            return next(createAppError("Slot not found", 404));
         }
         return res.status(200).json({success:true,message:"Updated slot" ,slotID: result.rows[0].slot_id})
 
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const updateModule = async (req,res) =>{
+export const updateModule = async (req,res,next) =>{
     const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
@@ -181,7 +171,7 @@ export const updateModule = async (req,res) =>{
         let capacity = req.body.capacity;
         const isEntangled = req.body.isEntangled;
         if (!slotID || !moduleID){
-            return res.status(404).json({ success:false, message:"missing information"})
+            return next(createAppError("missing information", 400));
         }
         if (!capacity){
             capacity = 0
@@ -200,14 +190,13 @@ export const updateModule = async (req,res) =>{
         return res.status(200).json({success:true,message:"Updated module" ,moduleID: moduleID})
 
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const lockEvent = async (req,res) =>{
+export const lockEvent = async (req,res,next) =>{
     const eventID = req.params.eventID
     const client = await pool.connect();
     try{
@@ -223,7 +212,7 @@ export const lockEvent = async (req,res) =>{
             const assignments = await assignUsersToModules(client, eventID);
             if (!assignments.success){
                 await client.query("ROLLBACK");
-                return res.status(400).json({success:false , message:'found no feasible assignment with the current contraints '});
+                return next(createAppError("found no feasible assignment with the current constraints", 400));
             }
             if (assignments.assignments === "noUsers"){
                 const result = await client.query(`
@@ -236,7 +225,7 @@ export const lockEvent = async (req,res) =>{
                 );
                 if (result.rowCount !== 1){
                     await client.query("ROLLBACK");
-                    return res.status(500).json({success:false,message:'Database error'});
+                    return next(new Error("Failed to update event lock state"));
                 }
 
                 await client.query("COMMIT");
@@ -244,7 +233,7 @@ export const lockEvent = async (req,res) =>{
             }
             if (assignments.assignments.length < 1) {
                 await client.query("ROLLBACK");
-                return res.status(400).json({success: false,message: 'user assignment error'});
+                return next(createAppError("user assignment error", 400));
             }
 
             const values = [];
@@ -288,21 +277,20 @@ export const lockEvent = async (req,res) =>{
         );
         if (result.rowCount !== 1){
             await client.query("ROLLBACK");
-            return res.status(500).json({success:false,message:'Database error'});
+            return next(new Error("Failed to update event lock state"));
         }
 
         await client.query("COMMIT");
         return res.status(200).json({success:true,message:"set is_locked of event to: "+ result.rows[0].is_locked})
     }catch(error){
-        console.error(error);
         await client.query("ROLLBACK");
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const disableUserChoiceInSlot = async (req,res) =>{
+export const disableUserChoiceInSlot = async (req,res,next) =>{
     const slotID = req.params.slotID;
     const client = await pool.connect();
     try{
@@ -317,24 +305,20 @@ export const disableUserChoiceInSlot = async (req,res) =>{
         return res.status(200).json({success:true,message:"set choice_enabled of slot to: "+ result.rows[0].choice_enabled , choiceEnabled: result.rows[0].choice_enabled})
 
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const changeSlotAssignments = async (req,res) => {
+export const changeSlotAssignments = async (req,res,next) => {
     const { moduleIDs, assignments } = req.body ?? {};
     const { eventID, slotID } = req.params;
     const organizationID = req.user.organizationID;
 
     if (!Array.isArray(moduleIDs) || moduleIDs.length === 0 ||
         !Array.isArray(assignments)) {
-        return res.status(400).json({
-            success: false,
-            message: "moduleIDs and assignments must be arrays, and moduleIDs cannot be empty"
-        });
+        return next(createAppError("moduleIDs and assignments must be arrays, and moduleIDs cannot be empty", 400));
     }
 
     if (moduleIDs.some(id => typeof id !== "string") ||
@@ -343,7 +327,7 @@ export const changeSlotAssignments = async (req,res) => {
             !assignment || typeof assignment.moduleID !== "string" ||
             typeof assignment.userID !== "string"
         )) {
-        return res.status(400).json({ success: false, message: "Invalid or duplicate assignment IDs" });
+        return next(createAppError("Invalid or duplicate assignment IDs", 400));
     }
 
     const assignmentModuleIDs = assignments.map(assignment => assignment.moduleID);
@@ -352,10 +336,7 @@ export const changeSlotAssignments = async (req,res) => {
 
     if (assignmentModuleIDs.some(moduleID => !moduleIDSet.has(moduleID)) ||
         new Set(assignmentUserIDs).size !== assignmentUserIDs.length) {
-        return res.status(400).json({
-            success: false,
-            message: "Assignments must use the selected modules and each user can only be assigned once per slot"
-        });
+        return next(createAppError("Assignments must use the selected modules and each user can only be assigned once per slot", 400));
     }
 
     const client = await pool.connect();
@@ -375,14 +356,14 @@ export const changeSlotAssignments = async (req,res) => {
         if (moduleResult.rowCount !== moduleIDs.length) {
             await client.query("ROLLBACK");
             transactionStarted = false;
-            return res.status(400).json({ success: false, message: "Every selected module must belong to this slot" });
+            return next(createAppError("Every selected module must belong to this slot", 400));
         }
 
         const moduleByID = new Map(moduleResult.rows.map(module => [module.module_id, module]));
         if (assignments.some(assignment => !moduleByID.has(assignment.moduleID))) {
             await client.query("ROLLBACK");
             transactionStarted = false;
-            return res.status(400).json({ success: false, message: "Every assignment must use a module in this slot" });
+            return next(createAppError("Every assignment must use a module in this slot", 400));
         }
 
         if (assignmentUserIDs.length > 0) {
@@ -399,7 +380,7 @@ export const changeSlotAssignments = async (req,res) => {
             if (userResult.rowCount !== new Set(assignmentUserIDs).size) {
                 await client.query("ROLLBACK");
                 transactionStarted = false;
-                return res.status(400).json({ success: false, message: "Every assigned user must be an attendee in this event" });
+                return next(createAppError("Every assigned user must be an attendee in this event", 400));
             }
         }
 
@@ -415,7 +396,7 @@ export const changeSlotAssignments = async (req,res) => {
             if (capacity > 0 && assignedCount > capacity) {
                 await client.query("ROLLBACK");
                 transactionStarted = false;
-                return res.status(400).json({ success: false, message: "An assignment exceeds its module capacity" });
+                return next(createAppError("An assignment exceeds its module capacity", 400));
             }
         }
 
@@ -447,8 +428,7 @@ export const changeSlotAssignments = async (req,res) => {
         if (transactionStarted) {
             await client.query("ROLLBACK");
         }
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     } finally {
         client.release();
     }
@@ -457,7 +437,7 @@ export const changeSlotAssignments = async (req,res) => {
 
 
 //deletion
-export const deleteEvent = async (req,res) => {
+export const deleteEvent = async (req,res,next) => {
     const client = await pool.connect();
     
     try{
@@ -486,10 +466,7 @@ export const deleteEvent = async (req,res) => {
         if (result.rowCount === 0) {
             await client.query("ROLLBACK");
 
-            return res.status(404).json({
-                success: false,
-                message: "Event not found"
-            });
+            return next(createAppError("Event not found", 404));
         }
 
         await client.query("COMMIT");
@@ -501,14 +478,13 @@ export const deleteEvent = async (req,res) => {
 
     }catch(error){
         await client.query("ROLLBACK");
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const deleteSlot = async (req,res) => {
+export const deleteSlot = async (req,res,next) => {
     const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
@@ -527,10 +503,7 @@ export const deleteSlot = async (req,res) => {
         if (result.rowCount === 0) {
             await client.query("ROLLBACK");
 
-            return res.status(404).json({
-                success: false,
-                message: "Slot not found"
-            });
+            return next(createAppError("Slot not found", 404));
         }
 
         await client.query("COMMIT");
@@ -542,14 +515,13 @@ export const deleteSlot = async (req,res) => {
 
     }catch(error){
         await client.query("ROLLBACK");
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const deleteModule = async (req,res) => {
+export const deleteModule = async (req,res,next) => {
     const client = await pool.connect();
     try{
         // User data is already validated and attached by middleware
@@ -560,10 +532,7 @@ export const deleteModule = async (req,res) => {
         )
 
         if (result.rowCount === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "module not found"
-            });
+            return next(createAppError("module not found", 404));
         }
 
         return res.status(200).json({
@@ -573,14 +542,13 @@ export const deleteModule = async (req,res) => {
 
 
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const deleteAssignments = async (req,res) => {
+export const deleteAssignments = async (req,res,next) => {
     const moduleIDs = req.body.moduleIDs;
     const eventID = req.params.eventID;
     const client = await pool.connect();
@@ -597,7 +565,7 @@ export const deleteAssignments = async (req,res) => {
             [slotIDs.rows.map(row => row.slot_id)]
         )
         if (eventCheck.rows.length !== 1 || eventCheck.rows[0].event_id !== eventID){
-            return res.status(400).json({success:false,message:"invalid ID's for this request"})
+            return next(createAppError("invalid IDs for this request", 400));
         }
 
         const result = await client.query(`
@@ -606,7 +574,7 @@ export const deleteAssignments = async (req,res) => {
             [eventID]
         )
         if (result.rows.length !== 1){
-            return res.status(500).json({success:false, message:"Database error" })
+            return next(new Error("Event not found while deleting assignments"));
         }
         await client.query(`
             DELETE FROM assignments 
@@ -617,15 +585,14 @@ export const deleteAssignments = async (req,res) => {
         return res.status(200).json({success:true, message:"Deleted assignments from database" , modules:moduleIDs})
 
     }catch(error){
-        console.error(error);
-        return res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 }
 
 //aquisition
-export const getEventJson = async (req, res)=>{
+export const getEventJson = async (req, res, next)=>{
     // User data is already validated and attached by middleware
     const userID = req.user.userId;
     const authorizationLevel = req.user.authorizationLevel;
@@ -633,23 +600,22 @@ export const getEventJson = async (req, res)=>{
 
     //checking if there is a event id
     if (!req.params.eventID){
-        return res.status(400).json({success:false,message:"wrong api request"})
+        return next(createAppError("wrong api request", 400));
     };
 
     if (authorizationLevel !== 1 && authorizationLevel !== 2 && authorizationLevel !== 3){
         console.log("Authorization failed. Temp user tried eventData access");
-        return res.status(403).json({message: "Authorization failed"});
+        return next(createAppError("Authorization failed", 403));
     };
     const client = await pool.connect();
-    if (authorizationLevel === 1){
-        if (await checkEventAccess(client, userID, req) === false){
-            console.log("Authorization failed. User not connected to event");
-            return res.status(403).json({message: "Authorization failed"});
-        }
-    }
     const eventID = req.params.eventID;
 
     try{
+        if (authorizationLevel === 1 && await checkEventAccess(client, userID, req) === false) {
+            console.log("Authorization failed. User not connected to event");
+            return next(createAppError("Authorization failed", 403));
+        }
+
         // get event data from database
         const result = await client.query(
             `
@@ -791,14 +757,13 @@ export const getEventJson = async (req, res)=>{
             event: event
         });
     }catch(error){
-        console.error(error);
-        return res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const getEventPref = async (req, res)=>{
+export const getEventPref = async (req, res, next)=>{
     const userID = req.user.userId;
     const eventID = req.params.eventID;
 
@@ -833,21 +798,20 @@ export const getEventPref = async (req, res)=>{
             preferences: pref
         });
     }catch(error){
-        console.error(error);
-        return res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 }
 
-export const getOrganizationEvents = async (req,res)=>{
+export const getOrganizationEvents = async (req,res,next)=>{
 
     // User data is already validated and attached by middleware
     const authorizationLevel = req.user.authorizationLevel;
     const organizationID = req.user.organizationID;
     
     if (authorizationLevel < 2){
-        return res.status(403).json({message: "Authorization failed"});
+        return next(createAppError("Authorization failed", 403));
     };
 
     const client = await pool.connect();
@@ -868,14 +832,13 @@ export const getOrganizationEvents = async (req,res)=>{
         }
         return res.status(200).json({success:true,message:"sucessfully gethered all events of the given organization",events:response})
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }
 };
 
-export const getEventsConnectedToUser = async (req,res) =>{
+export const getEventsConnectedToUser = async (req,res,next) =>{
     const userID = req.user.userId
     const client = await pool.connect();
 
@@ -902,8 +865,7 @@ export const getEventsConnectedToUser = async (req,res) =>{
         }
         return res.status(200).json({success:true,message:"gathered all events connected to the requesting user", events:response})
     }catch(error){
-        console.error(error);
-        res.status(500).json({success:false,message:'Database error'});
+        return next(error);
     }finally{
         client.release();
     }

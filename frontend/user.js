@@ -178,8 +178,11 @@ function drawSlots() {
                 const moduleElement = document.createElement("div")
                 moduleElement.className = "calendarModule"
                 const preference = Number(module.userPreference)
-                if (Number.isInteger(preference) && preference >= 1 && preference <= 5) {
-                    moduleElement.classList.add(`preferenceLevel${preference}`)
+                if (module.userPreference !== null && module.userPreference !== undefined &&
+                    Number.isInteger(preference) && preference >= 0 && preference <= preferenceRange) {
+                    const preferenceHue = preferenceRange === 0 ? 0 : (preference / preferenceRange) * 120
+                    moduleElement.style.setProperty("--preference-hue", `${preferenceHue}deg`)
+                    moduleElement.classList.add("hasPreference")
                 }
 
                 const moduleName = document.createElement("div")
@@ -276,7 +279,7 @@ function createUserModulePanelSlot(module, showPreference) {
         preferenceContainer.className = "preferenceContainer";
         const minMaxValues = document.createElement("div");
         minMaxValues.className = "minMaxValuesSlider";
-        for (const label of ["1", "preference", "5"]) {
+        for (const label of ["0", "preference", String(preferenceRange)]) {
             const value = document.createElement("div");
             value.textContent = label;
             minMaxValues.append(value);
@@ -287,9 +290,9 @@ function createUserModulePanelSlot(module, showPreference) {
         const slider = document.createElement("input");
         slider.type = "range";
         slider.className = "sliderInput";
-        slider.min = "1";
-        slider.max = "5";
-        slider.value = module.userPreference || 3;
+        slider.min = "0";
+        slider.max = String(preferenceRange);
+        slider.value = String(module.userPreference ?? Math.round(preferenceRange / 2));
         sliderContainer.append(slider);
         preferenceContainer.append(minMaxValues, sliderContainer);
         modulePanelSlot.append(preferenceContainer);
