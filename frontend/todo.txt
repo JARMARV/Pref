@@ -1,3 +1,6 @@
+rate limiting for api requests?
+set cookies to secure : true
+
 need to make the site "user friendly" and in general more appealing
 
 deutsch/english

@@ -170,7 +170,6 @@ export const newUser = async (req, res, next) => {
         await client.query("BEGIN");
         transactionStarted = true;
         const newAuthLevel = tempAuthLevel*(-1);
-        console.log(newUserName,newHashedPassword,newAuthLevel,userID,organizationID)
         const result = await client.query(`UPDATE users
             SET name = $1, 
             password_hash = $2, 
@@ -226,7 +225,7 @@ export const deleteUsers = async (req,res, next) => {
     }
     const maxDeletionLevelPos = req.user.authorizationLevel - 1;
     const maxDeletionLevelNeg = maxDeletionLevelPos * (-1);
-    console.log(selectedUsers,req.user.organizationID,maxDeletionLevelPos,maxDeletionLevelNeg);
+
     let organizationID ="";
     if (maxDeletionLevelPos === 1){
         organizationID = req.user.organizationID;
@@ -325,7 +324,7 @@ export const savePref = async (req,res, next) => { //saves the user preference t
             JOIN modules m ON s.slot_id = m.slot_id
             WHERE s.choice_enabled = false AND e.event_id = $1
             `,[eventID]);
-        //console.log(userPref);
+
 
         for (const row of result.rows) {
             const index = userPref.findIndex(pref => pref.moduleID === row.module_id);

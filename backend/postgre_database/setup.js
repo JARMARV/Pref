@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 
 const { Client } = pg;
 
-import { PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE } from "../config/env.js";
+import { PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE, ADMIN_NAME, ADMIN_PASSWORD } from "../config/env.js";
 
 const serverConfig = {
     host: PGHOST,
@@ -74,9 +74,9 @@ try {
 
     await client.query(schema);
 
-    const adminName = PGUSER;
+    const adminName = ADMIN_NAME;
 
-    const adminPassword = PGPASSWORD;
+    const adminPassword = ADMIN_PASSWORD;
     const salt = await bcrypt.genSalt(10);
     const hashedAdminPassword = await bcrypt.hash(adminPassword, salt);
     

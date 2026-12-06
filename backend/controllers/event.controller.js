@@ -1,6 +1,7 @@
 import pool from "../postgre_database/database.js";
 import solver from "javascript-lp-solver";
 import { createAppError } from "../middlewares/app.error.js";
+import {requireUserInEvent} from "../middlewares/auth.middleware.js";
 //creation
 export const newEvent = async (req, res, next) => {
     const client = await pool.connect();
@@ -604,15 +605,13 @@ export const getEventJson = async (req, res, next)=>{
     };
 
     if (authorizationLevel !== 1 && authorizationLevel !== 2 && authorizationLevel !== 3){
-        console.log("Authorization failed. Temp user tried eventData access");
         return next(createAppError("Authorization failed", 403));
     };
-    const client = await pool.connect();
-    const eventID = req.params.eventID;
 
+    const eventID = req.params.eventID;
+    const client = await pool.connect();
     try{
         if (authorizationLevel === 1 && await checkEventAccess(client, userID, req) === false) {
-            console.log("Authorization failed. User not connected to event");
             return next(createAppError("Authorization failed", 403));
         }
 
@@ -742,7 +741,6 @@ export const getEventJson = async (req, res, next)=>{
             const assignments = await client.query(query,parameters);
 
             const assignedModuleIDs = assignments.rows.map(assignment => assignment.module_id)
-            //console.log(assignedModuleIDs)
 
             for (const slot of event.slots) {
                 slot.modules = slot.modules.filter(module =>
@@ -766,9 +764,24 @@ export const getEventJson = async (req, res, next)=>{
 export const getEventPref = async (req, res, next)=>{
     const userID = req.user.userId;
     const eventID = req.params.eventID;
+    if (!eventID || !userID){
+        return next(createAppError("Missing event or user ID", 400));
+    }
 
     const client = await pool.connect();
+
     try{
+        //check if the user is assigned to the event if they are not admin
+        if (req.user.authorizationLevel === 1 ){
+            const result = await pool.query(
+                `SELECT 1 FROM users_in_events
+                WHERE event_id = $1 AND user_id = $2`,
+                [eventID, userID]
+            );
+            if (result.rowCount === 0) {
+                return next(createAppError("User is not assigned to this event", 404));
+            }
+        }
         // get event data from database
         const result = await client.query(`
             SELECT 

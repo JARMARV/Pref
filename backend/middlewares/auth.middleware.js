@@ -39,7 +39,6 @@ export const verifyToken = (req, res, next) => {
 export const requireSuperUser = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.authorizationLevel !== 3) {
-            console.log("Authorization failed. Admin access required");
             return next(createAppError("Authorization failed. Admin access required", 403));
         }
         next();
@@ -50,7 +49,6 @@ export const requireSuperUser = (req, res, next) => {
 export const requireAdmin = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.authorizationLevel < 2) {
-            console.log("Authorization failed. Admin access required");
             return next(createAppError("Authorization failed. Admin access required", 403));
         }
         next();
@@ -61,7 +59,6 @@ export const requireAdmin = (req, res, next) => {
 export const requireUser = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.authorizationLevel !== 1) {
-            console.log("Authorization failed. Admin access required");
             return next(createAppError("Authorization failed. Admin access required", 403));
         }
         next();
@@ -72,7 +69,6 @@ export const requireUser = (req, res, next) => {
 export const requireTempUser = (req, res, next) => {
     verifyToken(req, res, () => {
         if (req.user.authorizationLevel > 0) {
-            console.log("Authorization failed. Temp user access required");
             return next(createAppError("Authorization failed", 403));
         }
         next();

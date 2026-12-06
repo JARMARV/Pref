@@ -61,7 +61,7 @@ const errorMiddleware = (err, req, res, next) => {
     }
 
     // Production response
-    return res.status(statusCode).json({
+    return res.status(404).json({
         success: false,
         message: "YOU SHALL NOT PASS!"
     });
