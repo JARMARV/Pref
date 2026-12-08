@@ -1,29 +1,6 @@
 /* Styles for the user-facing page */
 
-button{
-    cursor:pointer;
-}
-
-h2 {
-    margin: 0;
-}
-
-p {
-    margin: 0;
-}
-
-body {
-    background-color: #121936;
-    color: #dedee3;
-}
-
 #header {
-    width: 100%;
-    padding: 5px;
-    background-color: #1e2447;
-    border-radius: 10px;
-    display: grid;
-    box-sizing: border-box;
     grid-template-rows: 40px ;
     grid-template-columns: 1fr 1fr 40px;
     grid-template-areas:
@@ -31,232 +8,20 @@ body {
 }
 
 #headerTitle {
-    align-self: center;
-    justify-self: center;
     grid-area: 1 / 1 / 2 / 4;
 }
 
-#userButton {
-    grid-area: userButton;
-}
-
-#mainGrid {
-    display: grid;
-    width: 100%;
-    justify-content: center;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-}
-
-.inputStyle1 {
-    justify-self: center;
-    align-self: center;
-    width: 90%;
-    height: 40px;
-    background-color: #334399;
-    border: 2px solid #0c217c;
-    border-radius: 8px;
-    color: white;
-    padding: 0 10px;
-    font-size: 16px;
-}
-
 .inputStyle2 {
-    background: none;
     border: none;
     cursor:default;
 }
 
-#darkenedSite {
-    position: fixed;
-    top: 0;
-    left: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 10;
-    display: none;
-    width: 100%;
-    height: 100%;
-}
-
-#mainCalendar {
-    margin: 40px;
-    justify-self: center;
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    grid-template-rows: 100px 1fr;
-    width: 90%;
-    height: 800px;
-    position: relative;
-}
-
-.calendarTimeSlot::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    width: var(--calendarColumnsWidth, 1000px);
-    border-top: 1px solid rgba(255, 255, 255, 1);
-    transform: translateY(-50%);
-    pointer-events: none;
-    z-index: 1;
-}
-
-#calendarDateRow {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
-    grid-template-rows: 100%;
-    grid-column: 2 / 3;
-    grid-row: 1 / 2;
-    width: 100%;
-    height: 100%;
-    background-color: red;
-    box-sizing: border-box;
-}
-
-#calendarMonth {
-    grid-template-columns: 100%;
-    grid-template-rows: 100%;
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    align-content: center;
-    font-size: auto;
-    width: 100%;
-    height: 100%;
-    background-color: green;
-    text-align: center;
-}
-
-#calendarTimeColumn {
-    display: grid;
-    grid-template-columns: 100%;
-    grid-template-rows: 100%;
-    grid-column: 1 / 2;
-    grid-row: 2 / 3;
-    width: 100%;
-    height: 100%;
-    background-color: yellow;
-}
-
-.calendarTimeSlot {
-    color: purple;
-    font-size: 25px;
-    justify-self: right;
-    align-self: center;
-    position: relative;
-    display: block;
-    padding-right: 10px;
-}
-
-#calendarColumns {
-    justify-self: center;
-    align-self: center;
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: 100%;
-    grid-column: 2 / 3;
-    grid-row: 2 / 3;
-    width: 100%;
-    height: 100%;
-    background-color: orange;
-}
-
-.calendarColumn {
-    width: 100%;
-    height: 100%;
-    background-color: pink;
-    border-left: 1px solid rgba(255, 255, 255, 0.5);
-    box-sizing: border-box;
-    position: relative;
-}
-
-.calendarDaySlot {
-    box-sizing: border-box;
-    background-color: pink;
-    font-size: 40px;
-    color: red;
-    justify-self: center;
-    align-self: center;
-}
-
-.CalendarSlot {
-    box-sizing: border-box;
-    width: 100%;
-    position: absolute;
-    z-index: 2;
-    display: flex;
-    flex-wrap: nowrap;
-    border: 0;
-    padding: 0;
-    border-radius: 10px;
-}
-
-.calendarSlotActive {
-    background-color: orangered;
-    animation: bobbing 2s infinite ease-in-out;
-}
-
-.calendarSlotInactive {
-    background-color: navy;
-}
-
-.calendarDayNumber {
-    font-size: 27px;
-    color: red;
-    justify-self: center;
-    align-self: center;
-}
-
-.calendarModule {
-    box-sizing: border-box;
-    height: 100%;
-    width: 100%;
-    border-radius: 10px;
-    padding-top: 5px;
-    justify-items: left;
-    padding-left: 5px;
-    overflow: hidden;
-}
 .calendarModule.hasPreference{
     background-color: hsl(var(--preference-hue), 100%, 50%);
 }
 .calendarModule.preferenceLevelnull{
     background-color: blue;
 }
-.calendarModule > * {
-    overflow: hidden;
-    white-space: nowrap;
-    color: aqua;
-}
-
-@keyframes bobbing {
-    0% {
-        transform: scale(0.98);
-    }
-
-    50% {
-        transform: scale(1.02);
-    }
-
-    100% {
-        transform: scale(0.98);
-    }
-}
-
-#SlotAndModuleEditPanel {
-    background-color: #1e2447;
-    justify-content: center;
-    display: none;
-    border-radius: 10px;
-    position: fixed;
-    z-index: 11;
-    justify-self: center;
-    top: 140px;
-    grid-template-rows: auto auto;
-    max-width: 90vw;
-}
-
 #userPanelParent {
     background-color: #1e2447;
     justify-content: center;
@@ -320,47 +85,6 @@ body {
     border-radius: 10px;
 }
 
-.moduleName,
-.moduleNamePanel {
-    font-size: 20px;
-    margin-bottom: 5px;
-    color: aqua;
-    overflow: auto;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-    resize: none;
-}
-
-.moduleInfo,
-.moduleInfoPanel,
-.moduleLocationShort,
-.moduleLocationShortPanel {
-    scrollbar-width: none;
-    font-size: 16px;
-    margin-bottom: 10px;
-    color: aqua;
-    overflow: auto;
-    -ms-overflow-style: none;
-    resize: none;
-}
-
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #888;
-    border-radius: 5px;
-}
-
-::-webkit-scrollbar-button {
-    display: none;
-}
 .preferenceContainer{
     display:grid;
     /*width:100%*/
@@ -409,17 +133,4 @@ input[type="range"]::-webkit-slider-thumb {
     margin-top: -7px;         
     cursor: pointer;
     
-}
-#userPanel{
-    display:none;
-    position:absolute;
-    right:57px;
-    top:10px;
-    width:100px;
-    height:200px;
-    background-color: #0c217c;
-    z-index: 9;
-}
-#logoutButton{
-    height:20px;
 }

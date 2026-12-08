@@ -45,10 +45,10 @@ setInterval(async () => {
             AND expires_at <= NOW()
             RETURNING user_id;
         `)
-        console.log(`Deleted ${result.rowCount} expired users at `)
+        console.log(`Deleted ${result.rowCount} expired users`)
 
     }catch(error){
-        console.error("Faield to delete expired users:",error);
+        console.error("Failed to delete expired users:",error);
     }
 }, 60 * 60 * 1000 * 24);
 

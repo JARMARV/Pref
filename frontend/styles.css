@@ -20,7 +20,6 @@ p{
 
 button{
     cursor:pointer;
-    background-color:darkorchid;
 }
 html{
     scrollbar-gutter: stable;
@@ -39,10 +38,10 @@ body{
     border-radius: 10px;
     display: grid;
     box-sizing: border-box;
-    grid-template-rows: 40px auto;
-    grid-template-columns: 200px auto 40px 40px 40px 40px 40px;
+    grid-template-rows: clamp(40px, 3vw, 100px);
+    grid-template-columns: 5fr 10fr 1fr 1fr 1fr 1fr 1fr;
     grid-template-areas: 
-        "title empty events newSlotButton lockEventButton usersButton userButton"
+        "empty title events newSlotButton lockEventButton usersButton userButton"
     ;
 }
 #headerTitle{
@@ -50,13 +49,18 @@ body{
     justify-self: center;
     grid-area: title;
 }
+#selectEventButton,#newSlotButton, #userButton, #usersOfEventButton, #eventLockingButton{
+    margin-left: 10px;
+    border-radius: 10px;
+    background-color: rgba(66, 77, 141,0.3);
+    border: none;
+}
+
 #selectEventButton{
     grid-area: events;
-    max-width: 100px;
 }
 #newSlotButton{
     grid-area: newSlotButton;
-    max-width: 100px;
 }
 #userButton{
     grid-area: userButton;
@@ -167,10 +171,14 @@ body{
 #mainCalendar{
     margin-left:40px;
     margin-right:40px;
+    padding-left: clamp(0px, calc(50px - 5vw), 20px); 
+    padding-bottom: 10px;
     justify-self: center;
     box-sizing: border-box;
     display:grid;
-    grid-template-columns: 100px 1fr;
+    background-color: #1e2447;
+    border-radius: 10px;
+    grid-template-columns: clamp(50px, 10%, 100px) 9fr;
     grid-template-rows: 100px 1fr ;
     width:90%;
     height:800px;
@@ -197,7 +205,6 @@ body{
     grid-row: 1/2;
     width:100%;
     height:100%;
-    background-color: red;
     box-sizing: border-box;
 }
 #calendarMonth{
@@ -209,7 +216,7 @@ body{
     font-size: auto;
     width:100%;
     height:100%;
-    background-color: green;
+
     text-align: center;
 }
 #calendarTimeColumn{
@@ -220,16 +227,16 @@ body{
     grid-row: 2/3;
     width:100%;
     height:100%;
-    background-color: yellow;
+
 }
 .calendarTimeSlot{
-    color: purple;
+    color: white;
     font-size: 25px;
-    justify-self: right;
+    justify-self: center;
     align-self: center;
     position: relative;
     display: block;
-    padding-right: 10px;
+    padding: 0px 20% 0px 20%;
 }
 #calendarColumns{
     justify-self: center;
@@ -242,26 +249,28 @@ body{
     grid-row: 2/3;
     width:100%;
     height:100%;
-    background-color: orange;
+
 }
 .calendarColumn{
     width:100%;
     height:100%;
-    background-color: pink;
     border-left: 1px solid rgba(255, 255, 255, 0.5);
     box-sizing: border-box;
     position: relative;
 }
+.calendarColumn:first-child {
+    border-left: none;
+}
 .calendarDaySlot{
     box-sizing: border-box;
-    background-color: pink;
     font-size: 40px;
-    color: red;
+    color: white;
     justify-self: center;
     align-self: center;
     
 }
 .CalendarSlot{
+    padding: 5px;
     box-sizing: border-box;
     width:100%;
     position: absolute;
@@ -269,7 +278,6 @@ body{
     display:flex;
     flex-wrap: nowrap;
     border:0px;
-    padding:0px;
     border-radius: 10px;
 
 }
@@ -279,11 +287,11 @@ body{
     animation:bobbing 2s infinite ease-in-out;
 }
 .calendarSlotInactive{
-    background-color: navy;
+    background-color: rgba(100, 100, 255, 0.4);
 }
 .calendarDayNumber{
     font-size: 27px;
-    color: red;
+    color: white;
     justify-self: center;
     align-self: center;
 }
@@ -357,10 +365,13 @@ body{
     z-index: 12;
     cursor: pointer;
 }
+.closePanelButton,.deleteButton{
+    background-color: red;
+    border-radius: 10px;
+}
 .closePanelButton{
     width:30px;
     height:30px;
-    background-color: red;
     padding:0px;
     border:0px;
 }

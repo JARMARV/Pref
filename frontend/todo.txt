@@ -1,4 +1,5 @@
 rate limiting for api requests?
+ddos protection?
 set cookies to secure : true
 
 need to make the site "user friendly" and in general more appealing

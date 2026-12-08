@@ -29,7 +29,6 @@ export const signIn=async (req,res,next) => {
             }
             organizationID = organization.rows[0].organization_id;
         }
-        console.log(name,organizationID)
         const users = await client.query("SELECT * FROM users WHERE name=$1 AND organization_id=$2",
         [name,organizationID]);
 
