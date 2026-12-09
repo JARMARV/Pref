@@ -90,12 +90,13 @@ async function getEventPreference(){
     return responseJson.preferences;
 };
 
-//currently not fully implemented just gives the first event
-//scales the width of the horizontal lines in the calendar
 function updateCalendarColumnsWidth() {
-    if (!calendarColumns) return
-        const width = calendarColumns.offsetWidth
-        document.documentElement.style.setProperty('--calendarColumnsWidth', width + 'px')
+    if (!calendarColumns || !calendarTimeColumn) return
+    const columnsRight = calendarColumns.getBoundingClientRect().right
+    calendarTimeColumn.querySelectorAll(".calendarTimeSlot").forEach(timeSlot => {
+        const width = Math.max(0, columnsRight - timeSlot.getBoundingClientRect().right)
+        timeSlot.style.setProperty("--calendarLineWidth", `${width}px`)
+    })
 }
 window.addEventListener('load', updateCalendarColumnsWidth)
 window.addEventListener('resize', updateCalendarColumnsWidth)
@@ -108,7 +109,7 @@ function renderCalendar() {
     renderWeekChangeButtons()
     drawSlots()
     makeSlotLogic()
-    
+    updateCalendarColumnsWidth()
 }
 
 function drawCalendarTimeColumn() {

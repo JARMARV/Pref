@@ -1,3 +1,5 @@
+password confirmation on account creation
+
 rate limiting for api requests?
 ddos protection?
 set cookies to secure : true

@@ -183,6 +183,10 @@ export const requireOwnOrganization = async (req, res, next) => {
         return next(createAppError("Missing organization", 400));
     }
 
+    if (req.user.authorizationLevel === 3) {
+        return next();
+    }
+
     try {
         const result = await pool.query(
             `SELECT 1 FROM organizations
@@ -193,7 +197,6 @@ export const requireOwnOrganization = async (req, res, next) => {
         if (result.rowCount === 0) {
             return next(createAppError("Organization not found", 404));
         }
-
         next();
     } catch (error) {
         next(error);

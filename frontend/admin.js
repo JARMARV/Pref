@@ -253,16 +253,19 @@ function renderCalendar() {
     drawSlots(); // Draw all slots with modules
     makeSlotLogic(); // Add click handlers to slots
     renderWeekChangeButtons(); // Show/hide navigation buttons based on current week
+    updateCalendarColumnsWidth();
 }
 
 /**
- * Updates CSS custom property for calendar width - keeps visual lines aligned
- * Called on page load and window resize
+ * Updates each time slot line to end at the calendar's right edge
  */
 function updateCalendarColumnsWidth() {
-    if (!calendarColumns) return;
-    const width = calendarColumns.offsetWidth;
-    document.documentElement.style.setProperty('--calendarColumnsWidth', width + 'px');
+    if (!calendarColumns || !calendarTimeColumn) return;
+    const columnsRight = calendarColumns.getBoundingClientRect().right;
+    calendarTimeColumn.querySelectorAll(".calendarTimeSlot").forEach(timeSlot => {
+        const width = Math.max(0, columnsRight - timeSlot.getBoundingClientRect().right);
+        timeSlot.style.setProperty("--calendarLineWidth", `${width}px`);
+    });
 }
 window.addEventListener('load', updateCalendarColumnsWidth);
 window.addEventListener('resize', updateCalendarColumnsWidth);

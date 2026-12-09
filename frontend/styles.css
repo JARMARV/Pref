@@ -49,13 +49,17 @@ body{
     justify-self: center;
     grid-area: title;
 }
-#selectEventButton,#newSlotButton, #userButton, #usersOfEventButton, #eventLockingButton{
+.headerButton{
     margin-left: 10px;
     border-radius: 10px;
     background-color: rgba(66, 77, 141,0.3);
     border: none;
+    transition: background-color 0.3s ease , transform 0.3s ease;
 }
-
+.headerButton:hover{
+    background-color: rgba(66, 77, 141,0.7);
+    transform: scale(1.05);
+}
 #selectEventButton{
     grid-area: events;
 }
@@ -184,14 +188,22 @@ body{
     height:800px;
     position: relative;
 }
-
+.calendarTimeSlot{
+    color: white;
+    font-size: 25px;
+    justify-self: center;
+    align-self: center;
+    position: relative;
+    display: block;
+    padding: 0px 20% 0px 20%;
+}
 
 .calendarTimeSlot::after{
     content: "";
     position: absolute;
     top: 50%;
     left: 100%;
-    width: var(--calendarColumnsWidth, 1000px);
+    width: var(--calendarLineWidth, 1000px);
     border-top: 1px solid rgba(255, 255, 255, 1);
     transform: translateY(-50%);
     pointer-events: none;
@@ -216,7 +228,6 @@ body{
     font-size: auto;
     width:100%;
     height:100%;
-
     text-align: center;
 }
 #calendarTimeColumn{
@@ -228,15 +239,6 @@ body{
     width:100%;
     height:100%;
 
-}
-.calendarTimeSlot{
-    color: white;
-    font-size: 25px;
-    justify-self: center;
-    align-self: center;
-    position: relative;
-    display: block;
-    padding: 0px 20% 0px 20%;
 }
 #calendarColumns{
     justify-self: center;
@@ -270,7 +272,7 @@ body{
     
 }
 .CalendarSlot{
-    padding: 5px;
+    padding: 4px 3px 4px 3px;
     box-sizing: border-box;
     width:100%;
     position: absolute;
@@ -279,9 +281,14 @@ body{
     flex-wrap: nowrap;
     border:0px;
     border-radius: 10px;
-
+    transition: transform 0.2s ease;
 }
-
+.calendarModule:first-child{
+    margin-left: 0px;
+}
+.CalendarSlot:hover{
+    transform: scale(1.05);
+}
 .calendarSlotActive{
     background-color: orangered;
     animation:bobbing 2s infinite ease-in-out;
@@ -295,13 +302,7 @@ body{
     justify-self: center;
     align-self: center;
 }
-.calendarModule{
-    box-sizing: border-box;
-    height:100%;
-    width:100%;
-    background-color: #0c217c;
-    border-radius: 10px;
-}
+
 @keyframes bobbing{
     0%{
         transform:scale(0.98);
@@ -314,10 +315,17 @@ body{
     }
 }
 .calendarModule {
+    margin-left:2px;
     padding-top: 5px;
     justify-items: left;
     padding-left: 5px;
     overflow:hidden;
+    box-sizing: border-box;
+    height:100%;
+    width:100%;
+    background-color: #0c217c;
+    border-radius: 10px;
+
 }
 .calendarModule > *{
     overflow:hidden;
