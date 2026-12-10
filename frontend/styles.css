@@ -1,15 +1,4 @@
-/*
-    black
-    #060a1c
-    #121936
-    #1e2447
-    #0c217c
-    #334399
 
-    #a3a5ab
-    #dedee3
-    white
-*/
 
 h2{
     margin:0px;
@@ -203,7 +192,7 @@ body{
     position: absolute;
     top: 50%;
     left: 100%;
-    width: var(--calendarLineWidth, 1000px);
+    width: calc(var(--calendarLineWidth, 1000px) * 0.99);
     border-top: 1px solid rgba(255, 255, 255, 1);
     transform: translateY(-50%);
     pointer-events: none;
@@ -462,11 +451,15 @@ body{
     width:50px;
 }
 .eventButtonContainer,.organizationButtonContainer{
-    width:100%;
+    width:fill;
+    padding:5px 5px 5px 5px;
     position: relative;
     display:flex;
     flex-direction: row;
     min-height:60px;
+    background-color: #121936;
+    margin-bottom: 5px;
+    border-radius: 10px;
 }
 #standardUserContainer,#tempUserContainer{
     width:auto;
@@ -507,9 +500,25 @@ body{
 
 .eventButton,.organizationButton{
     width:100%;
-    height:100%
+    height:fill;
+    margin-right: 5px;
+    border-radius: 10px;
+    border: None;
+    max-width: 200px;
+    color: white;
+    overflow-wrap: break-word;
+    background-color: rgba(66, 77, 141,0.3);
+    transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
+.openEventEditorButton:hover,.openOrganizationEditorButton:hover{
+    background-color: rgba(66, 77, 141,0.7);
+    transform: scaleX(1.08) scaleY(1.05);
+}
+.eventButton:hover,.organizationButton:hover{
+    background-color: rgba(66, 77, 141,0.7);
+    transform: scaleX(1.02) scaleY(1.05);
+}
 #eventsheaderContainer{
     min-height:60px;
     font-size: 20px;
@@ -517,7 +526,7 @@ body{
     align-content: center;
 }
 #eventButtonsContainer{
-    width:100%;
+    min-width:250px;
     height:auto;
     display:flex;
     flex-direction: column;
@@ -546,7 +555,12 @@ body{
     cursor: pointer;
 }
 .openEventEditorButton,.openOrganizationEditorButton{
-    width:30px;
+    width:auto;
+    border-radius: 10px;
+    border:none;
+    height:fill;
+    background-color: rgba(66, 77, 141,0.3);
+    transition: background-color 0.3s ease , transform 0.3s ease;
 }
 #userManagementHeader,#adminManagementHeader{
     display:flex;

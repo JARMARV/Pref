@@ -167,7 +167,7 @@ async function renderEventSelector(){
 
         const openEventEditorButton = document.createElement("button");
         openEventEditorButton.className = "openEventEditorButton";
-
+        openEventEditorButton.innerHTML = '<img src="icons/edit.svg" alt="Edit"></img>';
         eventContainer.append(eventButton, openEventEditorButton);
         eventButtonsContainer.append(eventContainer);
     }
@@ -254,6 +254,10 @@ function renderCalendar() {
     makeSlotLogic(); // Add click handlers to slots
     renderWeekChangeButtons(); // Show/hide navigation buttons based on current week
     updateCalendarColumnsWidth();
+
+    if (!eventData.isLocked) {
+        eventLockingButton.innerHTML = '<img src="icons/lock_open.svg" alt="Open"></img>';
+    }
 }
 
 /**
@@ -582,12 +586,20 @@ if (eventLockingButton){
             console.error(result);
             return;
         }
+        if (!eventData.isLocked) {
+            eventLockingButton.innerHTML = '<img src="icons/lock_open.svg" alt="Open"></img>';
+        }
+        else{
+            eventLockingButton.innerHTML = '<img src="icons/lock_closed.svg" alt="Closed"></img>';
+        }
         eventData = result.event;
     })
 }
 else{
     console.log("error could not find locking button")
 };
+
+
 
 if (logoutButton){
     logoutButton.addEventListener("click", async () => {
