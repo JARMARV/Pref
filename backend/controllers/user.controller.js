@@ -31,7 +31,7 @@ export const newTempUser = async (req, res, next) => {
     const client = await pool.connect();
 
     const reqID = req.params.ID;
-    const organizationID = req.user?.organizationID;
+    let organizationID = req.user?.organizationID;
 
 
     try {
@@ -55,11 +55,10 @@ export const newTempUser = async (req, res, next) => {
                 return next(createAppError("Missing organization", 400));
             }
         }
+
         // User data is already validated and attached by middleware
         const reqAuthLevel = req.user.authorizationLevel;
-        let organizationID = "";
         if (reqAuthLevel === 3){organizationID = req.params.ID;}
-        else{organizationID = req.user.organizationID;};
 
         let userName;
         while (true) {

@@ -122,21 +122,81 @@ body{
     justify-items:center;
 }
 .inputStyle1{
+    width:fill;
     justify-self: center;
     align-self: center;
+    cursor: pointer;
     width: 90%;
     height: 40px;
-    background-color: #334399;
-    border: 2px solid #0c217c;
+    background-color: rgba(66, 77, 141,0.3);;
+    border: none;
     border-radius: 8px;
     color: white;
     padding: 0px 10px;
     font-size: 16px;
+    transition: background-color 0.3s ease , transform 0.3s ease;
 }
+.inputStyle1:hover{
+    background-color: rgba(66, 77, 141,0.7);
+    transform: scaleY(1.05) scaleX(1.02);
+}
+
+.inputStyle1:focus{
+    border:none;
+    box-shadow:none;
+    outline:none;
+    transform: scaleY(1.05) scaleX(1.02);
+    background-color: rgba(66, 77, 141,0.7);
+}
+
+#submitSlotCreationButton{
+    border-radius: 10px;
+    background-color: rgba(66, 77, 141,0.3);
+    border: none;
+    width: 100%;
+    height: 40px;
+    transition: background-color 0.3s ease , transform 0.3s ease;
+}
+
+#submitSlotCreationButton:hover{
+    background-color: rgba(66, 77, 141,0.7);
+    transform: scale(1.05);
+}
+
 .inputStyle2{
     background: none;
     border:2px solid rgba(17, 9, 126, 0.5);
     border-radius: 5px;
+}
+#adminSlotCreationPanelContainer{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-items:center;
+    padding:10px;
+}
+#adminSlotCreationHeader{
+    width:100%;
+    justify-self: center;
+    text-align:center;
+    margin-bottom:30px;
+    font-size: 20px;
+}
+.slotCreationInputContainer{
+    display:flex;
+    flex-direction:column;
+    align-items:left;
+    width:100%;
+    margin-bottom:20px;
+    padding:5px 7px 5px 7px;
+    background-color: #121936;
+    border-radius:10px;
+    gap :5px;
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
 }
 #adminModulePanel{
     max-width: 90vw;
@@ -177,6 +237,7 @@ body{
     height:800px;
     position: relative;
 }
+
 .calendarTimeSlot{
     color: white;
     font-size: 25px;
@@ -494,7 +555,7 @@ body{
     display:flex;
     flex-direction: row;
     overflow-y: visible;
-    padding-left: 8px;
+    padding: 0px;
     flex: 0 0 auto;
 }
 
@@ -577,7 +638,6 @@ body{
     display:flex;
     align-self:flex-start;
     flex-direction: column;
-    padding-right:10px;
     flex: 0 0 auto;
 }
 #horizontalLine{
@@ -586,22 +646,32 @@ body{
     background-color: white;
 }
 .userEntry{
-    background-color: #0c217c;
+    background-color: #121936;
     width:auto;
-    height:50px;
+    height:60px;
     min-height:50px;
     display:flex;
     flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-    margin-top:5px
+    margin-top:5px;
+    border-radius: 10px;
 }
 .userEntryButton{
-    width:80%;
-    height:50px;
+    flex: 1;
+    width:80px;
+    color:white;
+    height:fill;
     min-height:50px;
-    margin-top:5px;
-    margin-bottom:5px;
+    margin:5px;
+    border-radius: 10px;
+    background-color: rgba(66, 77, 141,0.5);
+    border: none;
+    transition: background-color 0.3s ease , transform 0.3s ease;
+}
+
+.userEntryButton:hover{
+    background-color: rgba(66, 77, 141,1);
+    transform: scaleY(1.05) scaleX(1.02);
 }
 .userName{
     white-space:nowrap;
@@ -610,7 +680,7 @@ body{
 .userCheckbox{
     height:100%;
     width:20px;
-    margin:0px;
+    margin-right:5px;
     cursor:pointer;
 }
 

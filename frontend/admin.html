@@ -67,25 +67,27 @@
 
     
     <template id="adminSlotCreationTemplate">
-        <button class="topRightButton closePanelButton" id="closeSlotCreationButton"><img src="icons\close.svg" alt=""></button>
-        <div>
-            <h3>Test</h3>
+        <div id="adminSlotCreationPanelContainer">
+            <button class="topRightButton closePanelButton" id="closeSlotCreationButton"><img src="icons\close.svg" alt=""></button>
+            <div id="adminSlotCreationHeader">
+                New Slot
+            </div>
+            <div class="slotCreationInputContainer">
+                Date
+                <input class="inputStyle1" id="dayOfSlot" type="date" value="2026-06-29">
+            </div>
+            <div class="slotCreationInputContainer">
+                Start
+                <input class="inputStyle1" id="startTimeSlot" type="time" value="09:30">
+            </div>
+            <div class="slotCreationInputContainer">
+                End
+                <input class="inputStyle1" id="endTimeSlot" type="time" value="10:20" >
+            </div>
+            <button id="submitSlotCreationButton">
+                <img src="icons\save.svg" alt="submit">
+            </button>
         </div>
-        <div>
-            day
-            <input class="inputStyle1" id="dayOfSlot" type="date" value="2026-06-29">
-        </div>
-        <div>
-            start time
-            <input class="inputStyle1" id="startTimeSlot" type="time" value="09:30">
-        </div>
-        <div>
-            end time
-            <input class="inputStyle1" id="endTimeSlot" type="time" value="10:20" >
-        </div>
-        <button id="submitSlotCreationButton">
-            submit
-        </button>
     </template>
 
     <template id="slotAndModuleEditTemplate">
