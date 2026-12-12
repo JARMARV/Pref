@@ -3,7 +3,7 @@ password confirmation on account creation
 rate limiting for api requests?
 ddos protection?
 set cookies to secure : true
-
+css optimization with something like CSS Dedup or Stylelint
 need to make the site "user friendly" and in general more appealing
 
 deutsch/english

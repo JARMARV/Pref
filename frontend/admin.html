@@ -14,11 +14,11 @@
 
     <div id="header">
         <h2 id="headerTitle">This is the header</h2>
-        <button id="selectEventButton" class="headerButton"><img src="icons\calendar.svg" alt=""></button>
-        <button id="newSlotButton" class="headerButton"><img src="icons\add_slot.svg" alt=""></button>
-        <button id="usersOfEventButton" class="headerButton"><img src="icons\group.svg" alt=""></button>
-        <button id="userButton" class="headerButton"><img src="icons\settings.svg" alt=""></button>
-        <button id="eventLockingButton" class="headerButton"><img src="icons\lock_closed.svg" alt=""></button>
+        <button id="selectEventButton" class="headerButton scaleHover"><img src="icons\calendar.svg" alt=""></button>
+        <button id="newSlotButton" class="headerButton scaleHover"><img src="icons\add_slot.svg" alt=""></button>
+        <button id="usersOfEventButton" class="headerButton scaleHover"><img src="icons\group.svg" alt=""></button>
+        <button id="userButton" class="headerButton scaleHover"><img src="icons\settings.svg" alt=""></button>
+        <button id="eventLockingButton" class="headerButton scaleHover"><img src="icons\lock_closed.svg" alt=""></button>
     </div>
 
     <div id="panel"></div>
@@ -32,7 +32,10 @@
     </template>
 
     <div id="userPanel">
-        <button id="logoutButton">Log out</button>
+        <button id="logoutButton">
+            <img src="icons\logout.svg" alt="">
+            Log out
+        </button>
     </div>
 
     <template id="adminCalendarSettingsTemplate">
@@ -84,7 +87,7 @@
                 End
                 <input class="inputStyle1" id="endTimeSlot" type="time" value="10:20" >
             </div>
-            <button id="submitSlotCreationButton">
+            <button id="submitSlotCreationButton" class="scaleHover">
                 <img src="icons\save.svg" alt="submit">
             </button>
         </div>
@@ -149,23 +152,25 @@
     <template id="userManagementTemplate">
         <div id="userManagementPanel">
             <button class="topRightButton closePanelButton" id="closeUserManagementButton"><img src="icons\close.svg" alt=""></button>
-
+            
             <div id="userManagementHeader">
-                <button id="addUsersButton">create user</button>
-                <button class="deleteButton" id="deleteUsersButon">delete users</button>
+                <button class="deleteButton" id="deleteUsersButton"><img src="icons\delete.svg" alt=""></button>
+                <button class="buttonBase strongHover" id="addUsersButton"><img src="icons\add_person.svg" alt=""></button>
             </div>
 
             <div id="userListContainer">
                 <div id="standardUserContainer">
-                    <div id="standardUserHeader">Registered users</div>
-                    <button id="selectAllUsers">select all</button>
-                    <div id ="horizontalLine"></div>
+                    <div class="usersPanelHeader">
+                        <div id="standardUserHeader">Registered Users</div>
+                        <input id="selectAllUsers" class="selectAllCheckbox" type="checkbox" aria-label="Select all registered users">
+                    </div>
                     <div id="standardUserList"></div>
                 </div>
                 <div id="tempUserContainer">
-                    <div id="tempUserHeader">Unregistered users</div>
-                    <button id="selectAllTempUsers">select all</button>
-                    <div id ="horizontalLine"></div>
+                    <div class="usersPanelHeader">
+                        <div id="tempUserHeader">Unregistered Users</div>
+                        <input id="selectAllTempUsers" class="selectAllCheckbox" type="checkbox" aria-label="Select all unregistered users">
+                    </div>
                     <div id="tempUserList"></div>
                 </div>
             </div>

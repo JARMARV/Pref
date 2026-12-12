@@ -14,7 +14,7 @@ userRouter.post('/user', requireTempUser, asyncHandler(newUser));
 
 userRouter.post('/savepref/:eventID', requireUser ,asyncHandler(requireUserInEvent), asyncHandler(savePref));
 
-userRouter.delete('/organization/:organizationID', requireAdmin,asyncHandler(requireOwnOrganization), asyncHandler(deleteUsers)); //needs an array of user ids to delete in the request
+userRouter.delete('/', requireAdmin, asyncHandler(deleteUsers)); //needs an array of user ids to delete in the request
 
 userRouter.get('/assigned/:eventID/:slotID/:moduleID', requireAdmin,asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent),asyncHandler(requireModuleInSlot),asyncHandler(getAssignedUsers));
 

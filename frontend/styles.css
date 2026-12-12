@@ -47,7 +47,6 @@ body{
 }
 .headerButton:hover{
     background-color: rgba(66, 77, 141,0.7);
-    transform: scale(1.05);
 }
 #selectEventButton{
     grid-area: events;
@@ -160,7 +159,6 @@ body{
 
 #submitSlotCreationButton:hover{
     background-color: rgba(66, 77, 141,0.7);
-    transform: scale(1.05);
 }
 
 .inputStyle2{
@@ -336,8 +334,23 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .calendarModule:first-child{
     margin-left: 0px;
 }
-.CalendarSlot:hover{
+.scaleHover:hover{
     transform: scale(1.05);
+}
+.usersPanelHeader{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:5px;
+    width:100%;
+    box-sizing:border-box;
+    font-size: 15px;
+    background-color: #1e2447;
+    padding:10px 10px 10px 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+
 }
 .calendarSlotActive{
     background-color: orangered;
@@ -484,15 +497,20 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #userPanel{
     display:none;
     position:absolute;
-    right:57px;
+    right:100px;
     top:10px;
-    width:100px;
-    height:200px;
-    background-color: #0c217c;
+    width:230px;
+
+    height:300px;
+    
+    background-color: #1e2447;
+    border-radius: 10px;
+    border: 2px solid #121936;
+    display:flex;
     z-index: 9;
 }
 #logoutButton{
-    height:20px;
+    height:40px;
 }
 #weekSelectionContainer{
     justify-self: center;
@@ -523,6 +541,9 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     border-radius: 10px;
 }
 #standardUserContainer,#tempUserContainer{
+    background-color: #121936;
+    margin:5px;
+    border-radius: 10px;
     width:auto;
     position: relative;
     height:auto;
@@ -541,12 +562,20 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     max-height: 600px;
     display:flex;
     flex-direction: column;
+    gap:5px;
     overflow-y: auto;
     overflow-x: visible;
-    padding-left: 8px;
+    padding:5px 0 0 8px;
     flex: 0 0 auto;
     min-width: max-content;
     scrollbar-gutter: stable;
+}
+
+.selectAllCheckbox{
+    width:18px;
+    height:18px;
+    margin:0;
+    cursor:pointer;
 }
 #userListContainer{
     width:max-content;
@@ -640,36 +669,45 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     flex-direction: column;
     flex: 0 0 auto;
 }
-#horizontalLine{
-    width:100%;
-    height:1px;
-    background-color: white;
-}
+
 .userEntry{
-    background-color: #121936;
+    background-color: #1e2447;
     width:auto;
     height:60px;
     min-height:50px;
+    flex:0 0 60px;
+    padding-left: 5px;
+    margin-right: 10px;
     display:flex;
     flex-direction: row;
     align-items: center;
-    margin-top:5px;
     border-radius: 10px;
 }
-.userEntryButton{
-    flex: 1;
-    width:80px;
-    color:white;
-    height:fill;
-    min-height:50px;
-    margin:5px;
+#addUsersButton{
+    width:40px;
+    height:40px;
+    border-radius: 10px;
+    padding:0px;
+    border:0px;
+}
+.buttonBase{
     border-radius: 10px;
     background-color: rgba(66, 77, 141,0.5);
     border: none;
     transition: background-color 0.3s ease , transform 0.3s ease;
+    color:white;
+}
+.userEntryButton{
+    flex: 1;
+    width:80px;
+    height:fill;
+    min-height:50px;
+    margin-right:5px;
+    overflow:wrap;
+    text-align: center;
 }
 
-.userEntryButton:hover{
+.strongHover:hover{
     background-color: rgba(66, 77, 141,1);
     transform: scaleY(1.05) scaleX(1.02);
 }

@@ -156,12 +156,20 @@ async function renderOrganizationPanel(organizationID){
     }
 }
 
+function syncSelectAllCheckbox(masterID, checkboxClass) {
+    const master = document.getElementById(masterID);
+    if (!master) return;
+
+    const checkboxes = Array.from(document.getElementsByClassName(checkboxClass));
+    master.checked = checkboxes.length > 0 && checkboxes.every(check => check.checked);
+}
+
 function createUserEntry(user, checkboxClass) {
     const entry = document.createElement("div");
     entry.className = "userEntry";
 
     const userButton = document.createElement("button");
-    userButton.className = "userEntryButton userName";
+    userButton.className = "buttonBase userEntryButton userName strongHover";
     userButton.dataset.userId = user.user_id;
     userButton.textContent = user.name;
 
@@ -314,13 +322,42 @@ function addOrganizationManagementPanelLogic(organizationID){
         checkbox.addEventListener("change", () => {
             const userID = checkbox.dataset.userId;
             if (checkbox.checked) {
-                selectedUsers.push(userID);
+                if (!selectedUsers.includes(userID)) selectedUsers.push(userID);
             } else {
                 const index = selectedUsers.findIndex(id => id === userID);
                 if (index !== -1) {
                     selectedUsers.splice(index, 1);
                 }
             }
+            syncSelectAllCheckbox(checkbox.classList.contains("standardUserCheckbox") ? "selectAllUsers" : "selectAllTempUsers",
+                checkbox.classList.contains("standardUserCheckbox") ? "standardUserCheckbox" : "tempUserCheckbox");
+        });
+    }
+
+    const standardUsersCheckbox = document.getElementById("selectAllUsers");
+    const tempUsersCheckbox = document.getElementById("selectAllTempUsers");
+
+    function setGroupSelection(checkboxes, shouldSelect) {
+        for (const check of checkboxes) {
+            check.checked = shouldSelect;
+            const userID = check.dataset.userId;
+            if (shouldSelect) {
+                if (!selectedUsers.includes(userID)) selectedUsers.push(userID);
+            } else {
+                const index = selectedUsers.indexOf(userID);
+                if (index !== -1) selectedUsers.splice(index, 1);
+            }
+        }
+    }
+
+    if (standardUsersCheckbox) {
+        standardUsersCheckbox.addEventListener("change", () => {
+            setGroupSelection(document.getElementsByClassName("standardUserCheckbox"), standardUsersCheckbox.checked);
+        });
+    }
+    if (tempUsersCheckbox) {
+        tempUsersCheckbox.addEventListener("change", () => {
+            setGroupSelection(document.getElementsByClassName("tempUserCheckbox"), tempUsersCheckbox.checked);
         });
     }
 }

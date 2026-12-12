@@ -814,13 +814,15 @@ async function populateUserManagementPanel (){
         checkbox.addEventListener("change", () => {
             const userID = checkbox.dataset.userId;
             if (checkbox.checked) {
-                selectedUsers.push(userID);
+                if (!selectedUsers.includes(userID)) selectedUsers.push(userID);
             } else {
                 const index = selectedUsers.findIndex(id => id === userID);
                 if (index !== -1) {
                     selectedUsers.splice(index, 1);
                 }
             }
+            syncSelectAllCheckbox(checkbox.classList.contains("standardUserCheckbox") ? "selectAllUsers" : "selectAllTempUsers",
+                checkbox.classList.contains("standardUserCheckbox") ? "standardUserCheckbox" : "tempUserCheckbox");
         });
     }
 
@@ -899,13 +901,14 @@ async function populateUserManagementPanel (){
     }
 
     //creating logic to delete the selected users of the selected users array
-    const deleteUsersButton = document.getElementById("deleteUsersButon");
+    const deleteUsersButton = document.getElementById("deleteUsersButton");
     deleteUsersButton.addEventListener("click", async () => {
         if (selectedUsers.length === 0){
             alert("no users to delete selected")
             return
         }
-        const response2 = await fetch(apiURL + "/api/v1/users/organization/"+"12312312312", {
+
+        const response2 = await fetch(apiURL + "/api/v1/users/", {
             method: "DELETE",
             credentials: "include",
             headers:{"Content-Type": "application/json"},
@@ -914,7 +917,7 @@ async function populateUserManagementPanel (){
         const responseJson2 = await response2.json();
         console.log(responseJson2);
         if (responseJson2.success === false){
-            alert("an eroor occured cannot delete users")
+            alert("an error occured cannot delete users")
             return
         }
         selectedUsers = [];
@@ -927,7 +930,7 @@ function createUserEntry(user, checkboxClass) {
     entry.className = "userEntry";
 
     const userButton = document.createElement("button");
-    userButton.className = "userEntryButton userName";
+    userButton.className = "buttonBase userEntryButton userName strongHover";
     userButton.dataset.userId = user.user_id;
     userButton.textContent = user.name;
 
@@ -940,34 +943,41 @@ function createUserEntry(user, checkboxClass) {
     return entry;
 }
 
+function syncSelectAllCheckbox(masterID, checkboxClass) {
+    const master = document.getElementById(masterID);
+    if (!master) return;
+
+    const checkboxes = Array.from(document.getElementsByClassName(checkboxClass));
+    master.checked = checkboxes.length > 0 && checkboxes.every(check => check.checked);
+}
+
 function bindSelectAllUsersButtons (){
-    const standardUsersButton = document.getElementById("selectAllUsers");
-    const tempUsersButton = document.getElementById("selectAllTempUsers");
+    const standardUsersCheckbox = document.getElementById("selectAllUsers");
+    const tempUsersCheckbox = document.getElementById("selectAllTempUsers");
 
-    if (standardUsersButton){
-        standardUsersButton.addEventListener("click", () => {
-            const standardUserChecks = document.getElementsByClassName("standardUserCheckbox");
-            for (const check of standardUserChecks){
-                check.checked = true;
-
-                const userID = check.dataset.userId;
-                selectedUsers.push(userID);     
-            }   
-        })
-    }
-    else console.log("error could not find select all users button")
-    if (tempUsersButton){
-        tempUsersButton.addEventListener("click", () => {
-            const tempUserChecks = document.getElementsByClassName("tempUserCheckbox");
-            for (const check of tempUserChecks){
-                check.checked = true;
-
-                const userID = check.dataset.userId;
-                selectedUsers.push(userID);   
+    function setGroupSelection(checkboxes, shouldSelect) {
+        for (const check of checkboxes) {
+            check.checked = shouldSelect;
+            const userID = check.dataset.userId;
+            if (shouldSelect) {
+                if (!selectedUsers.includes(userID)) selectedUsers.push(userID);
+            } else {
+                const index = selectedUsers.indexOf(userID);
+                if (index !== -1) selectedUsers.splice(index, 1);
             }
-        })
+        }
     }
-    else console.log("error could not find select all users button")
+
+    if (standardUsersCheckbox) {
+        standardUsersCheckbox.addEventListener("change", () => {
+            setGroupSelection(document.getElementsByClassName("standardUserCheckbox"), standardUsersCheckbox.checked);
+        });
+    }
+    if (tempUsersCheckbox) {
+        tempUsersCheckbox.addEventListener("change", () => {
+            setGroupSelection(document.getElementsByClassName("tempUserCheckbox"), tempUsersCheckbox.checked);
+        });
+    }
 }
 
 if(usersOfEventButton){
@@ -1059,7 +1069,7 @@ function drawSlots() {
             // Empty slot - show placeholder
             const slotButton = document.createElement("button");
             slotButton.id = eventData.slots[i].slotID;
-            slotButton.className = "CalendarSlot calendarSlotActive";
+            slotButton.className = "CalendarSlot calendarSlotActive scaleHover";
             slotButton.style.top = `${topPosition}px`;
             slotButton.style.height = `${slotHeight}px`;
             const placeholder = document.createElement("div");
@@ -1071,7 +1081,7 @@ function drawSlots() {
             // Slot with modules - display module information
             const slotButton = document.createElement("button");
             slotButton.id = eventData.slots[i].slotID;
-            slotButton.className = "CalendarSlot calendarSlotInactive";
+            slotButton.className = "CalendarSlot calendarSlotInactive scaleHover";
             slotButton.style.top = `${topPosition}px`;
             slotButton.style.height = `${slotHeight}px`;
             for (let j = 0; j < eventData.slots[i].modules.length; j++) {

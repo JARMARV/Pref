@@ -225,13 +225,7 @@ export const deleteUsers = async (req,res, next) => {
     const maxDeletionLevelPos = req.user.authorizationLevel - 1;
     const maxDeletionLevelNeg = maxDeletionLevelPos * (-1);
 
-    let organizationID ="";
-    if (maxDeletionLevelPos === 1){
-        organizationID = req.user.organizationID;
-    }
-    else if (maxDeletionLevelPos === 2){
-        organizationID = req.params.organizationID;
-    }
+    const organizationID = req.user.organizationID;
 
     const client = await pool.connect();
 

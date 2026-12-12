@@ -15,7 +15,7 @@
 
     <div id="header">
         <h2 id="headerTitle">Pref Superuser</h2>
-        <button id="userButton" class="headerButton"><img src="icons\settings.svg" alt=""></button>
+        <button id="userButton" class="headerButton scaleHover"><img src="icons\settings.svg" alt=""></button>
     </div>
 
     <div id="panel"></div>
@@ -44,15 +44,17 @@
 
             <div id="userListContainer">
                 <div id="standardUserContainer">
-                    <div id="standardAdminHeader">Registered admins</div>
-                    <button id="selectAllUsers">select all</button>
-                    <div id ="horizontalLine"></div>
+                    <div class="usersPanelHeader">
+                        <div id="standardAdminHeader">Registered admins</div>
+                        <input id="selectAllUsers" class="selectAllCheckbox" type="checkbox" aria-label="Select all registered admins">
+                    </div>
                     <div id="standardUserList"></div>
                 </div>
                 <div id="tempUserContainer">
-                    <div id="tempUserHeader">Unregistered admins</div>
-                    <button id="selectAllTempUsers">select all</button>
-                    <div id ="horizontalLine"></div>
+                    <div class="usersPanelHeader">
+                        <div id="tempUserHeader">Unregistered admins</div>
+                        <input id="selectAllTempUsers" class="selectAllCheckbox" type="checkbox" aria-label="Select all unregistered admins">
+                    </div>
                     <div id="tempUserList"></div>
                 </div>
             </div>
