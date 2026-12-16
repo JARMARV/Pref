@@ -1,18 +1,23 @@
 
-
-h2{
-    margin:0px;
-}
-p{
-    margin:0px;
-}
-
 button{
     cursor:pointer;
 }
 html{
     scrollbar-gutter: stable;
 }
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
 body{
     background-color: #121936;
     color:#dedee3;
@@ -101,7 +106,7 @@ body{
     justify-self:center;
     top:140px;
     width:auto;
-    min-height:500px;
+    min-height:400px;
     padding:10px;
     box-sizing:border-box;
 }
@@ -162,9 +167,26 @@ body{
 }
 
 .inputStyle2{
-    background: none;
-    border:2px solid rgba(17, 9, 126, 0.5);
+    background: #1e2447;
     border-radius: 5px;
+    border:none;
+    margin:5px;
+    padding:7px 0px 2px 7px;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease , transform 0.3s ease;
+}
+.inputStyle2:hover{
+    background-color: rgba(66, 77, 141,0.7);
+    transform: scaleY(1.05) scaleX(1.02);
+}
+
+.inputStyle2:focus{
+    border:none;
+    box-shadow:none;
+    outline:none;
+    transform: scaleY(1.05) scaleX(1.02);
+    background-color: rgba(66, 77, 141,0.7);
 }
 #adminSlotCreationPanelContainer{
     display:flex;
@@ -196,15 +218,17 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
     cursor: pointer;
 }
-#adminModulePanel{
-    max-width: 90vw;
-    width:auto;
-    overflow-x: visible;
-    overflow-y: visible;
-    height:auto;
+#adminModulePanel {
+    display: flex;
     flex-direction: row;
-    gap:10px;
-    padding:10px;
+    gap: 10px;
+    width: max-content;
+    max-width: 90vw;
+    height: auto;
+    max-height: 650px;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: auto;
 }
 #darkenedSite{
     position: fixed;
@@ -395,21 +419,24 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     white-space: nowrap;
     color:aqua
 }
-.adminModulePanelSlot{
-    min-width:100px;
-    width:1fr;
+
+.adminModulePanelSlot {
+    min-width: 100px;
+    width: auto;
+    margin: 5px 5px 0px 0px;
     min-height: 300px;
-    display:flex;
+    flex-shrink: 0;
+    display: flex;
     flex-direction: column;
-    padding:5px;
-    border:white 2px solid;
-    border-radius: 10px;   
-    position:relative;
+    padding: 5px;
+    box-sizing: border-box;
+    background-color: #121936;
+    border-radius: 10px;
+    position: relative;
 }
+
 .moduleName,.moduleNamePanel{
     font-size: 20px;
-    margin-bottom: 5px;
-    color:aqua;
     overflow:auto;
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -418,8 +445,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .moduleInfo ,.moduleInfoPanel, .moduleLocationShort, .moduleLocationShortPanel{
     scrollbar-width: none;
     font-size: 16px;
-    margin-bottom: 10px;
-    color:aqua;
     overflow:auto;
     -ms-overflow-style: none;
     resize: none;
@@ -475,11 +500,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     gap:10px;
     justify-content: center;
 }
-#adminModulePanel{
-    overflow-x: auto;
-    max-height: 650px;
 
-}
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -500,13 +521,10 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     right:100px;
     top:10px;
     width:230px;
-
     height:300px;
-    
     background-color: #1e2447;
     border-radius: 10px;
     border: 2px solid #121936;
-    display:flex;
     z-index: 9;
 }
 #logoutButton{
@@ -636,7 +654,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     position:absolute;
     top:0px;
     right:0px;
-    transform: translate(40% ,-40%);
+    transform: translate(13px, -13px);
     width:30px;
     height:30px;
     padding:0px;
@@ -723,9 +741,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .moduleCapacityInput{
-    color:aqua;
-    font-size: 15px;
-    margin-bottom: 10px;
+    font-size: 16px;
 }
 
 .assignedUsersPanel{

@@ -361,8 +361,9 @@ function bindSlotCreation() {
         });
         const responseJson = await response.json()
         const slotID = responseJson.slotID;
-        if (panel) panel.style.display = "none"
-        if (darkenedSite) darkenedSite.style.display = "none"
+        panel.style.display = "none"
+        darkenedSite.style.display = "none"
+        body.style.overflowY ="auto";
         
         if (eventData) {
             eventData.slots.push({

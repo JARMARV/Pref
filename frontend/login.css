@@ -36,14 +36,29 @@ body{
     justify-self: center;
 }
 .inputStyle1{
+    width:stretch;
     justify-self: center;
     align-self: center;
+    cursor: pointer;
     width: 90%;
     height: 40px;
-    background-color: #334399;
-    border: 2px solid #0c217c;
+    background-color: rgba(66, 77, 141,0.3);;
+    border: none;
     border-radius: 8px;
     color: white;
     padding: 0px 10px;
     font-size: 16px;
+    transition: background-color 0.3s ease , transform 0.3s ease;
+}
+.inputStyle1:hover{
+    background-color: rgba(66, 77, 141,0.7);
+    transform: scaleY(1.05) scaleX(1.02);
+}
+
+.inputStyle1:focus{
+    border:none;
+    box-shadow:none;
+    outline:none;
+    transform: scaleY(1.05) scaleX(1.02);
+    background-color: rgba(66, 77, 141,0.7);
 }
