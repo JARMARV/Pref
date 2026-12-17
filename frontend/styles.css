@@ -126,12 +126,9 @@ body{
     justify-items:center;
 }
 .inputStyle1{
-    width:fill;
     justify-self: center;
     align-self: center;
     cursor: pointer;
-    width: 90%;
-    height: 40px;
     background-color: rgba(66, 77, 141,0.3);;
     border: none;
     border-radius: 8px;
@@ -140,6 +137,26 @@ body{
     font-size: 16px;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
+
+#eventNameInput{ width:90%; height:40px; }
+#startDate{ width:90%; height:40px; }
+#endDate{ width:90%; height:40px; }
+#startTime{ width:90%; height:40px; }
+#endTime{ width:90%; height:40px; }
+#dayOfSlot{ width:90%; height:40px; }
+#startTimeSlot{ width:90%; height:40px; }
+#endTimeSlot{ width:90%; height:40px; }
+#dayOfSlotPanel{ width:90%; height:clamp(35px, 3vw, 40px); }
+#startTimeSlotPanel{ width:90%; height:clamp(35px, 3vw, 40px); }
+#endTimeSlotPanel{ width:90%; height:clamp(35px, 3vw, 40px); }
+#editEventName{ width:90%; height:40px; }
+#editStartDate{ width:90%; height:40px; }
+#editEndDate{ width:90%; height:40px; }
+#editStartTime{ width:90%; height:40px; }
+#editEndTime{ width:90%; height:40px; }
+#organizationnameInput{width: 90%;height: 40px;}
+
+
 .inputStyle1:hover{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleY(1.05) scaleX(1.02);
@@ -164,6 +181,7 @@ body{
 
 #submitSlotCreationButton:hover{
     background-color: rgba(66, 77, 141,0.7);
+    transform: scaleY(1.05) scaleX(1.02);
 }
 
 .inputStyle2{
@@ -175,6 +193,62 @@ body{
     cursor: pointer;
     color: white;
     transition: background-color 0.3s ease , transform 0.3s ease;
+}
+
+#addModuleButton,#disableUserChoiceButton,#saveSlotAndModuleSettings{
+    border-radius: 10px;
+    background-color: rgba(66, 77, 141,0.3);
+    border: none;
+    color: white;
+    align-self: center;
+    height: clamp(35px, 3vw, 40px);
+    width:clamp(35px, 3vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 0;
+    transition: background-color 0.3s ease , transform 0.3s ease;
+}
+#addModuleButton:hover,#disableUserChoiceButton:hover,#saveSlotAndModuleSettings:hover{
+    background-color: rgba(66, 77, 141,0.7);
+    transform: scaleY(1.05) scaleX(1.05);
+}
+#deleteSlotAndModules{
+    height: clamp(35px, 3vw, 40px);
+    width:clamp(35px, 3vw, 40px);
+    border: none;
+    color: white;
+    align-self: center;
+}
+#deleteSlotAndModules:hover{
+    animation:bobbingStrong 0.8s infinite ease-in-out;
+}
+@keyframes bobbingStrong{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.07);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+#adminSlotPanelInputContainer{
+    margin-right: clamp(15px, 2.1vw, 40px);
+    display:flex;
+    flex-direction:row;
+    gap:clamp(4px, 0.8vw, 10px);
+    gap:10px;
+    margin-bottom: 10px;
+}
+#adminSlotPanelButtonContainer{
+    display:flex;
+    flex-direction:row;
+    gap:clamp(4px, 0.8vw, 10px);
+    margin-bottom: 10px;
 }
 .inputStyle2:hover{
     background-color: rgba(66, 77, 141,0.7);
@@ -226,9 +300,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     max-width: 90vw;
     height: auto;
     max-height: 650px;
-    padding: 10px;
+    padding:10px 10px 20px 10px;
+    margin-top: 5px;
     box-sizing: border-box;
     overflow: auto;
+    
+}
+#adminModulePanel::-webkit-scrollbar {
+    height: 10px; 
 }
 #darkenedSite{
     position: fixed;
@@ -464,6 +543,26 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .closePanelButton,.deleteButton{
     background-color: red;
     border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 0;
+    transition: background-color 0.3s ease , transform 0.3s ease;
+}
+.deleteModuleButton:hover{
+    animation:bobbingTopRight 0.8s infinite ease-in-out;
+}
+@keyframes bobbingTopRight{
+    0%{
+        transform:scale(1) translate(13px, -13px);
+    }
+    50%{
+        transform:scale(1.1) translate(12px, -12px);
+    }
+    100%{
+        transform:scale(1) translate(13px, -13px);
+    }
 }
 .closePanelButton{
     width:30px;
@@ -479,8 +578,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     transform: translate(0% ,-100%);
 }
 
-
-
 #SlotAndModuleEditPanel{
     justify-self: center;
     display:none;
@@ -491,13 +588,15 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #adminSlotPanel{
     min-width: 300px ;
     width:auto;
-    min-height: 50px;
+    margin-left:clamp(4px, 0.6vw, 10px);
+    margin-right:clamp(4px, 0.6vw, 10px);
+    height: 70px;
     z-index: 11;
-    background-color:#1e2447;
+    align-items:flex-end;
+    background-color:#121936;
     border-radius: 10px;
-    padding:10px;
+    padding:3px clamp(4px, 0.6vw, 10px) 0px clamp(4px, 0.6vw, 10px);
     display:flex;
-    gap:10px;
     justify-content: center;
 }
 
@@ -659,9 +758,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     height:30px;
     padding:0px;
     border:0px;
+    align-items: center;
+    justify-content: center;
     z-index: 12;
     cursor: pointer;
 }
+
+
+
 .openEventEditorButton,.openOrganizationEditorButton{
     width:auto;
     border-radius: 10px;

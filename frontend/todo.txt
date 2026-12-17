@@ -2,6 +2,7 @@ need to make the site "user friendly" and in general more appealing
 css optimization with something like CSS Dedup or Stylelint
 deutsch/english
 give admins ability to choose fairness and maximum absolute user satisfaction weight
+user feedback
 set cookies to secure : true
 rate limiting for api requests?
 ddos protection?

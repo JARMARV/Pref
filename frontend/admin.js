@@ -1196,7 +1196,7 @@ function createAdminModulePanelSlot(module, isLocked) {
     deleteButton.className = "deleteModuleButton deleteButton";
     deleteButton.type = "button";
     const deleteIcon = document.createElement("img");
-    deleteIcon.src = "icons/close.svg";
+    deleteIcon.src = "icons/delete.svg";
     deleteIcon.alt = "x";
     deleteButton.append(deleteIcon);
 

@@ -96,22 +96,29 @@
     <template id="slotAndModuleEditTemplate">
         <button class="topRightButton closePanelButton closeModulesWindow"><img src="icons\close.svg" alt="x"></button>
         <div id="adminSlotPanel">
-            <div>
-                day
-                <input class="inputStyle1" id="dayOfSlotPanel" type="date" value="2026-06-29">
+            <div id="adminSlotPanelInputContainer">
+                <div class="adminSlotPanelItem">
+                    date
+                    <input class="inputStyle1" id="dayOfSlotPanel" type="date" value="2026-06-29">
+                </div>
+                <div class="adminSlotPanelItem">
+                    start time
+                    <input class="inputStyle1" id="startTimeSlotPanel" type="time" value="09:30">
+                </div>
+                <div class="adminSlotPanelItem">
+                    end time
+                    <input class="inputStyle1" id="endTimeSlotPanel" type="time" value="10:20" >
+                </div>
             </div>
-            <div>
-                start time
-                <input class="inputStyle1" id="startTimeSlotPanel" type="time" value="09:30">
+            <div id="adminSlotPanelButtonContainer">
+                <button id="addModuleButton"><img src="icons\add_slot.svg" alt="add"></button>
+
+                <button id="disableUserChoiceButton"><img src="icons\lock_open.svg" alt="disable choice"></button>
+
+                <button id ="saveSlotAndModuleSettings"><img src="icons\save.svg" alt="save"></button>
+
+                <button class="deleteButton" id ="deleteSlotAndModules"><img src="icons\delete.svg" alt="delete"></button>
             </div>
-            <div>
-                end time
-                <input class="inputStyle1" id="endTimeSlotPanel" type="time" value="10:20" >
-            </div>
-            <button id="addModuleButton"><img src="icons\add_slot.svg" alt="add"></button>
-            <button id="disableUserChoiceButton">disableChoice</button>
-            <button id ="saveSlotAndModuleSettings"><img src="icons\save.svg" alt="save"></button>
-            <button class="deleteButton" id ="deleteSlotAndModules"><img src="icons\delete.svg" alt="delete"></button>
         </div>
         <div id="adminModulePanel"></div>
     </template>
