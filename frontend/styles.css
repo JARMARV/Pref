@@ -170,6 +170,20 @@ body{
     background-color: rgba(66, 77, 141,0.7);
 }
 
+#userSlotPanelInputContainer .inputStyle1{
+    pointer-events: none;
+    cursor: default;
+}
+
+#userSlotPanelInputContainer .inputStyle1:hover,
+#userSlotPanelInputContainer .inputStyle1:focus{
+    border: none;
+    box-shadow: none;
+    outline: none;
+    transform: none;
+    background-color: rgba(66, 77, 141,0.3);
+}
+
 #submitSlotCreationButton{
     border-radius: 10px;
     background-color: rgba(66, 77, 141,0.3);
@@ -195,7 +209,7 @@ body{
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
-#addModuleButton,#disableUserChoiceButton,#saveSlotAndModuleSettings{
+#addModuleButton,#disableUserChoiceButton,#saveSlotAndModuleSettings,#saveUserPreference{
     border-radius: 10px;
     background-color: rgba(66, 77, 141,0.3);
     border: none;
@@ -210,7 +224,7 @@ body{
     line-height: 0;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
-#addModuleButton:hover,#disableUserChoiceButton:hover,#saveSlotAndModuleSettings:hover{
+#addModuleButton:hover,#disableUserChoiceButton:hover,#saveSlotAndModuleSettings:hover,#saveUserPreference:hover{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleY(1.05) scaleX(1.05);
 }
@@ -236,18 +250,19 @@ body{
     }
 }
 
-#adminSlotPanelInputContainer{
+#adminSlotPanelInputContainer,#userSlotPanelInputContainer{
     margin-right: clamp(15px, 2.1vw, 40px);
     display:flex;
     flex-direction:row;
     gap:clamp(4px, 0.8vw, 10px);
-    gap:10px;
-    margin-bottom: 10px;
 }
-#adminSlotPanelButtonContainer{
+#adminSlotPanelButtonContainer,#userSlotPanelButtonContainer{
     display:flex;
     flex-direction:row;
     gap:clamp(4px, 0.8vw, 10px);
+    margin-bottom: 10px;
+}
+.slotPanelItem{
     margin-bottom: 10px;
 }
 .inputStyle2:hover{
@@ -292,7 +307,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
     cursor: pointer;
 }
-#adminModulePanel {
+#adminModulePanel,#userModulePanel {
     display: flex;
     flex-direction: row;
     gap: 10px;
@@ -304,7 +319,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     margin-top: 5px;
     box-sizing: border-box;
     overflow: auto;
-    
 }
 #adminModulePanel::-webkit-scrollbar {
     height: 10px; 
@@ -499,8 +513,8 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     color:aqua
 }
 
-.adminModulePanelSlot {
-    min-width: 100px;
+.adminModulePanelSlot,.userModulePanelSlot {
+    min-width: 150px;
     width: auto;
     margin: 5px 5px 0px 0px;
     min-height: 300px;
@@ -585,7 +599,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     max-width: 90vw;
     z-index: 11;
 }
-#adminSlotPanel{
+#adminSlotPanel,#userSlotPanel{
     min-width: 300px ;
     width:auto;
     margin-left:clamp(4px, 0.6vw, 10px);
