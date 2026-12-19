@@ -1,8 +1,8 @@
-const loginButton = document.getElementById("loginButton!");
+const loginButton = document.getElementById("loginButton");
 const loginPanel = document.getElementById("loginPanel");
 const darkenedSite = document.getElementById("darkenedSite");
 const userNameInput = document.getElementById("userName");
-const organizationInput = document.getElementById("establishmentID");
+const organizationInput = document.getElementById("organizationID");
 const passwordInput = document.getElementById("password");
 const title = document.getElementById("title");
 const authSites = ["tempToUser.html", "user.html", "admin.html" , "superUser.html"];

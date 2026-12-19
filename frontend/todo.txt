@@ -7,7 +7,8 @@ set cookies to secure : true
 rate limiting for api requests?
 ddos protection?
 
+dark/light mode
+setting for the visually impaired( Font/img size and high contrast color)
 choosing if a slot is mandatory to attend or not
 choosing between relative and absolute max user so either eg 20 users or 45% of users
-dark/light mode
 send error messages to admin when trying to lock an event to figure out what they have to change

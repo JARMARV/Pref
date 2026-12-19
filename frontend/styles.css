@@ -446,7 +446,10 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     flex-wrap: nowrap;
     border:0px;
     border-radius: 10px;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease ,background-color 0.2s ease;
+}
+.calendarSlotInactive:hover,.calendarSlotInactive:focus{
+    transform: scaleY(1.05) scaleX(1.05);
 }
 .calendarModule:first-child{
     margin-left: 0px;
@@ -507,6 +510,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     border-radius: 10px;
 
 }
+
 .calendarModule > *{
     overflow:hidden;
     white-space: nowrap;
