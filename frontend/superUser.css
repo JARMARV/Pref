@@ -1,4 +1,22 @@
+
+#panel[data-panel="organizationsTemplate"]{
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    justify-items: baseline;
+}
+
+#organizationsPanelContainer{
+    display: flex;
+    flex-direction: column;
+
+}
+
 #organizationsHeaderContainer{
+    min-height:60px;
+    font-size: 20px;
+    padding-bottom: 10px;
+    align-content: center;
     flex-direction: column;
     width:auto;
     box-sizing:border-box;
@@ -17,7 +35,40 @@
     display:flex;
     flex-direction: column;
     overflow-y: auto;
-    padding-left: 8px;
     flex: 1;
-    scrollbar-gutter: stable;
+    scrollbar-gutter: stable both-edges;
+    max-height: 70vh;
 }
+.organizationButton{
+    width:100%;
+    height:auto;
+    font-size: 15px;
+    width: 250px;
+    border-radius: 10px;
+    border: None;
+    color: white;
+    overflow-wrap: break-word;
+    background-color: rgba(66, 77, 141,0.3);
+    transition: background-color 0.3s ease , transform 0.3s ease;
+}
+#organizationsHeader{
+    font-size: 20px;
+    text-align: center;
+}
+
+#panel[data-panel="organizationEditingTemplate"]{
+    justify-items: center;
+}
+
+#organizationEditorButtonsContainer{
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+#organizationEditingTitle{
+    font-size: 20px;
+    height:50px;
+    align-content: center;
+    padding-bottom: 10px;
+}
+

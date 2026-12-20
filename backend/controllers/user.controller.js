@@ -230,19 +230,35 @@ export const deleteUsers = async (req,res, next) => {
     const client = await pool.connect();
 
     try{
-        const result = await client.query(
-            `
-            DELETE FROM users
-            WHERE user_id = ANY($1::uuid[])
-            AND organization_id = $2
-            AND authorization_level BETWEEN $4 AND $3
-            RETURNING user_id;
-            `,
-            [selectedUsers,organizationID,maxDeletionLevelPos,maxDeletionLevelNeg]
-        );
-        if (result.rowCount !== selectedUsers.length) {
+        let resultArray = []
+        if (req.user.authorizationLevel === 3){
+            const result = await client.query(
+                `
+                DELETE FROM users
+                WHERE user_id = ANY($1::uuid[])
+                AND authorization_level BETWEEN $3 AND $2
+                RETURNING user_id;
+                `,
+                [selectedUsers,maxDeletionLevelPos,maxDeletionLevelNeg]
+            );
+            resultArray = result.rows
+        }
+        else{
+            const result = await client.query(
+                `
+                DELETE FROM users
+                WHERE user_id = ANY($1::uuid[])
+                AND organization_id = $2
+                AND authorization_level BETWEEN $4 AND $3
+                RETURNING user_id;
+                `,
+                [selectedUsers,organizationID,maxDeletionLevelPos,maxDeletionLevelNeg]
+            );
+            resultArray = result.rows
+        }
+        if (resultArray.length !== selectedUsers.length) {
             return next(createAppError(
-                `couldnt delete ${selectedUsers.length - result.rowCount} user/s`,
+                `couldnt delete ${selectedUsers.length - resultArray.length} user/s`,
                 409
             ));
         }

@@ -138,6 +138,7 @@ body{
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
+#editOrganizationName{ width:90%; height:40px; }
 #eventNameInput{ width:90%; height:40px; }
 #startDate{ width:90%; height:40px; }
 #endDate{ width:90%; height:40px; }
@@ -665,10 +666,11 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     width:50px;
 }
 .eventButtonContainer,.organizationButtonContainer{
-    width:fill;
+    width:auto;
     padding:5px 5px 5px 5px;
     position: relative;
     display:flex;
+    gap:10px;
     flex-direction: row;
     min-height:60px;
     background-color: #121936;
@@ -678,6 +680,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #standardUserContainer,#tempUserContainer{
     background-color: #121936;
     margin:5px;
+    min-height: 300px;
     border-radius: 10px;
     width:auto;
     position: relative;
@@ -723,10 +726,9 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     flex: 0 0 auto;
 }
 
-.eventButton,.organizationButton{
+.eventButton{
     width:100%;
-    height:fill;
-    margin-right: 5px;
+    height:auto;
     border-radius: 10px;
     border: None;
     max-width: 200px;

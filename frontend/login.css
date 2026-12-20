@@ -38,14 +38,13 @@ body{
     align-items: center;
     background-color: #1e2447;
 }
-#headerTitle{
-    font-size: 30px;
-}
+
 #title{
     font-size: 20px;
     margin:10px;
 }
 #headerTitle{
+    font-size: 30px;
     justify-self: center;
     align-self: center;
 }

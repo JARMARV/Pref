@@ -57,11 +57,16 @@ async function showPanel(templateID, display, panelData) {
         case "organizationsTemplate":{
             renderOrganizationsPanel();
             addOrganizationsPanelLogic();
+            sortOrganizationList()
             break;
         }
         case "organizationManagementTemplate":{
             await renderOrganizationPanel(panelData);
             addOrganizationManagementPanelLogic(panelData);
+            break;
+        }
+        case "organizationEditingTemplate":{
+            addOrganizationEditingPanelLogic(panelData);
             break;
         }
         case "createOrganizationTemplate":{
@@ -115,7 +120,12 @@ function renderOrganizationsPanel(){
         const organizationButton = document.createElement("button");
         organizationButton.className = "organizationButton";
         organizationButton.textContent = organization.organization_name;
-        organizationContainer.append(organizationButton);
+
+        const openOrganizationEditorButton = document.createElement("button");
+        openOrganizationEditorButton.className = "openOrganizationEditorButton";
+        openOrganizationEditorButton.innerHTML = '<img src="icons/edit.svg" alt="Edit">';
+
+        organizationContainer.append(organizationButton, openOrganizationEditorButton);
         organizationButtonsContainer.append(organizationContainer);
     }
 }
@@ -128,10 +138,90 @@ function addOrganizationsPanelLogic(){
         })
     }
 
+    const openOrganizationEditorButtons = document.getElementsByClassName("openOrganizationEditorButton");
+    for (const button of openOrganizationEditorButtons) {
+        button.addEventListener("click", () => {
+            const organizationID = button.parentElement.id;
+            const organization = organizations.find(item => item.organization_id === organizationID);
+            if (!organization) return;
+
+            showPanel("organizationEditingTemplate", "grid", organization);
+        });
+    }
+
     const createOrganizationButton = document.getElementById("createOrganizationButton");
     createOrganizationButton.addEventListener("click", () => {
         showPanel("createOrganizationTemplate", "flex","");
     })
+}
+
+function addOrganizationEditingPanelLogic(organization) {
+    const organizationEditingPanel = document.getElementById("panel");
+    const organizationNameInput = document.getElementById("editOrganizationName");
+    const closeOrganizationEditor = document.getElementById("closeOrganizationEditor");
+    const saveOrganizationButton = document.getElementById("editOrganizationSettingsButton");
+    const deleteOrganizationButton = document.getElementById("deleteOrganizationButton");
+
+    organizationEditingPanel.dataset.organizationID = organization.organization_id;
+    organizationNameInput.value = organization.organization_name;
+
+    closeOrganizationEditor.addEventListener("click", () => {
+        showPanel("organizationsTemplate", "flex", "");
+    });
+
+    saveOrganizationButton.addEventListener("click", async () => {
+        const organizationName = organizationNameInput.value.trim();
+        if (!organizationName) {
+            alert("Please enter an organization name");
+            return;
+        }
+
+        const response = await fetch(
+            `${apiURL}/api/v1/organization/organization/${organizationEditingPanel.dataset.organizationID}`,
+            {
+                method: "PATCH",
+                credentials: "include",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ organizationName })
+            }
+        );
+        const responseJson = await response.json();
+        if (!responseJson.success) {
+            alert("Could not update organization");
+            return;
+        }
+
+        const updatedOrganization = organizations.find(
+            item => item.organization_id === organizationEditingPanel.dataset.organizationID
+        );
+        if (updatedOrganization) {
+            updatedOrganization.organization_name = organizationName;
+        }
+        showPanel("organizationsTemplate", "flex", "");
+    });
+
+    deleteOrganizationButton.addEventListener("click", async () => {
+        if (!confirm(`Delete organization "${organization.organization_name}"?`)) return;
+
+        const response = await fetch(
+            `${apiURL}/api/v1/organization/organization/${organizationEditingPanel.dataset.organizationID}`,
+            {
+                method: "DELETE",
+                credentials: "include"
+            }
+        );
+        const responseJson = await response.json();
+        if (!responseJson.success) {
+            alert("Could not delete organization");
+            return;
+        }
+
+        organizations = organizations.filter(
+            item => item.organization_id !== organizationEditingPanel.dataset.organizationID
+        );
+        selectedOrganizationUUID = "";
+        showPanel("organizationsTemplate", "flex", "");
+    });
 }
 
 
@@ -224,7 +314,7 @@ function addOrganizationManagementPanelLogic(organizationID){
                 alert("no users to delete selected")
                 return
             }
-            const response2 = await fetch(apiURL + "/api/v1/users/organization/"+selectedOrganizationUUID, {
+            const response2 = await fetch(apiURL + "/api/v1/users/", {
                 method: "DELETE",
                 credentials: "include",
                 headers:{"Content-Type": "application/json"},
@@ -405,7 +495,17 @@ function addOrganizationCreationPanelLogic(){
     }
 }
 
+function sortOrganizationList() {
+    const organizationsList = document.getElementById("organizationButtonsContainer");
+    const organizationContainers = Array.from(organizationsList.children);
+    organizationContainers.sort((a, b) => {
+        const nameA = a.querySelector(".organizationButton").textContent;
+        const nameB = b.querySelector(".organizationButton").textContent;
 
+        return nameA.localeCompare(nameB);
+    });
+    organizationsList.replaceChildren(...organizationContainers);
+}
 
 
 
