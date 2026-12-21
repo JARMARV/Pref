@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAdmin, requireUser, verifyToken,requireOwnEvent,requireSlotInEvent,requireModuleInSlot } from '../middlewares/auth.middleware.js';
+import { requireAdmin, requireUser, verifyToken,requireOwnEvent,requireSlotInEvent,requireModuleInSlot,requireEventUnlocked } from '../middlewares/auth.middleware.js';
 import { asyncHandler } from '../middlewares/async.handler.js';
 
 import { 
@@ -31,7 +31,7 @@ const eventRouter = Router();
 
 eventRouter.post('/create/event', requireAdmin, asyncHandler(newEvent));
 eventRouter.post('/create/:eventID/slot', requireAdmin, asyncHandler(requireOwnEvent), asyncHandler(newSlot));
-eventRouter.post('/create/:eventID/:slotID/module', requireAdmin,asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent), asyncHandler(newModule));
+eventRouter.post('/create/:eventID/:slotID/module', requireAdmin,asyncHandler(requireEventUnlocked),asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent), asyncHandler(newModule));
 
 
 //--aquisition--
@@ -55,7 +55,7 @@ eventRouter.patch('/assignments/:eventID/:slotID', requireAdmin,asyncHandler(req
 
 eventRouter.delete('/event/:eventID', requireAdmin,asyncHandler(requireOwnEvent), asyncHandler(deleteEvent));
 eventRouter.delete('/event/:eventID/:slotID', requireAdmin,asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent), asyncHandler(deleteSlot));
-eventRouter.delete('/event/:eventID/:slotID/:moduleID',requireAdmin,asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent),asyncHandler(requireModuleInSlot), asyncHandler(deleteModule));
+eventRouter.delete('/event/:eventID/:slotID/:moduleID',requireAdmin,asyncHandler(requireEventUnlocked),asyncHandler(requireOwnEvent),asyncHandler(requireSlotInEvent),asyncHandler(requireModuleInSlot), asyncHandler(deleteModule));
 eventRouter.delete('/assignments/:eventID', requireAdmin,asyncHandler(requireOwnEvent), asyncHandler(deleteAssignments))
 
 

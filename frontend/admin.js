@@ -142,8 +142,9 @@ async function renderEventSelector(){
         const startTime = document.getElementById("startTime");
         const endTime = document.getElementById("endTime");
         darkenedSite.style.display = "block";
-        endDate.value = "2026-07-31";
-        startDate.value = "2026-07-31";
+        const today = new Date().toISOString().split("T")[0];
+        endDate.value = today;
+        startDate.value = today;
         startTime.value = "00:00";
         endTime.value = "23:59";
     };
@@ -314,6 +315,12 @@ function bindSlotCreation() {
     const dayOfSlot = document.getElementById("dayOfSlot");
     const startTimeSlot = document.getElementById("startTimeSlot");
     const endTimeSlot = document.getElementById("endTimeSlot");
+    const eventStartTime = eventData.startDate.split("T");
+    const eventEndTime = eventData.endDate.split("T");
+    dayOfSlot.value = eventStartTime[0];
+    startTimeSlot.value = eventStartTime[1];
+    endTimeSlot.value = eventEndTime[1];
+
     const closeSlotCreationButton= document.getElementById("closeSlotCreationButton");
     if (closeSlotCreationButton){
         closeSlotCreationButton.addEventListener("click", () =>{
@@ -347,6 +354,17 @@ function bindSlotCreation() {
         if (!(slotStartTime < slotEndTime) ) {
             alert("It seems the slot should start after it ends with the current specifications")
             return
+        }
+
+        const slotStart = new Date(`${slotDay}T${slotStartTime}`);
+        const slotEnd = new Date(`${slotDay}T${slotEndTime}`);
+
+        const eventStart = new Date(eventData.startDate);
+        const eventEnd = new Date(eventData.endDate);
+
+        if (slotStart < eventStart || slotEnd > eventEnd) {
+            alert("The specified Slot would be outside the bounds of the event");
+            return;
         }
         
         
@@ -644,11 +662,17 @@ else{
  */
 function bindCalendarSettings() {
     const submitCalendarSettingsButton = document.getElementById("submitCalendarSettingsButton");
+    const closeCalendarSettingsButton = document.getElementById("closeCalendarSettingsButton");
     const startTime = document.getElementById("startTime");
     const endTime = document.getElementById("endTime");
     const startDate = document.getElementById("startDate");
     const endDate = document.getElementById("endDate");
     const eventNameInput = document.getElementById("eventNameInput");
+    if (closeCalendarSettingsButton) {
+        closeCalendarSettingsButton.addEventListener("click", () => {
+            renderEventSelector();
+        });
+    }
     if (submitCalendarSettingsButton) {
     submitCalendarSettingsButton.addEventListener("click",async event => {
         if (!endDate?.value || !startDate?.value || !startTime?.value || !endTime?.value || !eventNameInput?.value) {
@@ -1191,7 +1215,7 @@ function createAdminModulePanelSlot(module, isLocked) {
     const modulePanelSlot = document.createElement("div");
     modulePanelSlot.className = "adminModulePanelSlot";
     modulePanelSlot.id = module.moduleID ?? "";
-
+    
     const deleteButton = document.createElement("button");
     deleteButton.className = "deleteModuleButton deleteButton";
     deleteButton.type = "button";
@@ -1329,9 +1353,13 @@ function bindModulePanelInteractions() {
  */
 function addSlotEditingPanelLogic() {
     bindModulePanelInteractions();
-    addModuleButton = document.getElementById("addModuleButton");
+    const addModuleButton = document.getElementById("addModuleButton");
     if (addModuleButton && adminModulePanel) {
         addModuleButton.onclick = async () => {
+            if (eventData.isLocked){
+                alert("to delete or add modules to a slot please unlock the event")
+                return
+            }
             const selectedSlotUUID = SlotAndModuleEditPanel.dataset.idOfSelectedSlot;
             // Create a new module on the server
             const response = await fetch(apiURL + "/api/v1/events/create/" + eventID + "/" + selectedSlotUUID + "/module", {
@@ -1451,6 +1479,10 @@ function deleteModuleButtons() {
 
     for (const button of deleteButtons) {
         button.addEventListener("click", async event => {
+            if (eventData.isLocked){
+                alert("to delete or add modules to a slot please unlock the event")
+                return
+            }
             const selectedSlotUUID =
                 SlotAndModuleEditPanel.dataset.idOfSelectedSlot;
 

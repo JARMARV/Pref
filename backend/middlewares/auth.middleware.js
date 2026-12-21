@@ -203,3 +203,28 @@ export const requireOwnOrganization = async (req, res, next) => {
     }
 };
 
+export const requireEventUnlocked = async (req, res, next) => {
+    const eventID = req.params.eventID;
+    if (!eventID) {
+        return next(createAppError("Missing eventID", 400));
+    }
+    try {
+        const result = await pool.query(
+            `SELECT is_locked FROM events
+             WHERE event_id = $1`,
+            [eventID]
+        );
+
+        if (result.rowCount === 0) {
+            return next(createAppError("Event not found", 404));
+        }
+        if (result.rows[0].is_locked) {
+            return next(createAppError("Event is locked", 400));
+        }
+        next();
+    } catch (error) {
+        next(error);
+    }
+};
+
+

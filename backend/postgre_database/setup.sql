@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS modules (
     module_name TEXT NOT NULL,
     capacity INT NOT NULL DEFAULT 0,
     is_entangled BOOLEAN NOT NULL DEFAULT FALSE
+
 );
 
 CREATE TABLE IF NOT EXISTS user_preferences (
@@ -89,9 +90,9 @@ CREATE TABLE IF NOT EXISTS users_in_events (
 );
 
 CREATE TABLE IF NOT EXISTS assignments (
-    module_id UUID NOT NULL REFERENCES modules(module_id),
-    user_id UUID NOT NULL REFERENCES users(user_id),
-    event_id UUID NOT NULL REFERENCES events(event_id),
+    module_id UUID NOT NULL REFERENCES modules(module_id) ON DELETE CASCADE,
+    user_id UUID NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    event_id UUID NOT NULL REFERENCES events(event_id) ON DELETE CASCADE,
     CONSTRAINT unique_user_module_combination
         UNIQUE (user_id, module_id)
 );
