@@ -7,6 +7,7 @@ set cookies to secure : true
 rate limiting for api requests?
 ddos protection?
 
+figure out what font to use
 dark/light mode
 deleting slots when changing event start/end date if they would fall out of event bounds
 grey out days in the calendar that are displayed but outside of event bounds

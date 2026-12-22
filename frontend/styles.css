@@ -6,6 +6,8 @@ html{
     scrollbar-gutter: stable;
 }
 img{
+    min-width: 25px;
+    max-width: 35px;
     height:100%;
     width:100%;
 }
@@ -101,6 +103,36 @@ body{
     justify-self: center;
     top:140px;
 }
+label{
+    cursor:pointer;
+    width:100%;
+}
+.inputContainer{
+    margin-left:10px;
+    margin-right:10px;
+    align-items: flex-start;
+    display:flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    width:auto;
+    padding:7px 7px 7px 7px;
+    background-color: #121936;
+    border-radius:10px;
+    gap :2px;
+}
+.inputContainer label{
+    margin-left:3px;
+    color:#dedee3;
+    font-size:1rem;
+    cursor:pointer;
+}
+.inputContainer .inputStyle1{
+    align-self:stretch;
+    box-sizing:border-box;
+}
 #panel{
     max-width:90vw;
     background-color:#1e2447;
@@ -144,25 +176,28 @@ body{
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
-#editOrganizationName{ width:90%; height:40px; }
-#eventNameInput{ width:90%; height:40px; }
-#startDate{ width:90%; height:40px; }
-#endDate{ width:90%; height:40px; }
-#startTime{ width:90%; height:40px; }
-#endTime{ width:90%; height:40px; }
-#dayOfSlot{ width:90%; height:40px; }
-#startTimeSlot{ width:90%; height:40px; }
-#endTimeSlot{ width:90%; height:40px; }
+
+#dayOfSlot{ width:100%; height:40px; }
+#startTimeSlot{ width:100%; height:40px; }
+#endTimeSlot{ width:100%; height:40px; }
 #dayOfSlotPanel{ width:90%; height:clamp(35px, 3vw, 40px); }
 #startTimeSlotPanel{ width:90%; height:clamp(35px, 3vw, 40px); }
 #endTimeSlotPanel{ width:90%; height:clamp(35px, 3vw, 40px); }
-#editEventName{ width:90%; height:40px; }
-#editStartDate{ width:90%; height:40px; }
-#editEndDate{ width:90%; height:40px; }
-#editStartTime{ width:90%; height:40px; }
-#editEndTime{ width:90%; height:40px; }
-#organizationnameInput{width: 90%;height: 40px;}
 
+.formContainer{
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+}
+
+
+
+#organizationnameInput,#editEndTime,#editStartTime,#editEndDate,#editStartDate,
+#editOrganizationName,#eventNameInput,#startDate,#endDate,#startTime,#endTime,#editEventName
+{
+    width: 250px;
+    height: 40px;
+}
 
 .inputStyle1:hover{
     background-color: rgba(66, 77, 141,0.7);
@@ -297,17 +332,7 @@ body{
     margin-bottom:30px;
     font-size: 20px;
 }
-.slotCreationInputContainer{
-    display:flex;
-    flex-direction:column;
-    align-items:left;
-    width:100%;
-    margin-bottom:20px;
-    padding:5px 7px 5px 7px;
-    background-color: #121936;
-    border-radius:10px;
-    gap :5px;
-}
+
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
@@ -339,9 +364,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     width: 100%;
     height: 100%
 }
-#submitCalendarSettingsButton{
-    justify-self: center;
-}
+
 #mainCalendar{
     margin-left:40px;
     margin-right:40px;
@@ -686,9 +709,33 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     background-color: rgba(66, 77, 141,0.9);
     transform: scale(1.05)
 }
+#editEventSettingsButton,#submitCalendarSettingsButton {
+    border:none;
+    border-radius: 10px;
+    height:40px;
+    width:60px;
+}
+#eventEditorButtonsContainer > :only-child,#createEventButtonContainer > :only-child {
+    margin-inline: auto;
+}
+#deleteEventButton{
+    border:none;
+    height:40px;
+    width:60px;
+}
+#eventEditorButtonsContainer,#createEventButtonContainer{
+    margin-top: 20px;
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width:240px;
+    
+}
 .eventButtonContainer,.organizationButtonContainer{
-    width:auto;
-    padding:5px 5px 5px 5px;
+    width:250px;
+    padding:7px;
+    margin-left: 2px;
+    margin-right: 2px;
     position: relative;
     display:flex;
     gap:10px;
@@ -769,14 +816,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     transform: scaleX(1.02) scaleY(1.05);
 }
 #eventsHeader,#organizationsHeader,#eventEditingTitle,#calendarSettingsHeader{
-    font-size: 1.5rem;
-}
-#eventsheaderContainer{
+    font-size: 2rem !important;
     min-height:60px;
     font-size: 20px;
     padding-bottom: 10px ;
     align-content: center;
 }
+
 #eventButtonsContainer{
     min-width:250px;
     height:auto;

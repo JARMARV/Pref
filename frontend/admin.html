@@ -25,9 +25,7 @@
 
     <template id="eventSelectorTemplate">
         <button class="topRightButton" id="createEventButton"><img src="icons\add.svg" alt=""></button>
-        <div id="eventsheaderContainer">
-            <div id="eventsHeader">Select Event</div>
-        </div>
+        <div id="eventsHeader">Select Event</div>
         <div id="eventButtonsContainer"></div>
     </template>
 
@@ -43,30 +41,31 @@
         <div>
             <div id="calendarSettingsHeader">Create Event</div>
         </div>
-        <div>
-            Event name
-            <input class="inputStyle1" id="eventNameInput" type="text" value="" placeholder="Event name">
+        <div class="formContainer">
+            <div class="inputContainer">
+                <label for="eventNameInput">Event Name</label>
+                <input class="inputStyle1" id="eventNameInput" type="text" value="" placeholder="Event name">
+            </div>
+            <div class="inputContainer">
+                <label for="startDate">Start Date</label>
+                <input class="inputStyle1" id="startDate" type="date" value="">
+            </div>
+            <div class="inputContainer">
+                <label for="endDate">End Date</label>
+                <input class="inputStyle1" id="endDate" type="date" value="">
+            </div>
+            <div class="inputContainer">
+                <label for="startTime">Earliest Start Time</label>
+                <input class="inputStyle1" id="startTime" type="time" value="">
+            </div>
+            <div class="inputContainer">
+                <label for="endTime">Latest End Time</label>
+                <input class="inputStyle1" id="endTime" type="time" value="" >
+            </div>
         </div>
-        <div>
-            start date
-            <input class="inputStyle1" id="startDate" type="date" value="">
+        <div id="createEventButtonContainer">
+            <button id="submitCalendarSettingsButton"><img src="icons\save.svg" alt="submit"></button>
         </div>
-        <div>   
-            end date
-            <input class="inputStyle1" id="endDate" type="date" value="">
-        </div>
-        <div>
-            earliest start time
-            <input class="inputStyle1" id="startTime" type="time" value="">
-        </div>
-        <div>
-            latest end time
-            <input class="inputStyle1" id="endTime" type="time" value="" >
-        </div>
-
-        <button id="submitCalendarSettingsButton">
-            submit
-        </button>
     </template>
 
     
@@ -76,16 +75,16 @@
             <div id="adminSlotCreationHeader">
                 New Slot
             </div>
-            <div class="slotCreationInputContainer">
-                Date
+            <div class="inputContainer slotCreationInputContainer">
+                <label for="dayOfSlot">Date</label>
                 <input class="inputStyle1" id="dayOfSlot" type="date" value="">
             </div>
-            <div class="slotCreationInputContainer">
-                Start
+            <div class="inputContainer slotCreationInputContainer">
+                <label for="startTimeSlot">Start Time</label>
                 <input class="inputStyle1" id="startTimeSlot" type="time" value="">
             </div>
-            <div class="slotCreationInputContainer">
-                End
+            <div class="inputContainer slotCreationInputContainer">
+                <label for="endTimeSlot">End Time</label>
                 <input class="inputStyle1" id="endTimeSlot" type="time" value="" >
             </div>
             <button id="submitSlotCreationButton" class="scaleHover">
@@ -98,16 +97,16 @@
         <button class="topRightButton closePanelButton closeModulesWindow"><img src="icons\close.svg" alt="x"></button>
         <div id="adminSlotPanel">
             <div id="adminSlotPanelInputContainer">
-                <div class="slotPanelItem adminSlotPanelItem">
-                    date
+                <div class="inputContainer slotPanelItem adminSlotPanelItem">
+                    <label for="dayOfSlotPanel">Date</label>
                     <input class="inputStyle1" id="dayOfSlotPanel" type="date" value="2026-06-29">
                 </div>
-                <div class="slotPanelItem adminSlotPanelItem">
-                    start time
+                <div class="inputContainer slotPanelItem adminSlotPanelItem">
+                    <label for="startTimeSlotPanel">Start Time</label>
                     <input class="inputStyle1" id="startTimeSlotPanel" type="time" value="09:30">
                 </div>
-                <div class="slotPanelItem adminSlotPanelItem">
-                    end time
+                <div class="inputContainer slotPanelItem adminSlotPanelItem">
+                    <label for="endTimeSlotPanel">End Time</label>
                     <input class="inputStyle1" id="endTimeSlotPanel" type="time" value="10:20" >
                 </div>
             </div>
@@ -130,29 +129,31 @@
         <div>
             <div id="eventEditingTitle">Edit Event</div>
         </div>
-        <div>
-            Event name
-            <input class="inputStyle1" id="editEventName" type="text" value="" placeholder="Event name">
-        </div>
-        <div>
-            start date
-            <input class="inputStyle1" id="editStartDate" type="date" value="">
-        </div>
-        <div>   
-            end date
-            <input class="inputStyle1" id="editEndDate" type="date" value="">
-        </div>
-        <div>
-            earliest start time
-            <input class="inputStyle1" id="editStartTime" type="time" value="">
-        </div>
-        <div>
-            latest end time
-            <input class="inputStyle1" id="editEndTime" type="time" value="" >
+        <div class="formContainer">
+            <div class="inputContainer">
+                <label for="editEventName">Event Name</label>
+                <input class="inputStyle1" id="editEventName" type="text" value="" placeholder="Event name">
+            </div>
+            <div class="inputContainer">
+                <label for="editStartDate">Start Date</label>
+                <input class="inputStyle1" id="editStartDate" type="date" value="">
+            </div>
+            <div class="inputContainer">
+                <label for="editEndDate">End Date</label>
+                <input class="inputStyle1" id="editEndDate" type="date" value="">
+            </div>
+            <div class="inputContainer">
+                <label for="editStartTime">Earliest Start Time</label>
+                <input class="inputStyle1" id="editStartTime" type="time" value="">
+            </div>
+            <div class="inputContainer">
+                <label for="editEndTime">Latest End Time</label>
+                <input class="inputStyle1" id="editEndTime" type="time" value="" >
+            </div>
         </div>
         <div id="eventEditorButtonsContainer">
-            <button id="editEventSettingsButton">submit</button>
-            <button class="deleteButton" id="deleteEventButton">delete</button>
+            <button id="editEventSettingsButton"><img src="icons\save.svg" alt="save"></button>
+            <button class="deleteButton" id="deleteEventButton"><img src="icons\delete.svg" alt="delete"></button>
         </div>
         
     </template>
