@@ -1,8 +1,7 @@
 
 import express from 'express';
 
-import { PORT } from './config/env.js';
-import {ORIGIN} from './config/env.js';
+import { PORT , ALLOWED_ORIGINS} from './config/env.js';
 
 import eventRouter from './routes/event.routes.js';
 import userRouter from './routes/user.routes.js';
@@ -12,18 +11,36 @@ import errorMiddleware from './middlewares/error.middleware.js';
 import { createAppError } from './middlewares/app.error.js';
 import cookieParser from 'cookie-parser';
 import cors from "cors";
-
+import path from "path"
 import pool from './postgre_database/database.js';
+
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: false }));
+
 app.use(cors({
-    origin: ORIGIN,
-    credentials: true,
+    origin: (origin, callback) => {
+        if (!origin || ALLOWED_ORIGINS.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true
 }));
+
+app.get('/.well-known/appspecific/com.chrome.devtools.json', (req, res) => {
+    res.status(204).end();
+});
+
+app.use(express.static(path.join(__dirname, "public")));
 
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/users', userRouter);
@@ -31,6 +48,7 @@ app.use('/api/v1/events', eventRouter);
 app.use('/api/v1/organization', organizationRouter);
 
 app.use((req, res, next) => {
+    console.warn("Unmatched request:", req.method, req.path);
     next(createAppError("Not found", 404));
 });
 
@@ -48,12 +66,11 @@ setInterval(async () => {
         console.log(`Deleted ${result.rowCount} expired users`)
 
     }catch(error){
-        console.error("Failed to delete expired users:",error);
+        console.warn("Failed to delete expired users:",error);
     }
-}, 60 * 60 * 1000 * 24);
+}, 1000 * 60 * 60 * 24);
 
-
-app.listen(PORT, () => {
+app.listen(PORT,"0.0.0.0",() => {
     console.log (`running on port ${ PORT } ?`);
 });
 
