@@ -550,7 +550,7 @@ function bindSlotSaving() {
  * Opens/closes the user panel and handles clicking outside to close
  */
 if (userButton) {
-    userButton.addEventListener("click", () => {
+    userButton.addEventListener("click", async () => {
 
         const closeUserPanel = (event) => {
             if (!userPanel.contains(event.target) && !userButton.contains(event.target)) {
@@ -563,7 +563,9 @@ if (userButton) {
             document.removeEventListener("click", closeUserPanel);
             return;
         }
+        const response = await fetch(`/locales/${localStorage.language}.json`);
 
+        languageButton.innerHTML = `<img src="${response.buttonSvg}>" alt="Language">`
         userPanel.style.display = "flex";
         languageSelectionPanel.style.display = "none";
         
@@ -1558,7 +1560,7 @@ function bindAddUserButton(){
             };
             savedUserInfo.set(tempUserID, tempUserInfo);
         }
-        showAdminPanel("userManagementTemplate", "grid")
+        showAdminPanel("userManagementTemplate", "grid");
     })
 }
 

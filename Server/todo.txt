@@ -1,3 +1,5 @@
+fix weird week button behaviour (check different event date bounds)
+i think events can end before they start (fix that future me)
 need to make the site "user friendly" and in general more appealing
 css optimization with something like CSS Dedup or Stylelint
 deutsch/english
