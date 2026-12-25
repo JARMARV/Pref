@@ -52,14 +52,16 @@ body{
     justify-self: center;
     align-self: center;
 }
-#lowerLoginPanel{
+#lowerLoginPanel,
+#lowerCreateAccountPanel{
     display:flex;
     flex-direction: column;
     gap:10px;
     margin-top:10px;
     align-items: center;
 }
-#loginButton{
+#loginButton,
+#createAccountButton{
     width:90%;
     height:40px;
     margin-top:15px;
@@ -67,6 +69,10 @@ body{
     border:none;
     background-color: rgba(66, 77, 141,0.5);
     transition: background-color 0.3s ease , transform 0.3s ease;
+}
+ #createAccountButton{
+    color:#dedee3;
+    font-size:16px;
 }
 .inputStyle1{
     justify-self: center;
@@ -114,7 +120,7 @@ body{
 #createAccountPanel .inputStyle1{
     height: 40px;
 }
-.inputStyle1:hover, #loginButton:hover{
+.inputStyle1:hover, #loginButton:hover, #createAccountButton:hover{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleY(1.05) scaleX(1.02);
 }

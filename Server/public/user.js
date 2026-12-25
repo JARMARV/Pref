@@ -22,10 +22,12 @@ const weekButtonLeft = document.getElementById("weekButtonLeft"); // Button to g
 const weekButtonRight = document.getElementById("weekButtonRight"); // Button to go to next week
 
 // ---- User Panel Elements ----
-const userButton = document.getElementById("userButton"); // Button to toggle user panel
 const userPanel = document.getElementById("userPanel"); // Panel showing user options
 const logoutButton = document.getElementById("logoutButton"); // Button to logout
+
+//----- Header Elements -----------
 const selectEventButton = document.getElementById("selectEventButton"); // Button to open event selection
+const userButton = document.getElementById("userButton"); // Button to toggle user panel
 
 // ---- User Slot Editing Elements ----
 let userModulePanel;

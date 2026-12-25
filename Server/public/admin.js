@@ -24,6 +24,8 @@ const weekButtonRight = document.getElementById("weekButtonRight"); // Button to
 const userButton = document.getElementById("userButton"); // Button to toggle user panel
 const userPanel = document.getElementById("userPanel"); // Panel showing user options
 const logoutButton = document.getElementById("logoutButton"); // Button to logout
+const languageButton = document.getElementById("languageButton"); // Button to change the site language
+const languageSelectionPanel = document.getElementById("languageSelectionPanel")//Panel on the side of userpanel holding buttons to choose site language
 
 //---- User Management Elements ----
 const usersOfEventButton = document.getElementById("usersOfEventButton"); // Button to open user management panel#
@@ -125,7 +127,7 @@ async function initialize()  {
         console.log(eventData);
         renderCalendar();
     }
-
+    renderAndBindLanguageButtons()
 } 
 
 //fetches all events of the organization of the admin and renders them in the event selection panel
@@ -556,14 +558,14 @@ if (userButton) {
                 document.removeEventListener("click", closeUserPanel);
             }
         };
-        if (userPanel.style.display === "grid") {
+        if (userPanel.style.display === "flex") {
             userPanel.style.display = "none";
             document.removeEventListener("click", closeUserPanel);
             return;
         }
 
-        userPanel.style.display = "grid";
-
+        userPanel.style.display = "flex";
+        languageSelectionPanel.style.display = "none";
         
 
         document.addEventListener("click", closeUserPanel);
@@ -909,9 +911,8 @@ async function populateUserManagementPanel (){
 
                     savedUserInfo.set(userID, user);
                 }
-
                 // Copy credentials
-                await navigator.clipboard.writeText(
+                await copyTextToClipboard(
                     `Username: ${user.name}\n` +
                     `Password: ${user.password}\n` +
                     `Organization: ${user.organizationName}`
@@ -1174,7 +1175,7 @@ function copyUserListFromSlotLogic (){
 
             users.sort((a, b) => a.localeCompare(b));
 
-            await navigator.clipboard.writeText(
+            await copyTextToClipboard(
                     users.join("\n")
             );
         });
@@ -1476,13 +1477,26 @@ function renderWeekChangeButtons() {
 
 function deleteModuleButtons() {
     const deleteButtons = document.getElementsByClassName("deleteModuleButton");
+    if (!deleteModuleButtons.boundButtons) {
+        deleteModuleButtons.boundButtons = new WeakSet();
+    }
 
     for (const button of deleteButtons) {
+        if (deleteModuleButtons.boundButtons.has(button)) {
+            continue;
+        }
+        deleteModuleButtons.boundButtons.add(button);
+
         button.addEventListener("click", async event => {
             if (eventData.isLocked){
                 alert("to delete or add modules to a slot please unlock the event")
                 return
             }
+            if (button.dataset.deleting === "true") {
+                return;
+            }
+            button.dataset.deleting = "true";
+
             const selectedSlotUUID =
                 SlotAndModuleEditPanel.dataset.idOfSelectedSlot;
 
@@ -1493,28 +1507,32 @@ function deleteModuleButtons() {
                 slot => slot.slotID === selectedSlotUUID
             );
 
-            const response = await fetch(
-                apiURL + "/api/v1/events/event/" +eventID + "/" +selectedSlotUUID + "/" +selectedModuleUUID,
-                {
-                    method: "DELETE",
-                    credentials: "include"
-                }
-            );
+            try {
+                const response = await fetch(
+                    apiURL + "/api/v1/events/event/" +eventID + "/" +selectedSlotUUID + "/" +selectedModuleUUID,
+                    {
+                        method: "DELETE",
+                        credentials: "include"
+                    }
+                );
 
-            const responseJson = await response.json();
-            console.log(responseJson);
+                const responseJson = await response.json();
+                console.log(responseJson);
 
-            if (responseJson.success === true) {
-                // Remove module from local eventData
-                if (selectedSlot) {
-                    selectedSlot.modules = selectedSlot.modules.filter(
-                        module => module.moduleID !== selectedModuleUUID
-                    );
+                if (responseJson.success === true) {
+                    // Remove module from local eventData
+                    if (selectedSlot) {
+                        selectedSlot.modules = selectedSlot.modules.filter(
+                            module => module.moduleID !== selectedModuleUUID
+                        );
+                    }
+                    populateSlotEditingPanel(selectedSlot);
+                    addSlotEditingPanelLogic()
+                    renderCalendar();
+                    deleteModuleButtons();
                 }
-                populateSlotEditingPanel(selectedSlot);
-                addSlotEditingPanelLogic()
-                renderCalendar();
-                deleteModuleButtons();
+            } finally {
+                delete button.dataset.deleting;
             }
         });
     }
@@ -1555,4 +1573,42 @@ function bindDisableingSlotChoice(){
         const responseJson = await response.json();
         console.log(responseJson);
     })
+}
+
+if (languageButton){
+    languageButton.addEventListener("click",() =>{
+        if (languageSelectionPanel.style.display === "none"){
+            languageSelectionPanel.style.display = "flex";
+            return
+        }
+        languageSelectionPanel.style.display = "none";
+    })
+}
+
+async function renderAndBindLanguageButtons(){
+    languageSelectionPanel.replaceChildren();
+
+    for (const language of availableLanguages) {
+        const response = await fetch(`/locales/${language}.json`);
+        if (!response.ok) {
+            console.error(`Could not load language file: ${language}.json`);
+            continue;
+        }
+        const locale = await response.json();
+
+        const button = document.createElement("button");
+        button.className = "languageButton";
+        button.id = language;
+
+        const buttonSvg = document.createElement("img");
+        buttonSvg.alt = language;
+        buttonSvg.src = locale.buttonSvg;
+
+        button.append(buttonSvg);
+        button.addEventListener("click", () => {
+            localStorage.setItem("language", language);
+            languageSelectionPanel.style.display ="none";
+        });
+        languageSelectionPanel.append(button);
+    }
 }

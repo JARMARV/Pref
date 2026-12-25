@@ -13,7 +13,7 @@
     <div id="darkenedSite"></div>
 
     <div id="header">
-        <div id="headerTitle">This is the header</div>
+        <div id="headerTitle">Pref</div>
         <button id="selectEventButton" class="headerButton scaleHover"><img src="icons\calendar.svg" alt=""></button>
         <button id="newSlotButton" class="headerButton scaleHover"><img src="icons\add_slot.svg" alt=""></button>
         <button id="usersOfEventButton" class="headerButton scaleHover"><img src="icons\group.svg" alt=""></button>
@@ -30,10 +30,16 @@
     </template>
 
     <div id="userPanel">
-        <button id="logoutButton">
-            <img src="icons\logout.svg" alt="">
-            Log out
-        </button>
+        <div id="userPanelButtonsContainer">
+            <button id="languageButton">
+                <img src="" alt="Language">
+            </button>
+            <button id="logoutButton">
+                <img src="icons\logout.svg" alt="Log out">
+            </button>
+        </div>
+        <div id="languageSelectionPanel">
+        </div>
     </div>
 
     <template id="adminCalendarSettingsTemplate">
@@ -101,7 +107,7 @@
                     <label for="dayOfSlotPanel">Date</label>
                     <input class="inputStyle1" id="dayOfSlotPanel" type="date" value="2026-06-29">
                 </div>
-                <div class="slotPanelItem ">
+                <div class="slotPanelItem">
                     <label for="startTimeSlotPanel">Start Time</label>
                     <input class="inputStyle1" id="startTimeSlotPanel" type="time" value="09:30">
                 </div>

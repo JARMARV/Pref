@@ -393,7 +393,7 @@ function addOrganizationManagementPanelLogic(organizationID){
                 }
 
                 // Copy credentials
-                await navigator.clipboard.writeText(
+                await copyTextToClipboard(
                     `Username: ${user.name}\n` +
                     `Password: ${user.password}\n` +
                     `Organization: ${user.organizationName}`

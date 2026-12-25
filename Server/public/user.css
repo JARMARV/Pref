@@ -12,9 +12,12 @@
 }
 
 .inputStyle2 {
-    border: none;
-    cursor:default;
+    cursor:default !important;
 }
+.inputStyle2:hover,.inputStyle2:focus{
+    transform: none !important;
+    background-color: #1e2447 !important;;
+}   
 
 .calendarModule.hasPreference{
     background-color: hsl(var(--preference-hue), 100%, 50%);

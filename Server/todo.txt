@@ -4,6 +4,7 @@ deutsch/english
 give admins ability to choose fairness and maximum absolute user satisfaction weight
 user feedback
 set cookies to secure : true
+add a "npm run prod" command
 rate limiting for api requests?
 ddos protection?
 
@@ -11,6 +12,7 @@ figure out what font to use
 dark/light mode
 deleting slots when changing event start/end date if they would fall out of event bounds
 grey out days in the calendar that are displayed but outside of event bounds
+changing all focus to focus-visible and adding a focus-visible to every button and input
 setting for the visually impaired( Font/img size and high contrast color)
 choosing if a slot is mandatory to attend or not
 choosing between relative and absolute max user so either eg 20 users or 45% of users

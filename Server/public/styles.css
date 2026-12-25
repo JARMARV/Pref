@@ -3,11 +3,9 @@ button{
     cursor:pointer;
 }
 html{
-    scrollbar-gutter: stable;
+    scrollbar-gutter: stable both-edges;
 }
 img{
-    min-width: 25px;
-    max-width: 35px;
     height:100%;
     width:100%;
 }
@@ -143,7 +141,7 @@ label{
     position:fixed;
     z-index:11;
     justify-self:center;
-    top:140px;
+    top:12vh;
     width:auto;
     min-height:400px;
     padding:10px;
@@ -176,7 +174,10 @@ label{
     font-size: 16px;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
-
+.slotCreationInputContainer{
+    width:100%;
+    margin-bottom: 1.5vh;
+}
 
 #dayOfSlot{ width:100%; height:40px; }
 #startTimeSlot{ width:100%; height:40px; }
@@ -276,8 +277,22 @@ label{
     height: clamp(37px, 3vw, 40px);
     width:clamp(37px, 3vw, 40px);
     border: none;
+    padding:3px; 
     color: white;
     align-self: center;
+}
+#createEventButton{
+    border-radius: 10px;
+    width:35px;
+    height:35px;
+    padding:3px;
+    background-color: rgba(66, 77, 141,0.7);
+    border:none;
+    transition: transform 0.3s ease, background-color 0.3s ease ;
+}
+#createEventButton:hover{
+    background-color: rgba(66, 77, 141,1);
+    transform: scale(1.05) translate(85% ,-85%);
 }
 #deleteUsersButton{
     height:40px;
@@ -694,12 +709,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     position:absolute;
     right:100px;
     top:10px;
-    width:230px;
-    height:300px;
-    background-color: #1e2447;
-    border-radius: 10px;
-    border: 2px solid #121936;
-    z-index: 9;
 }
 #logoutButton{
     height:40px;
@@ -717,14 +726,29 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     height:100%;
     width:50px;
     border:none;
+    box-sizing: border-box;
     border-radius: 10px;
     padding:5px;
     background-color: rgba(66, 77, 141,0.5);
-    transition: background-color 0.3s ease , transform 0.3s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: background-color 0.3s ease,transform 0.3s ease;;
 }
-#weekButtonLeft:hover,#weekButtonRight:hover{
+#weekButtonLeft img,#weekButtonRight img{
+    display:block;
+    width:100%;
+    height:100%;
+
+}
+#weekButtonLeft:hover,#weekButtonRight:hover,
+#weekButtonLeft:focus-visible,#weekButtonRight:focus-visible{
     background-color: rgba(66, 77, 141,0.9);
-    transform: scale(1.05)
+    transform:scale(1.05);
+}
+#weekButtonLeft:focus-visible,#weekButtonRight:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 #editEventSettingsButton,#submitCalendarSettingsButton {
     border:none;
@@ -791,7 +815,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     padding:5px 0 0 8px;
     flex: 0 0 auto;
     min-width: max-content;
-    scrollbar-gutter: stable;
+    scrollbar-gutter: stable both-edges;
 }
 
 .selectAllCheckbox{
@@ -848,14 +872,9 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     overflow-y: auto;
     padding-left: 8px;
     flex: 1;
-    scrollbar-gutter: stable;
+    scrollbar-gutter: stable both-edges;
 }
-#createEventButton{
-    width:30px;
-    height:30px;
-    padding:0px;
-    border:0px;
-}
+
 .deleteModuleButton{
     display:block;
     position:absolute;
@@ -996,4 +1015,39 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     height:30px;
     align-self: center;
     margin-top: 20px;
+}
+#userPanelButtonsContainer{
+    display:flex;
+    flex-direction: column;
+    width:100%;
+    height:100%;
+    gap:10px;
+    padding:5px;
+    width:230px;
+    height:300px;
+    background-color: #1e2447;
+    border-radius: 10px;
+    border: 2px solid #121936;
+    z-index: 9;
+}
+#languageSelectionPanel{
+    position: absolute;
+    right:250px;
+    top:0px;
+    width:150px;
+    height:300px;
+    background-color: #1e2447;
+    border-radius: 10px;
+    border: 2px solid #121936;
+    z-index: 9;
+    gap:10px;
+    padding-top: 10px;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-gutter: stable both-edges;
+}
+.languageButton{
+    height:40px;
+    border-radius: 10px;
+    border:none,
 }
