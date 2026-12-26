@@ -127,6 +127,7 @@ async function initialize()  {
         console.log(eventData);
         renderCalendar();
     }
+    getPreferredLanguage()
     renderAndBindLanguageButtons()
 } 
 

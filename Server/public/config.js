@@ -29,3 +29,23 @@ async function copyTextToClipboard(text) {
         throw new Error("The browser blocked clipboard access");
     }
 }
+//get users preferred language
+function getPreferredLanguage(){
+    if(!availableLanguages.includes(localStorage.language)){
+        localStorage.language = ""
+    }
+
+    if(localStorage.language){
+        return
+    }
+   
+    for (const browserLanguage of navigator.languages || [navigator.language]) {
+        const languageCode = browserLanguage.split("-")[0].toLowerCase();
+
+        if (availableLanguages.includes(languageCode)) {
+            localStorage.language = languageCode;
+            return languageCode;
+        }
+    }
+    localStorage.language = "en";
+}
