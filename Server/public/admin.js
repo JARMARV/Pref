@@ -563,14 +563,21 @@ if (userButton) {
             document.removeEventListener("click", closeUserPanel);
             return;
         }
-        const response = await fetch(`/locales/${localStorage.language}.json`);
+        document.addEventListener("click", closeUserPanel);
 
-        languageButton.innerHTML = `<img src="${response.buttonSvg}>" alt="Language">`
+        const selectedLanguage = availableLanguages.includes(localStorage.language)
+            ? localStorage.language
+            : availableLanguages[0];
+        const response = await fetch(`/locales/${selectedLanguage}.json`);
+        if (!response.ok) {
+            console.error(`Could not load language file: ${selectedLanguage}.json`);
+            return;
+        }
+        const locale = await response.json();
+
+        languageButton.innerHTML = `<img src="${locale.buttonSvg}" alt="Language">`;
         userPanel.style.display = "flex";
         languageSelectionPanel.style.display = "none";
-        
-
-        document.addEventListener("click", closeUserPanel);
     });
 }
 else{
@@ -683,6 +690,12 @@ function bindCalendarSettings() {
             alert("please fill out all information")
             return
         }
+        const start = new Date(startDate.value + "T" + startTime.value);
+        const end = new Date(endDate.value + "T" + endTime.value);
+        if (start > end){
+            alert("The event cannot end before starting")
+            return
+        }
 
         const response = await fetch(apiURL + "/api/v1/events/create/event", {
             method: "POST",
@@ -754,26 +767,35 @@ function bindEventEditing() {
     const editEndTime = document.getElementById("editEndTime");
     const eventEditingPanel = panel;
     if (editEventSettingsButton){
-    editEventSettingsButton.addEventListener("click",async event => {
-        const eventUUID = eventEditingPanel.dataset.eventID;
-
-        const response = await fetch(apiURL + "/api/v1/events/update/"+eventUUID, {
-            method: "PATCH",
-            credentials: "include",
-            headers:{"Content-Type": "application/json"},
-            body: JSON.stringify({
-            eventName: editEventName.value,
-            startDate: (editStartDate.value+"T" + editStartTime.value),
-            endDate: (editEndDate.value+"T" + editEndTime.value)
+        editEventSettingsButton.addEventListener("click",async event => {
+            const eventUUID = eventEditingPanel.dataset.eventID;
+            if (!editEventName?.value || !editStartDate?.value || !editEndDate?.value || !editStartTime?.value || !editEndTime?.value) {
+                alert("please fill out all information")
+                return
+            }
+            const startDate = new Date(editStartDate.value+"T" + editStartTime.value);
+            const endDate = new Date(editEndDate.value+"T" + editEndTime.value);
+            if (startDate > endDate){
+                alert("The event cannot end before starting")
+                return
+            }
+            const response = await fetch(apiURL + "/api/v1/events/update/"+eventUUID, {
+                method: "PATCH",
+                credentials: "include",
+                headers:{"Content-Type": "application/json"},
+                body: JSON.stringify({
+                eventName: editEventName.value,
+                startDate: (editStartDate.value+"T" + editStartTime.value),
+                endDate: (editEndDate.value+"T" + editEndTime.value)
+                })
             })
+            const responseJson= await response.json()
+            console.log(responseJson)
+
+            eventEditingPanel.style.display = "none"
+
+            renderEventSelector()
         })
-        const responseJson= await response.json()
-        console.log(responseJson)
-
-        eventEditingPanel.style.display = "none"
-
-        renderEventSelector()
-    })
     }
 }
 //closes the event editor
@@ -1589,6 +1611,12 @@ if (languageButton){
 
 async function renderAndBindLanguageButtons(){
     languageSelectionPanel.replaceChildren();
+    const selectedLanguage = availableLanguages.includes(localStorage.language)
+        ? localStorage.language
+        : availableLanguages[0];
+    if (localStorage.language !== selectedLanguage) {
+        localStorage.setItem("language", selectedLanguage);
+    }
 
     for (const language of availableLanguages) {
         const response = await fetch(`/locales/${language}.json`);
@@ -1597,6 +1625,9 @@ async function renderAndBindLanguageButtons(){
             continue;
         }
         const locale = await response.json();
+        if (language === selectedLanguage) {
+            languageButton.innerHTML = `<img src="${locale.buttonSvg}" alt="Language">`;
+        }
 
         const button = document.createElement("button");
         button.className = "languageButton";
@@ -1609,6 +1640,7 @@ async function renderAndBindLanguageButtons(){
         button.append(buttonSvg);
         button.addEventListener("click", () => {
             localStorage.setItem("language", language);
+            languageButton.innerHTML = `<img src="${locale.buttonSvg}" alt="Language">`;
             languageSelectionPanel.style.display ="none";
         });
         languageSelectionPanel.append(button);

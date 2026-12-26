@@ -56,8 +56,13 @@ body{
     border: none;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
-.headerButton:hover{
+.headerButton:hover,
+.headerButton:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
+}
+.headerButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 #selectEventButton{
     grid-area: events;
@@ -203,9 +208,14 @@ label{
     height: 40px;
 }
 
-.inputStyle1:hover{
+.inputStyle1:hover,
+.inputStyle1:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleY(1.05) scaleX(1.02);
+}
+.inputStyle1:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 
 .inputStyle1:focus{
@@ -222,12 +232,17 @@ label{
 }
 
 #userSlotPanelInputContainer .inputStyle1:hover,
-#userSlotPanelInputContainer .inputStyle1:focus{
+#userSlotPanelInputContainer .inputStyle1:focus,
+#userSlotPanelInputContainer .inputStyle1:focus-visible{
     border: none;
     box-shadow: none;
     outline: none;
     transform: none;
     background-color: rgba(66, 77, 141,0.3);
+}
+#userSlotPanelInputContainer .inputStyle1:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 
 #submitSlotCreationButton{
@@ -239,9 +254,14 @@ label{
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
-#submitSlotCreationButton:hover{
+#submitSlotCreationButton:hover,
+#submitSlotCreationButton:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleY(1.05) scaleX(1.02);
+}
+#submitSlotCreationButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 
 .inputStyle2{
@@ -269,9 +289,14 @@ label{
     line-height: 0;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
-#addModuleButton:hover,#disableUserChoiceButton:hover,#saveSlotAndModuleSettings:hover,#saveUserPreference:hover{
+#addModuleButton:hover,#disableUserChoiceButton:hover,#saveSlotAndModuleSettings:hover,#saveUserPreference:hover,
+#addModuleButton:focus-visible,#disableUserChoiceButton:focus-visible,#saveSlotAndModuleSettings:focus-visible,#saveUserPreference:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleY(1.05) scaleX(1.05);
+}
+#addModuleButton:focus-visible,#disableUserChoiceButton:focus-visible,#saveSlotAndModuleSettings:focus-visible,#saveUserPreference:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 #deleteSlotAndModules{
     height: clamp(37px, 3vw, 40px);
@@ -290,9 +315,14 @@ label{
     border:none;
     transition: transform 0.3s ease, background-color 0.3s ease ;
 }
-#createEventButton:hover{
+#createEventButton:hover,
+#createEventButton:focus-visible{
     background-color: rgba(66, 77, 141,1);
     transform: scale(1.05) translate(85% ,-85%);
+}
+#createEventButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 #deleteUsersButton{
     height:40px;
@@ -300,8 +330,13 @@ label{
     border:none;
     padding:3px;
 }
-#deleteSlotAndModules:hover,#deleteUsersButton:hover{
+#deleteSlotAndModules:hover,#deleteUsersButton:hover,.deleteButton:hover,
+#deleteSlotAndModules:focus-visible,#deleteUsersButton:focus-visible,.deleteButton:focus-visible{
     animation:bobbingStrong 0.8s infinite ease-in-out;
+}
+#deleteSlotAndModules:focus-visible,#deleteUsersButton:focus-visible,.deleteButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 @keyframes bobbingStrong{
     0%{
@@ -338,9 +373,14 @@ label{
     width:auto;
     gap :2px
 }
-.inputStyle2:hover{
+.inputStyle2:hover,
+.inputStyle2:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleY(1.05) scaleX(1.02);
+}
+.inputStyle2:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 
 .inputStyle2:focus{
@@ -511,14 +551,23 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     border-radius: 10px;
     transition: transform 0.2s ease ,background-color 0.2s ease;
 }
-.calendarSlotInactive:hover,.calendarSlotInactive:focus{
+.calendarSlotInactive:hover,.calendarSlotInactive:focus,.calendarSlotInactive:focus-visible{
     transform: scaleY(1.05) scaleX(1.05);
+}
+.calendarSlotInactive:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 .calendarModule:first-child{
     margin-left: 0px;
 }
-.scaleHover:hover{
+.scaleHover:hover,
+.scaleHover:focus-visible{
     transform: scale(1.05);
+}
+.scaleHover:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 .usersPanelHeader{
     display:flex;
@@ -631,8 +680,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     line-height: 0;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
-.deleteModuleButton:hover{
+.deleteModuleButton:hover,
+.deleteModuleButton:focus-visible{
     animation:bobbingTopRight 0.8s infinite ease-in-out;
+}
+.deleteModuleButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 @keyframes bobbingTopRight{
     0%{
@@ -665,8 +719,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     transform: translate(0% ,-110%);
     transition:transform 0.3s ease;
 }
-.copyUserListButton:hover{
+.copyUserListButton:hover,
+.copyUserListButton:focus-visible{
     transform: translate(0% ,-110%) scale(1.05);
+}
+.copyUserListButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 #SlotAndModuleEditPanel{
     justify-self: center;
@@ -755,6 +814,17 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     border-radius: 10px;
     height:40px;
     width:60px;
+    background-color: rgba(66, 77, 141,0.5);
+    transition: background-color 0.3s ease , transform 0.3s ease;
+}
+#editEventSettingsButton:hover,#submitCalendarSettingsButton:hover,
+#editEventSettingsButton:focus-visible,#submitCalendarSettingsButton:focus-visible{
+    background-color: rgba(66, 77, 141,0.8);
+    transform: scaleY(1.05) scaleX(1.05);
+}
+#editEventSettingsButton:focus-visible,#submitCalendarSettingsButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 #eventEditorButtonsContainer > :only-child,#createEventButtonContainer > :only-child {
     margin-inline: auto;
@@ -848,13 +918,23 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
-.openEventEditorButton:hover,.openOrganizationEditorButton:hover{
+.openEventEditorButton:hover,.openOrganizationEditorButton:hover,
+.openEventEditorButton:focus-visible,.openOrganizationEditorButton:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleX(1.08) scaleY(1.05);
 }
-.eventButton:hover,.organizationButton:hover{
+.openEventEditorButton:focus-visible,.openOrganizationEditorButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
+}
+.eventButton:hover,.organizationButton:hover,
+.eventButton:focus-visible,.organizationButton:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleX(1.02) scaleY(1.05);
+}
+.eventButton:focus-visible,.organizationButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 #eventsHeader,#organizationsHeader,#eventEditingTitle,#calendarSettingsHeader{
     font-size: 2rem !important;
@@ -957,9 +1037,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     text-align: center;
 }
 
-.strongHover:hover{
+.strongHover:hover,
+.strongHover:focus-visible{
     background-color: rgba(66, 77, 141,1);
     transform: scaleY(1.05) scaleX(1.02);
+}
+.strongHover:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 .userName{
     white-space:nowrap;

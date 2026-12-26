@@ -120,9 +120,14 @@ body{
 #createAccountPanel .inputStyle1{
     height: 40px;
 }
-.inputStyle1:hover, #loginButton:hover, #createAccountButton:hover{
+.inputStyle1:hover, #loginButton:hover, #createAccountButton:hover,
+.inputStyle1:focus-visible, #loginButton:focus-visible, #createAccountButton:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
     transform: scaleY(1.05) scaleX(1.02);
+}
+.inputStyle1:focus-visible, #loginButton:focus-visible, #createAccountButton:focus-visible{
+    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline-offset:2px;
 }
 
 .inputStyle1:focus{

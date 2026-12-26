@@ -38,7 +38,8 @@ CREATE TABLE IF NOT EXISTS events (
     event_name TEXT NOT NULL,
     start_date TIMESTAMPTZ NOT NULL,
     end_date TIMESTAMPTZ NOT NULL,
-    is_locked BOOLEAN NOT NULL DEFAULT FALSE
+    is_locked BOOLEAN NOT NULL DEFAULT FALSE,
+    CONSTRAINT events_start_before_end CHECK (start_date < end_date)
 );
 
 CREATE TABLE IF NOT EXISTS slots (
@@ -48,7 +49,8 @@ CREATE TABLE IF NOT EXISTS slots (
     ON DELETE CASCADE,
     start_time TIMESTAMPTZ NOT NULL,
     end_time TIMESTAMPTZ NOT NULL,
-    choice_enabled BOOLEAN NOT NULL DEFAULT TRUE
+    choice_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    CONSTRAINT slots_start_before_end CHECK (start_time < end_time)
 );
 
 CREATE TABLE IF NOT EXISTS modules (
