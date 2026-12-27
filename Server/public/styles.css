@@ -1,9 +1,15 @@
 
 button{
     cursor:pointer;
+    font:inherit;
 }
 html{
     scrollbar-gutter: stable both-edges;
+}
+*,
+*::before,
+*::after{
+    box-sizing:border-box;
 }
 img{
     height:100%;
@@ -24,6 +30,9 @@ input[type="number"] {
 body{
     background-color: #121936;
     color:#dedee3;
+    margin:0;
+    min-height:100vh;
+    font-family:Arial, Helvetica, sans-serif;
     overflow-x: hidden;
     overflow-y:auto;
 }
@@ -60,7 +69,7 @@ body{
 .headerButton:focus-visible{
     background-color: rgba(66, 77, 141,0.7);
 }
-.headerButton:focus-visible{
+.headerButton:focus-visible,#editOrganizationSettingsButton:focus-visible{
     outline:2px solid rgba(222, 222, 227, 0.9);
     outline-offset:2px;
 }
@@ -112,6 +121,7 @@ label{
     width:100%;
 }
 .inputContainer{
+    height: max-content;
     margin-left:10px;
     margin-right:10px;
     align-items: flex-start;
@@ -306,7 +316,7 @@ label{
     color: white;
     align-self: center;
 }
-#createEventButton{
+#createEventButton,#createOrganizationButton{
     border-radius: 10px;
     width:35px;
     height:35px;
@@ -315,8 +325,8 @@ label{
     border:none;
     transition: transform 0.3s ease, background-color 0.3s ease ;
 }
-#createEventButton:hover,
-#createEventButton:focus-visible{
+#createEventButton:hover,#createOrganizationButton:hover,
+#createEventButton:focus-visible,#createOrganizationButton:focus-visible{
     background-color: rgba(66, 77, 141,1);
     transform: scale(1.05) translate(85% ,-85%);
 }
@@ -768,6 +778,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     position:absolute;
     right:100px;
     top:10px;
+    z-index: 15;
 }
 #logoutButton{
     height:40px;
@@ -800,12 +811,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     height:100%;
 
 }
-#weekButtonLeft:hover,#weekButtonRight:hover,
-#weekButtonLeft:focus-visible,#weekButtonRight:focus-visible{
+#weekButtonLeft:hover,#weekButtonRight:hover,#editOrganizationSettingsButton:hover,#submitOrganizationCreationButton:hover,
+#weekButtonLeft:focus-visible,#weekButtonRight:focus-visible,#editOrganizationSettingsButton:focus-visible,#submitOrganizationCreationButton:focus-visible,
+#addAdminButton:hover,#addAdminButton:focus-visible{
     background-color: rgba(66, 77, 141,0.9);
     transform:scale(1.05);
 }
-#weekButtonLeft:focus-visible,#weekButtonRight:focus-visible{
+#weekButtonLeft:focus-visible,#weekButtonRight:focus-visible,#editOrganizationSettingsButton:focus-visible,#submitOrganizationCreationButton:focus-visible,
+#addAdminButton:focus-visible{
     outline:2px solid rgba(222, 222, 227, 0.9);
     outline-offset:2px;
 }
@@ -936,7 +949,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     outline:2px solid rgba(222, 222, 227, 0.9);
     outline-offset:2px;
 }
-#eventsHeader,#organizationsHeader,#eventEditingTitle,#calendarSettingsHeader{
+#eventsHeader,#eventEditingTitle,#calendarSettingsHeader{
     font-size: 2rem !important;
     min-height:60px;
     font-size: 20px;
@@ -1113,18 +1126,16 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     background-color: #1e2447;
     border-radius: 10px;
     border: 2px solid #121936;
-    z-index: 9;
 }
 #languageSelectionPanel{
     position: absolute;
-    right:250px;
+    right:235px;
     top:0px;
     width:150px;
     height:300px;
     background-color: #1e2447;
     border-radius: 10px;
     border: 2px solid #121936;
-    z-index: 9;
     gap:10px;
     padding-top: 10px;
     flex-direction: column;
@@ -1133,6 +1144,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 .languageButton{
     height:40px;
+    width:130px;
+    align-self: center;
     border-radius: 10px;
-    border:none,
+    border:none;
+    background-color: rgba(66, 77, 141,0.3);
+    cursor:pointer;
+}
+.languageButton:hover,
+.languageButton:focus-visible{
+    background-color: rgba(66, 77, 141,0.7);
 }

@@ -1,7 +1,5 @@
 const body = document.body;
-const userButton = document.getElementById("userButton"); // Button to toggle user panel
 const panel = document.getElementById("panel"); // panel displaying all kinds of information
-const logoutButton = document.getElementById("logoutButton")
 let organizations = [];
 let selectedOrganizationUUID = "";
 let selectedUsers = [];
@@ -11,32 +9,6 @@ async function init(){
     await getAllOrganizations();
     showPanel("organizationsTemplate","flex","");
 }
-
-if (userButton) {
-    userButton.addEventListener("click", () => {
-
-        const closeUserPanel = (event) => {
-            if (!userPanel.contains(event.target) && !userButton.contains(event.target)) {
-                userPanel.style.display = "none";
-                document.removeEventListener("click", closeUserPanel);
-            }
-        };
-        if (userPanel.style.display === "grid") {
-            userPanel.style.display = "none";
-            document.removeEventListener("click", closeUserPanel);
-            return;
-        }
-
-        userPanel.style.display = "grid";
-
-        
-
-        document.addEventListener("click", closeUserPanel);
-    });
-}
-else{
-    console.log("error could not find user Button")
-};
 
 async function showPanel(templateID, display, panelData) {
     if (!panel) {
@@ -76,21 +48,6 @@ async function showPanel(templateID, display, panelData) {
         }
     }
 }
-
-if (logoutButton){
-    logoutButton.addEventListener("click", async () => {
-        const response = await fetch(apiURL + "/api/v1/auth/sign-out", {
-            method:"POST",
-            credentials:"include"
-        });
-        console.log(await response.json())
-        window.location.href = "index.html";
-
-    })
-}
-else{
-    console.log("error could not find logout button")
-};
 
 async function getAllOrganizations(){
 
@@ -151,7 +108,7 @@ function addOrganizationsPanelLogic(){
 
     const createOrganizationButton = document.getElementById("createOrganizationButton");
     createOrganizationButton.addEventListener("click", () => {
-        showPanel("createOrganizationTemplate", "flex","");
+        showPanel("createOrganizationTemplate", "grid","");
     })
 }
 
@@ -470,7 +427,7 @@ function addOrganizationCreationPanelLogic(){
     const organizationnameInput = document.getElementById("organizationnameInput");
     if (submitOrganizationCreationButton){
         submitOrganizationCreationButton.addEventListener("click", async () => {
-            const organizationName = organizationnameInput.value;
+            const organizationName = organizationnameInput.value.trim();
 
             if (!organizationName){
                 alert("please set a name organization name");

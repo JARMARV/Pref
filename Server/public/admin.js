@@ -14,18 +14,10 @@ const mainGrid = document.getElementById("mainGrid");
 let eventID = ""; // Current event UUID
 let eventData = null; // Stores the fetched event data (contains slots, modules, dates)
 let currentWeekIndex = 0; // Tracks which week is currently being displayed
-let closeUserPanel; // Function reference for closing user panel when clicking outside
 
 // ---- Week Navigation Elements ----
 const weekButtonLeft = document.getElementById("weekButtonLeft"); // Button to go to previous week
 const weekButtonRight = document.getElementById("weekButtonRight"); // Button to go to next week
-
-// ---- User Panel Elements ----
-const userButton = document.getElementById("userButton"); // Button to toggle user panel
-const userPanel = document.getElementById("userPanel"); // Panel showing user options
-const logoutButton = document.getElementById("logoutButton"); // Button to logout
-const languageButton = document.getElementById("languageButton"); // Button to change the site language
-const languageSelectionPanel = document.getElementById("languageSelectionPanel")//Panel on the side of userpanel holding buttons to choose site language
 
 //---- User Management Elements ----
 const usersOfEventButton = document.getElementById("usersOfEventButton"); // Button to open user management panel#
@@ -128,7 +120,6 @@ async function initialize()  {
         renderCalendar();
     }
     getPreferredLanguage()
-    renderAndBindLanguageButtons()
 } 
 
 //fetches all events of the organization of the admin and renders them in the event selection panel
@@ -550,40 +541,6 @@ function bindSlotSaving() {
 /**
  * Opens/closes the user panel and handles clicking outside to close
  */
-if (userButton) {
-    userButton.addEventListener("click", async () => {
-
-        const closeUserPanel = (event) => {
-            if (!userPanel.contains(event.target) && !userButton.contains(event.target)) {
-                userPanel.style.display = "none";
-                document.removeEventListener("click", closeUserPanel);
-            }
-        };
-        if (userPanel.style.display === "flex") {
-            userPanel.style.display = "none";
-            document.removeEventListener("click", closeUserPanel);
-            return;
-        }
-        document.addEventListener("click", closeUserPanel);
-
-        const selectedLanguage = availableLanguages.includes(localStorage.language)
-            ? localStorage.language
-            : availableLanguages[0];
-        const response = await fetch(`/locales/${selectedLanguage}.json`);
-        if (!response.ok) {
-            console.error(`Could not load language file: ${selectedLanguage}.json`);
-            return;
-        }
-        const locale = await response.json();
-
-        languageButton.innerHTML = `<img src="${locale.buttonSvg}" alt="Language">`;
-        userPanel.style.display = "flex";
-        languageSelectionPanel.style.display = "none";
-    });
-}
-else{
-    console.log("error could not find user Button")
-};
 
 
 /**
@@ -632,20 +589,6 @@ else{
 
 
 
-if (logoutButton){
-    logoutButton.addEventListener("click", async () => {
-        const response = await fetch(apiURL + "/api/v1/auth/sign-out", {
-            method:"POST",
-            credentials:"include"
-        });
-        console.log(await response.json())
-        window.location.href = "index.html";
-
-    })
-}
-else{
-    console.log("error could not find logout button")
-};
 
 // ---- Week Navigation ----
 /**
@@ -1600,50 +1543,3 @@ function bindDisableingSlotChoice(){
     })
 }
 
-if (languageButton){
-    languageButton.addEventListener("click",() =>{
-        if (languageSelectionPanel.style.display === "none"){
-            languageSelectionPanel.style.display = "flex";
-            return
-        }
-        languageSelectionPanel.style.display = "none";
-    })
-}
-
-async function renderAndBindLanguageButtons(){
-    languageSelectionPanel.replaceChildren();
-    const selectedLanguage = availableLanguages.includes(localStorage.language)
-        ? localStorage.language
-        : availableLanguages[0];
-    if (localStorage.language !== selectedLanguage) {
-        localStorage.setItem("language", selectedLanguage);
-    }
-
-    for (const language of availableLanguages) {
-        const response = await fetch(`/locales/${language}.json`);
-        if (!response.ok) {
-            console.error(`Could not load language file: ${language}.json`);
-            continue;
-        }
-        const locale = await response.json();
-        if (language === selectedLanguage) {
-            languageButton.innerHTML = `<img src="${locale.buttonSvg}" alt="Language">`;
-        }
-
-        const button = document.createElement("button");
-        button.className = "languageButton";
-        button.id = language;
-
-        const buttonSvg = document.createElement("img");
-        buttonSvg.alt = language;
-        buttonSvg.src = locale.buttonSvg;
-
-        button.append(buttonSvg);
-        button.addEventListener("click", () => {
-            localStorage.setItem("language", language);
-            languageButton.innerHTML = `<img src="${locale.buttonSvg}" alt="Language">`;
-            languageSelectionPanel.style.display ="none";
-        });
-        languageSelectionPanel.append(button);
-    }
-}

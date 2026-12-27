@@ -32,25 +32,44 @@ body{
     grid-template-rows: 1fr;
 }
 #header{
+    display:grid;
     border-radius: 10px;
     width:100%;
     padding: 10px;
     height:auto;
     box-sizing: border-box;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title userButton";
     justify-self: center;
-    justify-content: center;
+    justify-content: stretch;
     align-items: center;
     background-color: #1e2447;
 }
 
 #title{
-    font-size: 2rem;
+    font-size: 20px;
     margin:10px;
 }
 #headerTitle{
+    grid-area:title;
+    grid-column:auto;
+    grid-row:auto;
     font-size: 30px;
     justify-self: center;
     align-self: center;
+}
+#userButton{
+    grid-area:userButton;
+    width:40px;
+    height:40px;
+    padding:5px;
+}
+#userPanel{
+    right:10px;
+    top:70px;
+}
+#userPanelButtonsContainer{
+    height:60px;
 }
 #lowerLoginPanel,
 #lowerCreateAccountPanel{

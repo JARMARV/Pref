@@ -47,8 +47,8 @@
         <button class="topRightButton closePanelButton" id="closeOrganizationManagementButton"><img src="icons\close.svg" alt=""></button>
         <div id="organizationManagementPanel">
             <div id="adminManagementHeader">
-                <button id="addAdminButton">create admin</button>
-                <button class="deleteButton" id="deleteAdminsButton">delete admins</button>
+                <button class="deleteButton" id="deleteAdminsButton"><img src="icons\remove_person.svg" alt="Delete"></button>
+                <button id="addAdminButton"><img src="icons\add_person.svg" alt="New"></button>
             </div>
 
             <div id="userListContainer">
@@ -72,28 +72,31 @@
 
     <template id="organizationEditingTemplate">
         <button class="topRightButton closePanelButton" id="closeOrganizationEditor"><img src="icons\close.svg" alt="Close"></button>
-        <div>
+        <div id="organizationEditingContainer">
             <div id="organizationEditingTitle">Edit Organization</div>
-        </div>
-        <div class="inputContainer">
-            <label for="editOrganizationName">Organization Name</label>
-            <input class="inputStyle1" id="editOrganizationName" type="text" value="" placeholder="Organization name">
-        </div>
-        <div id="organizationEditorButtonsContainer">
-            <button id="editOrganizationSettingsButton">submit</button>
-            <button class="deleteButton" id="deleteOrganizationButton">delete</button>
+            <div class="inputContainer">
+                <label for="editOrganizationName">Organization Name</label>
+                <input class="inputStyle1" id="editOrganizationName" type="text" value="" placeholder="Organization name">
+            </div>
+            <div id="organizationEditorButtonsContainer">
+                <button id="editOrganizationSettingsButton"><img src="icons\save.svg" alt="Submit"></button>
+                <button class="deleteButton" id="deleteOrganizationButton"><img src="icons\delete.svg" alt="Delete"></button>
+            </div>
         </div>
     </template>
 
     <template id="createOrganizationTemplate">
         <button class="topRightButton closePanelButton" id="closeOrganizationCreationButton"><img src="icons\close.svg" alt=""></button>
-        <div class="inputContainer">
-            <label for="organizationnameInput">Organization Name</label>
-            <input class="inputStyle1" id="organizationnameInput" type="text" value="">
+        <div id="organizationCreationContainer">
+            <div id="organizationCreationTitle">Create Organization</div>
+            <div class="inputContainer">
+                <label for="organizationnameInput">Organization Name</label>
+                <input class="inputStyle1" id="organizationnameInput" type="text" value="" placeholder="Organization name">
+            </div>
+            <div id="organizationCreationButtonsContainer">
+                <button id="submitOrganizationCreationButton"><img src="icons\save.svg" alt="Submit"></button>
+            </div>
         </div>
-        <button id="submitOrganizationCreationButton">
-            submit
-        </button>
     </template>
 
 

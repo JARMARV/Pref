@@ -15,20 +15,13 @@ const mainGrid = document.getElementById("mainGrid");
 let eventID = ""; // Current event UUID
 let eventData = null; // Stores the fetched event data
 let currentWeekIndex = 0; // Tracks which week is currently being displayed
-let closeUserPanel; // Function reference for closing user panel when clicking outside
 
 // ---- Week Navigation Elements ----
 const weekButtonLeft = document.getElementById("weekButtonLeft"); // Button to go to previous week
 const weekButtonRight = document.getElementById("weekButtonRight"); // Button to go to next week
 
-// ---- User Panel Elements ----
-const userPanel = document.getElementById("userPanel"); // Panel showing user options
-const logoutButton = document.getElementById("logoutButton"); // Button to logout
-
 //----- Header Elements -----------
 const selectEventButton = document.getElementById("selectEventButton"); // Button to open event selection
-const userButton = document.getElementById("userButton"); // Button to toggle user panel
-
 // ---- User Slot Editing Elements ----
 let userModulePanel;
 let SlotAndModuleEditPanel = userPanelParent;
@@ -454,31 +447,6 @@ async function renderEventSelector(){
     }
 }
 
-if (userButton) {
-    userButton.addEventListener("click", () => {
-
-        const closeUserPanel = (event) => {
-            if (!userPanel.contains(event.target) && !userButton.contains(event.target)) {
-                userPanel.style.display = "none";
-                document.removeEventListener("click", closeUserPanel);
-            }
-        };
-        if (userPanel.style.display === "grid") {
-            userPanel.style.display = "none";
-            document.removeEventListener("click", closeUserPanel);
-            return;
-        }
-
-        userPanel.style.display = "grid";
-
-        
-
-        document.addEventListener("click", closeUserPanel);
-    });
-}
-else{
-    console.log("error could not find user Button")
-}
 function bindUserPreferenceSaving() {
     if (saveUserPreference) {
         saveUserPreference.addEventListener("click", async () => {
@@ -522,21 +490,6 @@ function bindUserPreferenceSaving() {
         })
     }
 }
-if (logoutButton){
-    logoutButton.addEventListener("click", async () => {
-        const response = await fetch(apiURL + "/api/v1/auth/sign-out", {
-            method:"POST",
-            credentials:"include"
-        });
-        console.log(await response.json())
-        window.location.href = "index.html";
-
-    })
-}
-else{
-    console.log("error could not find logout button")
-}
-
 if (selectEventButton) {
     selectEventButton.addEventListener("click", () => {
         renderEventSelector();
