@@ -42,7 +42,6 @@ async function showPanel(templateID, display, panelData) {
             break;
         }
         case "createOrganizationTemplate":{
-
             addOrganizationCreationPanelLogic()
             break;
         }
@@ -91,6 +90,7 @@ function addOrganizationsPanelLogic(){
     for(const button of organizationButtons){
         button.addEventListener("click", () => {
             selectedOrganizationUUID = button.parentElement.id;
+            panel.dataset.organizationName = button.textContent;
             showPanel("organizationManagementTemplate", "flex",button.parentElement.id);
         })
     }
@@ -201,6 +201,8 @@ async function renderOrganizationPanel(organizationID){
             tempUserList.append(createUserEntry(user, "tempUserCheckbox"));
         }
     }
+    const adminManagementTitle = document.getElementById("adminManagementTitle");
+    adminManagementTitle.textContent = panel.dataset.organizationName;
 }
 
 function syncSelectAllCheckbox(masterID, checkboxClass) {
@@ -463,8 +465,6 @@ function sortOrganizationList() {
     });
     organizationsList.replaceChildren(...organizationContainers);
 }
-
-
 
 
 

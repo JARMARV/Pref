@@ -1,4 +1,3 @@
-
 #panel[data-panel="organizationsTemplate"]{
     flex-direction: column;
     align-items: center;
@@ -14,7 +13,7 @@
 
 #organizationsHeaderContainer{
     min-height:60px;
-    font-size: 10px;
+    font-size: 0.625rem;
     padding-bottom: 10px;
     align-content: center;
     flex-direction: column;
@@ -43,13 +42,13 @@
 .organizationButton{
     width:100%;
     height:auto;
-    font-size: 15px;
+    font-size: 1.1rem;
     width: 250px;
     border-radius: 10px;
-    border: None;
-    color: white;
+    border: none;
+    color:var(--color-text);
     overflow-wrap: break-word;
-    background-color: rgba(66, 77, 141,0.3);
+    background-color: var(--color-accent-subtle);
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
@@ -91,15 +90,15 @@
     height:40px;
     width:80px;
     border-radius: 10px;
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     transition: background-color 0.3s ease , transform 0.3s ease;
-    color: white;
+    color:var(--color-text);
 }
 #deleteOrganizationButton{
     border:none;
     height:40px;
     width:80px;
-    color: white;
+    color:var(--color-text);
 }
 #addAdminButton{
     border:none;
@@ -107,14 +106,17 @@
     height:40px;
     width:40px;
     border-radius: 10px;
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     transition: background-color 0.3s ease , transform 0.3s ease;
-    color: white;
+    color:var(--color-text);
 }
 #deleteAdminsButton{
     border:none;
     height:40px;
     width:40px;
     padding:3px;
-    color: white;
+    color:var(--color-text);
+}
+#adminManagementTitle{
+    font-size: 2rem;
 }

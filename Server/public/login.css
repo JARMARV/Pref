@@ -4,12 +4,12 @@ button{
 }
 
 body{
-    background-color: #121936;
-    color:#dedee3;
+    background-color: var(--color-background);
+    color:var(--color-text);
 }
 
 #loginPanel,#createAccountPanel{
-    background-color:#1e2447 ;
+    background-color:var(--color-panel) ;
     justify-content: center;
     display:flex;
     flex-direction:column;
@@ -18,8 +18,9 @@ body{
     border-radius: 10px;
     position: fixed;
     z-index: 11;
-    justify-self: center;
-    top:140px;
+    left:50%;
+    transform:translateX(-50%);
+    top:12vh;
     width:auto;
     min-height:400px;
     padding:10px;
@@ -31,37 +32,12 @@ body{
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
 }
-#header{
-    display:grid;
-    border-radius: 10px;
-    width:100%;
-    padding: 10px;
-    height:auto;
-    box-sizing: border-box;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "title userButton";
-    justify-self: center;
-    justify-content: stretch;
-    align-items: center;
-    background-color: #1e2447;
-}
-
 #title{
-    font-size: 20px;
+    font-size: 1.25rem;
     margin:10px;
-}
-#headerTitle{
-    grid-area:title;
-    grid-column:auto;
-    grid-row:auto;
-    font-size: 30px;
-    justify-self: center;
-    align-self: center;
 }
 #userButton{
     grid-area:userButton;
-    width:40px;
-    height:40px;
     padding:5px;
 }
 #userPanel{
@@ -86,23 +62,23 @@ body{
     margin-top:15px;
     border-radius: 10px;
     border:none;
-    background-color: rgba(66, 77, 141,0.5);
+    background-color: var(--color-accent-medium);
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
  #createAccountButton{
-    color:#dedee3;
-    font-size:16px;
+    color:var(--color-text);
+    font-size:1rem;
 }
 .inputStyle1{
     justify-self: center;
     align-self: center;
     cursor: pointer;
-    background-color: rgba(66, 77, 141,0.3);
+    background-color: var(--color-accent-subtle);
     border: none;
     border-radius: 8px;
-    color: white;
+    color:var(--color-text);
     padding: 0px 10px;
-    font-size: 16px;
+    font-size: 1rem;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 .inputContainer{
@@ -114,7 +90,7 @@ body{
     box-sizing:border-box;
     width:auto;
     padding:7px;
-    background-color:#121936;
+    background-color:var(--color-background);
     border-radius:10px;
     gap:2px;
 }
@@ -127,8 +103,8 @@ body{
     cursor:pointer;
     width:100%;
     margin-left:3px;
-    color:#dedee3;
-    font-size:1.1rem;
+    color:var(--color-text);
+    font-size:1rem;
     width:100%;
 }
 .inputContainer .inputStyle1{
@@ -141,11 +117,11 @@ body{
 }
 .inputStyle1:hover, #loginButton:hover, #createAccountButton:hover,
 .inputStyle1:focus-visible, #loginButton:focus-visible, #createAccountButton:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     transform: scaleY(1.05) scaleX(1.02);
 }
 .inputStyle1:focus-visible, #loginButton:focus-visible, #createAccountButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 
@@ -154,5 +130,5 @@ body{
     box-shadow:none;
     outline:none;
     transform: scaleY(1.05) scaleX(1.02);
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
 }

@@ -35,6 +35,7 @@ const darkenedSite = document.getElementById("darkenedSite"); // Dark overlay wh
 
 // ---- Lookup Arrays ----
 const monthsOfTheYear = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const shortMonthsOfTheYear = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const daysOfTheWeek = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
 
 // ---- Calendar & Display Elements ----
@@ -264,6 +265,7 @@ function createUserModulePanelSlot(module, showPreference) {
     ]) {
         const field = document.createElement("textarea");
         field.readOnly = true;
+        field.disabled = true;
         field.className = className;
         field.placeholder = placeholder;
         field.value = value ?? "";
@@ -342,7 +344,13 @@ function drawDateRow() {
 
         if (i === 0) {
             const monthName = document.createElement("div")
-            monthName.textContent = monthsOfTheYear[outputDate.getMonth()]
+            const fullMonthName = document.createElement("span")
+            fullMonthName.className = "calendarMonthFull"
+            fullMonthName.textContent = monthsOfTheYear[outputDate.getMonth()]
+            const shortMonthName = document.createElement("span")
+            shortMonthName.className = "calendarMonthShort"
+            shortMonthName.textContent = shortMonthsOfTheYear[outputDate.getMonth()]
+            monthName.append(fullMonthName, shortMonthName)
             const year = document.createElement("div")
             year.textContent = outputDate.getFullYear()
             calendarMonth.replaceChildren(monthName, year)

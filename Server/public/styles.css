@@ -1,4 +1,36 @@
 
+:root{
+    --color-background:#121936;
+    --color-panel:#1e2447;
+    --color-text:#dedee3;
+    --color-accent:#424d8d;
+    --color-accent-subtle:rgba(66,77,141,0.3);
+    --color-accent-medium:rgba(66,77,141,0.5);
+    --color-accent-hover:rgba(66,77,141,0.7);
+    --color-accent-strong:rgba(66,77,141,0.9);
+    --color-accent-full:rgba(66,77,141,1);
+    --color-focus:rgba(222,222,227,0.9);
+    --color-calendar-module:#0c217c;
+    --color-calendar-inactive:rgba(100,100,255,0.4);
+    --color-calendar-active:orangered;
+    --color-module-text:aqua;
+    --color-delete:red;
+    --color-user-entry:#334399;
+    --color-scrollbar:#888;
+    --color-overlay:rgba(0,0,0,0.5);
+    --color-calendar-line:rgba(255,255,255,1);
+    --color-calendar-border:rgba(255,255,255,0.5);
+    --color-blue:blue;
+    --color-transparent:transparent;
+    --preference-saturation:100%;
+    --preference-lightness:50%;
+    --color-gradient-red:#fc1919;
+    --color-gradient-yellow:#FFFF00;
+    --color-gradient-green:#12eb00;
+    --color-gradient-dark-red:#af0404;
+    --color-gradient-dark-green:#11a705;
+}
+
 button{
     cursor:pointer;
     font:inherit;
@@ -28,30 +60,46 @@ input[type="number"] {
 }
 
 body{
-    background-color: #121936;
-    color:#dedee3;
+    background-color:var(--color-background);
+    color:var(--color-text);
     margin:0;
     min-height:100vh;
+    display:flex;
+    flex-direction:column;
     font-family:Arial, Helvetica, sans-serif;
     overflow-x: hidden;
     overflow-y:auto;
+}
+.siteFooter{
+    width:calc(100% - 20px);
+    min-height:50px;
+    margin:20px 10px 10px;
+    padding:10px 15px;
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:10px;
+    color:var(--color-text);
+    font-size:1rem;
 }
 
 #header{
     width:100%;
     padding:5px;
-    background-color: #1e2447;
+    background-color:var(--color-panel);
     border-radius: 10px;
     display: grid;
     box-sizing: border-box;
-    grid-template-rows: clamp(40px, 3vw, 100px);
-    grid-template-columns: 5fr 10fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows:clamp(40px, 3vw, 100px);
+    grid-template-columns:5fr 10fr 1fr 1fr 1fr 1fr 1fr;
     grid-template-areas: 
         "empty title events newSlotButton lockEventButton usersButton userButton"
     ;
 }
 #headerTitle{
-    font-size: 30px;
+    font-size: 1.875rem;
     align-self: center;
     justify-self: center;
     grid-column: 1 / 3;
@@ -59,18 +107,19 @@ body{
 }
 .headerButton{
     padding:5px;
-    margin-left: 10px;
+    margin-left:10px;
     border-radius: 10px;
-    background-color: rgba(66, 77, 141,0.3);
+    min-width: 40px;
+    background-color:var(--color-accent-subtle);
     border: none;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 .headerButton:hover,
 .headerButton:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color:var(--color-accent-hover);
 }
 .headerButton:focus-visible,#editOrganizationSettingsButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 #selectEventButton{
@@ -106,7 +155,7 @@ body{
     justify-self: center;
 } 
 #SlotAndModuleEditPanel{
-    background-color:#1e2447 ;
+    background-color:var(--color-panel);
     justify-content: center;
     display:none;
     border-radius: 10px;
@@ -133,13 +182,13 @@ label{
     align-items:flex-start;
     width:auto;
     padding:7px 7px 7px 7px;
-    background-color: #121936;
+    background-color:var(--color-background);
     border-radius:10px;
     gap :2px;
 }
 .inputContainer label{
     margin-left:3px;
-    color:#dedee3;
+    color:var(--color-text);
     font-size:1rem;
     cursor:pointer;
 }
@@ -149,13 +198,14 @@ label{
 }
 #panel{
     max-width:90vw;
-    background-color:#1e2447;
+    background-color:var(--color-panel);
     justify-content:center;
     display:none;
     border-radius:10px;
     position:fixed;
     z-index:11;
-    justify-self:center;
+    left:50%;
+    transform:translateX(-50%);
     top:12vh;
     width:auto;
     min-height:400px;
@@ -181,12 +231,12 @@ label{
     justify-self: center;
     align-self: center;
     cursor: pointer;
-    background-color: rgba(66, 77, 141,0.3);;
+    background-color:var(--color-accent-subtle);
     border: none;
     border-radius: 8px;
-    color: white;
+    color:var(--color-text);
     padding: 0px 10px;
-    font-size: 16px;
+    font-size: 1rem;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 .slotCreationInputContainer{
@@ -220,11 +270,11 @@ label{
 
 .inputStyle1:hover,
 .inputStyle1:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color:var(--color-accent-hover);
     transform: scaleY(1.05) scaleX(1.02);
 }
 .inputStyle1:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 
@@ -233,7 +283,7 @@ label{
     box-shadow:none;
     outline:none;
     transform: scaleY(1.05) scaleX(1.02);
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
 }
 
 #userSlotPanelInputContainer .inputStyle1{
@@ -248,16 +298,16 @@ label{
     box-shadow: none;
     outline: none;
     transform: none;
-    background-color: rgba(66, 77, 141,0.3);
+    background-color: var(--color-accent-subtle);
 }
 #userSlotPanelInputContainer .inputStyle1:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 
 #submitSlotCreationButton{
     border-radius: 10px;
-    background-color: rgba(66, 77, 141,0.3);
+    background-color: var(--color-accent-subtle);
     border: none;
     width: 100%;
     height: 40px;
@@ -266,32 +316,33 @@ label{
 
 #submitSlotCreationButton:hover,
 #submitSlotCreationButton:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     transform: scaleY(1.05) scaleX(1.02);
 }
 #submitSlotCreationButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 
 .inputStyle2{
-    background: #1e2447;
+    background:var(--color-panel);
     border-radius: 5px;
     border:none;
     margin:5px;
     padding:7px 0px 2px 7px;
     cursor: pointer;
-    color: white;
+    color:var(--color-text);
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
 #addModuleButton,#disableUserChoiceButton,#saveSlotAndModuleSettings,#saveUserPreference{
     border-radius: 10px;
-    background-color: rgba(66, 77, 141,0.3);
+    background-color: var(--color-accent-subtle);
     border: none;
     padding:3px;
-    color: white;
-    align-self: center;
+    color:var(--color-text);
+    align-self: last baseline;
+    margin-bottom: 5px;
     height: clamp(37px, 3vw, 40px);
     width:clamp(37px, 3vw, 40px);
     display: flex;
@@ -301,11 +352,11 @@ label{
 }
 #addModuleButton:hover,#disableUserChoiceButton:hover,#saveSlotAndModuleSettings:hover,#saveUserPreference:hover,
 #addModuleButton:focus-visible,#disableUserChoiceButton:focus-visible,#saveSlotAndModuleSettings:focus-visible,#saveUserPreference:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     transform: scaleY(1.05) scaleX(1.05);
 }
 #addModuleButton:focus-visible,#disableUserChoiceButton:focus-visible,#saveSlotAndModuleSettings:focus-visible,#saveUserPreference:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 #deleteSlotAndModules{
@@ -313,25 +364,26 @@ label{
     width:clamp(37px, 3vw, 40px);
     border: none;
     padding:3px; 
-    color: white;
-    align-self: center;
+    color:var(--color-text);
+    align-self: last baseline;
+    margin-bottom: 5px;
 }
 #createEventButton,#createOrganizationButton{
     border-radius: 10px;
     width:35px;
     height:35px;
     padding:3px;
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     border:none;
     transition: transform 0.3s ease, background-color 0.3s ease ;
 }
 #createEventButton:hover,#createOrganizationButton:hover,
 #createEventButton:focus-visible,#createOrganizationButton:focus-visible{
-    background-color: rgba(66, 77, 141,1);
+    background-color: var(--color-accent-full);
     transform: scale(1.05) translate(85% ,-85%);
 }
 #createEventButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 #deleteUsersButton{
@@ -345,7 +397,7 @@ label{
     animation:bobbingStrong 0.8s infinite ease-in-out;
 }
 #deleteSlotAndModules:focus-visible,#deleteUsersButton:focus-visible,.deleteButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 @keyframes bobbingStrong{
@@ -361,35 +413,46 @@ label{
 }
 
 #adminSlotPanelInputContainer,#userSlotPanelInputContainer{
-    margin-right: clamp(15px, 2.1vw, 40px);
+    margin-right: 10px;
     display:flex;
     flex-direction:row;
     gap:clamp(4px, 0.8vw, 10px);
+    align-self:stretch;
+    margin-bottom: 5px;
 }
 #adminSlotPanelButtonContainer,#userSlotPanelButtonContainer{
     display:flex;
     flex-direction:row;
     gap:clamp(4px, 0.8vw, 10px);
-    margin-bottom: 10px;
+    align-self:stretch;
+    margin-bottom: 11px;
+}
+#adminSlotPanelButtonContainer{
+    width:100%;
+}
+#adminSlotPanelButtonContainer #deleteSlotAndModules{
+    order:1;
+    margin-left:auto;
 }
 .slotPanelItem{
-    margin-bottom: 10px;
     box-sizing: border-box;
     align-items: flex-start;
     display:flex;
     flex-direction: column;
-    box-sizing: border-box;
-    flex-direction:column;
     width:auto;
-    gap :2px
+    gap:2px;
+    align-self: first baseline;
+}
+.slotPanelItem label{
+    line-height:1.1;
 }
 .inputStyle2:hover,
 .inputStyle2:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     transform: scaleY(1.05) scaleX(1.02);
 }
 .inputStyle2:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 
@@ -398,7 +461,7 @@ label{
     box-shadow:none;
     outline:none;
     transform: scaleY(1.05) scaleX(1.02);
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
 }
 #adminSlotCreationPanelContainer{
     display:flex;
@@ -412,7 +475,7 @@ label{
     justify-self: center;
     text-align:center;
     margin-bottom:30px;
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator,
@@ -436,11 +499,19 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #adminModulePanel::-webkit-scrollbar {
     height: 10px; 
 }
+#userModulePanel::-webkit-scrollbar {
+    width:16px;
+    height:16px;
+}
+#userModulePanel::-webkit-scrollbar-thumb {
+    background:var(--color-scrollbar);
+    border-radius:8px;
+}
 #darkenedSite{
     position: fixed;
     top: 0px;
     left: 0px;
-    background-color: rgba(0,0,0,0.5);
+    background-color:var(--color-overlay);
     z-index: 10;
     display:none;
     width: 100%;
@@ -448,14 +519,14 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 #mainCalendar{
-    margin-left:40px;
-    margin-right:40px;
+    margin-left:clamp(10px , 2vw, 40px);
+    margin-right:clamp(10px , 2vw, 40px);
     padding-left: clamp(0px, calc(50px - 5vw), 20px); 
     padding-bottom: 10px;
     justify-self: center;
     box-sizing: border-box;
     display:grid;
-    background-color: #1e2447;
+    background-color:var(--color-panel);
     border-radius: 10px;
     grid-template-columns: clamp(50px, 10%, 100px) 9fr;
     grid-template-rows: 100px 1fr ;
@@ -465,8 +536,8 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .calendarTimeSlot{
-    color: white;
-    font-size: 27px;
+    color:var(--color-text);
+    font-size: 1.6875rem;
     justify-self: center;
     align-self: center;
     position: relative;
@@ -480,7 +551,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     top: 50%;
     left: 100%;
     width: calc(var(--calendarLineWidth, 1000px) * 0.99);
-    border-top: 1px solid rgba(255, 255, 255, 1);
+    border-top:1px solid var(--color-calendar-line);
     transform: translateY(-50%);
     pointer-events: none;
     z-index: 1;
@@ -496,6 +567,11 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     box-sizing: border-box;
 }
 #calendarMonth{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:2px;
     grid-template-columns: 100%;
     grid-template-rows: 100%;
     grid-column: 1/2;
@@ -505,6 +581,16 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     width:100%;
     height:100%;
     text-align: center;
+}
+#calendarMonth > div{
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    line-height:1.1;
+}
+.calendarMonthShort{
+    display:none;
 }
 #calendarTimeColumn{
     display:grid;
@@ -532,7 +618,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .calendarColumn{
     width:100%;
     height:100%;
-    border-left: 1px solid rgba(255, 255, 255, 0.5);
+    border-left:1px solid var(--color-calendar-border);
     box-sizing: border-box;
     position: relative;
 }
@@ -541,7 +627,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 .calendarDaySlot{
     box-sizing: border-box;
-    color: white;
+    color:var(--color-text);
     justify-self: center;
     align-self: center;
     
@@ -565,7 +651,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     transform: scaleY(1.05) scaleX(1.05);
 }
 .calendarSlotInactive:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 .calendarModule:first-child{
@@ -576,7 +662,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     transform: scale(1.05);
 }
 .scaleHover:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 .usersPanelHeader{
@@ -587,23 +673,23 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     gap:5px;
     width:100%;
     box-sizing:border-box;
-    font-size: 15px;
-    background-color: #1e2447;
+    font-size: 0.9375rem;
+    background-color:var(--color-panel);
     padding:10px 10px 10px 10px;
     border-radius: 10px;
     margin-bottom: 10px;
 
 }
 .calendarSlotActive{
-    background-color: orangered;
+    background-color:var(--color-calendar-active);
     animation:bobbing 2s infinite ease-in-out;
 }
 .calendarSlotInactive{
-    background-color: rgba(100, 100, 255, 0.4);
+    background-color:var(--color-calendar-inactive);
 }
 .calendarDayNumber{
      font-size: clamp(1.5rem, 2vw,2rem);
-    color: white;
+    color:var(--color-text);
     justify-self: center;
     align-self: center;
 }
@@ -628,7 +714,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     box-sizing: border-box;
     height:100%;
     width:100%;
-    background-color: #0c217c;
+    background-color:var(--color-calendar-module);
     border-radius: 10px;
 
 }
@@ -636,7 +722,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .calendarModule > *{
     overflow:hidden;
     white-space: nowrap;
-    color:aqua
+    color:var(--color-module-text)
 }
 
 .adminModulePanelSlot,.userModulePanelSlot {
@@ -649,13 +735,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     flex-direction: column;
     padding: 5px;
     box-sizing: border-box;
-    background-color: #121936;
+    background-color: var(--color-background);
     border-radius: 10px;
     position: relative;
 }
 
 .moduleName,.moduleNamePanel{
-    font-size: 20px;
+    font-size: 1.25rem;
     overflow:auto;
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -663,7 +749,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 .moduleInfo ,.moduleInfoPanel, .moduleLocationShort, .moduleLocationShortPanel{
     scrollbar-width: none;
-    font-size: 16px;
+    font-size: 1rem;
     overflow:auto;
     -ms-overflow-style: none;
     resize: none;
@@ -681,7 +767,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
 }
 .closePanelButton,.deleteButton{
-    background-color: red;
+    background-color: var(--color-delete);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -695,7 +781,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     animation:bobbingTopRight 0.8s infinite ease-in-out;
 }
 .deleteModuleButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 @keyframes bobbingTopRight{
@@ -734,7 +820,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     transform: translate(0% ,-110%) scale(1.05);
 }
 .copyUserListButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 #SlotAndModuleEditPanel{
@@ -749,10 +835,10 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     width:auto;
     margin-left:clamp(4px, 0.6vw, 10px);
     margin-right:clamp(4px, 0.6vw, 10px);
-    height: 70px;
+    height:80px;
     z-index: 11;
-    align-items:flex-end;
-    background-color:#121936;
+    align-items:center;
+    background-color:var(--color-background);
     border-radius: 10px;
     padding:3px clamp(4px, 0.6vw, 10px) 0px clamp(4px, 0.6vw, 10px);
     display:flex;
@@ -764,10 +850,10 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     height: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: transparent;
+    background:var(--color-transparent);
 }
 ::-webkit-scrollbar-thumb {
-    background: #888;
+    background:var(--color-scrollbar);
     border-radius: 5px;
 }
 ::-webkit-scrollbar-button {
@@ -799,11 +885,11 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     box-sizing: border-box;
     border-radius: 10px;
     padding:5px;
-    background-color: rgba(66, 77, 141,0.5);
+    background-color: var(--color-accent-medium);
     display:flex;
     align-items:center;
     justify-content:center;
-    transition: background-color 0.3s ease,transform 0.3s ease;;
+    transition: background-color 0.3s ease,transform 0.3s ease;
 }
 #weekButtonLeft img,#weekButtonRight img{
     display:block;
@@ -814,12 +900,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #weekButtonLeft:hover,#weekButtonRight:hover,#editOrganizationSettingsButton:hover,#submitOrganizationCreationButton:hover,
 #weekButtonLeft:focus-visible,#weekButtonRight:focus-visible,#editOrganizationSettingsButton:focus-visible,#submitOrganizationCreationButton:focus-visible,
 #addAdminButton:hover,#addAdminButton:focus-visible{
-    background-color: rgba(66, 77, 141,0.9);
+    background-color: var(--color-accent-strong);
     transform:scale(1.05);
 }
 #weekButtonLeft:focus-visible,#weekButtonRight:focus-visible,#editOrganizationSettingsButton:focus-visible,#submitOrganizationCreationButton:focus-visible,
 #addAdminButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 #editEventSettingsButton,#submitCalendarSettingsButton {
@@ -827,16 +913,16 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     border-radius: 10px;
     height:40px;
     width:60px;
-    background-color: rgba(66, 77, 141,0.5);
+    background-color: var(--color-accent-medium);
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 #editEventSettingsButton:hover,#submitCalendarSettingsButton:hover,
 #editEventSettingsButton:focus-visible,#submitCalendarSettingsButton:focus-visible{
-    background-color: rgba(66, 77, 141,0.8);
-    transform: scaleY(1.05) scaleX(1.05);
+    background-color: var(--color-accent-hover);
+    transform: scaleY(1.05) scaleX(1.02);
 }
 #editEventSettingsButton:focus-visible,#submitCalendarSettingsButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 #eventEditorButtonsContainer > :only-child,#createEventButtonContainer > :only-child {
@@ -865,14 +951,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     gap:10px;
     flex-direction: row;
     min-height:60px;
-    background-color: #121936;
+    background-color: var(--color-background);
     margin-bottom: 5px;
     border-radius: 10px;
 }
 #standardUserContainer,#tempUserContainer{
-    background-color: #121936;
-    margin:5px;
-    min-height: 308px;
+    background-color: var(--color-background);
+    min-height: 325px;
     border-radius: 10px;
     width:auto;
     position: relative;
@@ -884,6 +969,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     padding: 8px;
     flex: 0 0 auto;
     min-width: max-content;
+}
+#standardUserContainer{
+    margin:5px 0px 5px 5px;
+}
+#tempUserContainer{
+    margin:5px 5px 5px 0px;
 }
 #standardUserList,#tempUserList{
     width:auto;
@@ -916,43 +1007,43 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     overflow-y: visible;
     padding: 0px;
     flex: 0 0 auto;
+    gap:0.6vw
 }
 
 .eventButton{
     width:100%;
     height:auto;
     border-radius: 10px;
-    border: None;
+    border: none;
     font-size: 1.1rem;
     max-width: 200px;
-    color: white;
+    color:var(--color-text);
     overflow-wrap: break-word;
-    background-color: rgba(66, 77, 141,0.3);
+    background-color: var(--color-accent-subtle);
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 
 .openEventEditorButton:hover,.openOrganizationEditorButton:hover,
 .openEventEditorButton:focus-visible,.openOrganizationEditorButton:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     transform: scaleX(1.08) scaleY(1.05);
 }
 .openEventEditorButton:focus-visible,.openOrganizationEditorButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 .eventButton:hover,.organizationButton:hover,
 .eventButton:focus-visible,.organizationButton:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
     transform: scaleX(1.02) scaleY(1.05);
 }
 .eventButton:focus-visible,.organizationButton:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 #eventsHeader,#eventEditingTitle,#calendarSettingsHeader{
-    font-size: 2rem !important;
+    font-size: 2rem;
     min-height:60px;
-    font-size: 20px;
     padding-bottom: 10px ;
     align-content: center;
 }
@@ -991,8 +1082,8 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     padding:5px;
     border-radius: 10px;
     border:none;
-    height:fill;
-    background-color: rgba(66, 77, 141,0.3);
+    height:100%;
+    background-color: var(--color-accent-subtle);
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
 #userManagementHeader,#adminManagementHeader{
@@ -1014,7 +1105,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .userEntry{
-    background-color: #1e2447;
+    background-color: var(--color-panel);
     width:auto;
     height:60px;
     min-height:50px;
@@ -1035,15 +1126,15 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 .buttonBase{
     border-radius: 10px;
-    background-color: rgba(66, 77, 141,0.5);
+    background-color: var(--color-accent-medium);
     border: none;
     transition: background-color 0.3s ease , transform 0.3s ease;
-    color:white;
+    color:var(--color-text);
 }
 .userEntryButton{
     flex: 1;
     width:80px;
-    height:fill;
+    height:100%;
     min-height:50px;
     margin-right:5px;
     overflow:wrap;
@@ -1052,11 +1143,11 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .strongHover:hover,
 .strongHover:focus-visible{
-    background-color: rgba(66, 77, 141,1);
+    background-color: var(--color-accent-full);
     transform: scaleY(1.05) scaleX(1.02);
 }
 .strongHover:focus-visible{
-    outline:2px solid rgba(222, 222, 227, 0.9);
+    outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
 .userName{
@@ -1071,7 +1162,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .moduleCapacityInput{
-    font-size: 16px;
+    font-size: 1rem;
 }
 
 .assignedUsersPanel{
@@ -1081,7 +1172,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .assignedUsersList{
     display:block;
-    background-color: rgba(66, 77, 141,0.3)  ;
+    background-color: var(--color-accent-subtle)  ;
     border-radius: 10px;
     height:300px;
     margin: 0px 5px 5px 5px;
@@ -1090,7 +1181,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 .assignedUserPanel{
     display:block;
-    background-color: #334399;
+    background-color:var(--color-user-entry);
     margin:3px;
     padding:5px;
     border-radius:10px;
@@ -1117,15 +1208,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #userPanelButtonsContainer{
     display:flex;
     flex-direction: column;
-    width:100%;
-    height:100%;
     gap:10px;
     padding:5px;
     width:230px;
     height:300px;
-    background-color: #1e2447;
+    background-color: var(--color-panel);
     border-radius: 10px;
-    border: 2px solid #121936;
+    border:2px solid var(--color-background);
 }
 #languageSelectionPanel{
     position: absolute;
@@ -1133,9 +1222,9 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     top:0px;
     width:150px;
     height:300px;
-    background-color: #1e2447;
+    background-color: var(--color-panel);
     border-radius: 10px;
-    border: 2px solid #121936;
+    border: 2px solid var(--color-background);
     gap:10px;
     padding-top: 10px;
     flex-direction: column;
@@ -1144,14 +1233,120 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 .languageButton{
     height:40px;
-    width:130px;
+    width:100%;
     align-self: center;
     border-radius: 10px;
     border:none;
-    background-color: rgba(66, 77, 141,0.3);
+    background-color: var(--color-accent-subtle);
     cursor:pointer;
 }
 .languageButton:hover,
 .languageButton:focus-visible{
-    background-color: rgba(66, 77, 141,0.7);
+    background-color: var(--color-accent-hover);
+}
+
+@media (max-width: 600px){
+    .topRightButton{
+        right:8px;
+        transform:translate(80%, -90%);
+    }
+    #mainCalendar{
+        margin-left:10px;
+        margin-right:10px;
+        width:calc(100% - 20px);
+        grid-template-columns:64px 1fr;
+        padding-left:4px;
+    }
+    #calendarMonth{
+        font-size:clamp(1.4rem, 3.5vw, 1.7rem);
+        padding:0 2px;
+    }
+    .calendarMonthFull{
+        display:none;
+    }
+    .calendarMonthShort{
+        display:inline;
+    }
+    .calendarTimeSlot{
+        font-size:clamp(1.4rem, 3.5vw, 1.6rem);
+        padding:0 10px;
+    }
+    .calendarDayName{
+        font-size:clamp(1.7rem, 4.5vw, 2rem);
+    }
+    .calendarDayNumber{
+        font-size:clamp(1.4rem, 4vw, 1.6rem);
+    }
+    #adminSlotPanel,
+    #userSlotPanel{
+        min-width:0;
+        width:calc(100% - 10px);
+        height:auto;
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+        padding:8px;
+    }
+    #adminSlotPanelInputContainer,
+    #userSlotPanelInputContainer{
+        width:100%;
+        margin:0;
+        gap:6px;
+    }
+    .slotPanelItem{
+        flex:1 1 0;
+        min-width:0;
+        margin:0;
+    }
+    #adminSlotPanelInputContainer .slotPanelItem:first-child,
+    #userSlotPanelInputContainer .slotPanelItem:first-child{
+        flex-grow:1.35;
+    }
+    #dayOfSlotPanel,
+    #startTimeSlotPanel,
+    #endTimeSlotPanel{
+        min-width:0;
+        width:100%;
+        max-width:100%;
+        padding:0 4px;
+        font-size:0.9rem;
+    }
+    #adminSlotPanelButtonContainer,
+    #userSlotPanelButtonContainer{
+        justify-content:center;
+        margin:0;
+    }
+    #userManagementHeader,#adminManagementHeader{
+        width:95%;
+    }
+    #userPanel{
+        right:50px;
+    }
+    #userPanelButtonsContainer{
+        display:flex;
+        flex-direction: column;
+        gap:10px;
+        padding:5px;
+        width:150px;
+        height:240px;
+        background-color: var(--color-panel);
+        border-radius: 10px;
+        border: 2px solid var(--color-background);
+    }
+    #languageSelectionPanel{
+        position: absolute;
+        right:155px;
+        top:0px;
+        width:100px;
+        height:240px;
+        background-color: var(--color-panel);
+        border-radius: 10px;
+        border: 2px solid var(--color-background);
+        gap:10px;
+        padding-top: 10px;
+        flex-direction: column;
+        overflow-y: auto;
+        scrollbar-gutter: stable both-edges;
+    }
+
 }
