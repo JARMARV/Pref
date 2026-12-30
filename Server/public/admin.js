@@ -23,13 +23,14 @@ const weekButtonRight = document.getElementById("weekButtonRight"); // Button to
 const usersOfEventButton = document.getElementById("usersOfEventButton"); // Button to open user management panel#
 let selectedUsers = [];
 let savedUserInfo = new Map();
+
 // ---- Overlay Element ----
 const darkenedSite = document.getElementById("darkenedSite"); // Dark overlay when modals are open
 
 // ---- Lookup Arrays ----
-const monthsOfTheYear = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const shortMonthsOfTheYear = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const daysOfTheWeek = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+let monthsOfTheYear;
+let shortMonthsOfTheYear;
+let daysOfTheWeek;
 
 // ---- Calendar & Display Elements----
 const headerTitle = document.getElementById("headerTitle");
@@ -53,6 +54,13 @@ let SlotAndModuleEditPanel = panel; // Shared modal host for editing slots and m
 //  locks/unlocks the selected event
 const eventLockingButton = document.getElementById("eventLockingButton");
 
+function setEventLockingButtonIcon(iconPath, altKey) {
+    const icon = document.createElement("img");
+    icon.src = iconPath;
+    icon.alt = getLocaleText(altKey);
+    eventLockingButton.replaceChildren(icon);
+}
+
 //the dragzone the cursor is currently hovering when dragging a draggable object
 let activeDragZone = null;
 
@@ -61,6 +69,7 @@ function showAdminPanel(templateID, display) {
     const template = document.getElementById(templateID);
     if (!template) return;
     panel.replaceChildren(template.content.cloneNode(true));
+    applyLocaleToPage(panel);
     panel.dataset.panel = templateID;
     panel.style.display = display;
     darkenedSite.style.display = "block";
@@ -101,7 +110,12 @@ function showAdminPanel(templateID, display) {
 // ==================== INITIALIZATION ====================
 
 // Initialize the app on page load
-initialize();
+localeReady.then(() => {
+    monthsOfTheYear = getLocaleArray("calendar.months");
+    shortMonthsOfTheYear = getLocaleArray("calendar.shortMonths");
+    daysOfTheWeek = getLocaleArray("calendar.weekdays");
+    return initialize();
+}).catch(error => console.error("Could not initialize admin page", error));
 
 /**
  * Fetches event data from the server and renders the calendar
@@ -120,7 +134,6 @@ async function initialize()  {
         console.log(eventData);
         renderCalendar();
     }
-    getPreferredLanguage()
 } 
 
 //fetches all events of the organization of the admin and renders them in the event selection panel
@@ -149,8 +162,8 @@ async function renderEventSelector(){
         credentials: "include",
         headers:{"Content-Type": "application/json"},
     });
-    const responseJson = await response.json()
-    const events = responseJson.events
+    const responseJson = await response.json();
+    const events = responseJson.events;
     eventButtonsContainer.replaceChildren();
     for (const event of events){
         const eventContainer = document.createElement("div");
@@ -163,7 +176,10 @@ async function renderEventSelector(){
 
         const openEventEditorButton = document.createElement("button");
         openEventEditorButton.className = "openEventEditorButton";
-        openEventEditorButton.innerHTML = '<img src="icons/edit.svg" alt="Edit"></img>';
+        const editIcon = document.createElement("img");
+        editIcon.src = "icons/edit.svg";
+        editIcon.alt = getLocaleText("common.edit");
+        openEventEditorButton.append(editIcon);
         eventContainer.append(eventButton, openEventEditorButton);
         eventButtonsContainer.append(eventContainer);
     }
@@ -252,7 +268,7 @@ function renderCalendar() {
     updateCalendarColumnsWidth();
 
     if (!eventData.isLocked) {
-        eventLockingButton.innerHTML = '<img src="icons/lock_open.svg" alt="Open"></img>';
+        setEventLockingButtonIcon("icons/lock_open.svg", "common.open");
     }
 }
 
@@ -336,18 +352,18 @@ function bindSlotCreation() {
         // Check for overlapping slots
         for (let i = 0; i < eventData?.slots?.length; i++) {
             if (!(new Date(eventData.slots[i].start) > new Date(slotDay +"T"+ slotEndTime) || new Date(eventData.slots[i].end) < new Date(slotDay +"T"+ slotStartTime))){
-                alert("The slot you are trying to create seems to overlap with an already existing slot")
+                alert(getLocaleText("messages.slotOverlap"))
                 return
             }
         }
         
         if (!slotDay || !slotStartTime || !slotEndTime) {
-            alert("please fill out all information")
+            alert(getLocaleText("messages.pleaseFillOutAllInformation"))
             return
         }
         
         if (!(slotStartTime < slotEndTime) ) {
-            alert("It seems the slot should start after it ends with the current specifications")
+            alert(getLocaleText("messages.slotStartsAfterItEnds"))
             return
         }
 
@@ -358,7 +374,7 @@ function bindSlotCreation() {
         const eventEnd = new Date(eventData.endDate);
 
         if (slotStart < eventStart || slotEnd > eventEnd) {
-            alert("The specified Slot would be outside the bounds of the event");
+            alert(getLocaleText("messages.slotOutsideEventBounds"));
             return;
         }
         
@@ -538,14 +554,9 @@ function bindSlotSaving() {
     else{ console.log("error1")}
 }
 
-// ---- User Panel & Authentication ----
-/**
- * Opens/closes the user panel and handles clicking outside to close
- */
 
-
-/**
- * Locks/unlocks the users from changing their preferences
+/*
+  Locks/unlocks the users from changing their preferences
  */
 if (eventLockingButton){
     eventLockingButton.addEventListener("click", async () => {
@@ -576,10 +587,10 @@ if (eventLockingButton){
             return;
         }
         if (!eventData.isLocked) {
-            eventLockingButton.innerHTML = '<img src="icons/lock_open.svg" alt="Open"></img>';
+            setEventLockingButtonIcon("icons/lock_open.svg", "common.open");
         }
         else{
-            eventLockingButton.innerHTML = '<img src="icons/lock_closed.svg" alt="Closed"></img>';
+            setEventLockingButtonIcon("icons/lock_closed.svg", "common.closed");
         }
         eventData = result.event;
     })
@@ -592,9 +603,9 @@ else{
 
 
 // ---- Week Navigation ----
-/**
- * Handles previous/next week navigation
- * Updates currentWeekIndex and re-renders calendar
+/*
+ Handles previous/next week navigation
+ Updates currentWeekIndex and re-renders calendar
  */
 if (weekButtonLeft && weekButtonRight){
     weekButtonLeft.addEventListener("click", () => {
@@ -632,13 +643,13 @@ function bindCalendarSettings() {
     if (submitCalendarSettingsButton) {
     submitCalendarSettingsButton.addEventListener("click",async event => {
         if (!endDate?.value || !startDate?.value || !startTime?.value || !endTime?.value || !eventNameInput?.value) {
-            alert("please fill out all information")
+            alert(getLocaleText("messages.pleaseFillOutAllInformation"))
             return
         }
         const start = new Date(startDate.value + "T" + startTime.value);
         const end = new Date(endDate.value + "T" + endTime.value);
         if (start > end){
-            alert("The event cannot end before starting")
+            alert(getLocaleText("messages.eventEndsBeforeStarting"))
             return
         }
 
@@ -715,13 +726,13 @@ function bindEventEditing() {
         editEventSettingsButton.addEventListener("click",async event => {
             const eventUUID = eventEditingPanel.dataset.eventID;
             if (!editEventName?.value || !editStartDate?.value || !editEndDate?.value || !editStartTime?.value || !editEndTime?.value) {
-                alert("please fill out all information")
+                alert(getLocaleText("messages.pleaseFillOutAllInformation"))
                 return
             }
             const startDate = new Date(editStartDate.value+"T" + editStartTime.value);
             const endDate = new Date(editEndDate.value+"T" + editEndTime.value);
             if (startDate > endDate){
-                alert("The event cannot end before starting")
+                alert(getLocaleText("messages.eventEndsBeforeStarting"))
                 return
             }
             const response = await fetch(apiURL + "/api/v1/events/update/"+eventUUID, {
@@ -899,7 +910,7 @@ async function populateUserManagementPanel (){
     const deleteUsersButton = document.getElementById("deleteUsersButton");
     deleteUsersButton.addEventListener("click", async () => {
         if (selectedUsers.length === 0){
-            alert("no users to delete selected")
+            alert(getLocaleText("messages.noUsersSelectedForDeletion"))
             return
         }
 
@@ -912,7 +923,7 @@ async function populateUserManagementPanel (){
         const responseJson2 = await response2.json();
         console.log(responseJson2);
         if (responseJson2.success === false){
-            alert("an error occured cannot delete users")
+            alert(getLocaleText("messages.couldNotDeleteUsers"))
             return
         }
         selectedUsers = [];
@@ -1068,7 +1079,7 @@ function drawSlots() {
             slotButton.style.top = `${topPosition}px`;
             slotButton.style.height = `${slotHeight}px`;
             const placeholder = document.createElement("div");
-            placeholder.textContent = "Click to set Modules";
+            placeholder.textContent = getLocaleText("admin.clickToSetModules");
             slotButton.append(placeholder);
             targetColumn.append(slotButton);
         }
@@ -1191,14 +1202,14 @@ function createAdminModulePanelSlot(module, isLocked) {
     deleteButton.type = "button";
     const deleteIcon = document.createElement("img");
     deleteIcon.src = "icons/delete.svg";
-    deleteIcon.alt = "x";
+    deleteIcon.alt = getLocaleText("common.close");
     deleteButton.append(deleteIcon);
 
     const nameEntangleContainer = document.createElement("div");
     nameEntangleContainer.className = "nameEntangleContainer";
     const moduleName = document.createElement("textarea");
     moduleName.className = "moduleNamePanel inputStyle2";
-    moduleName.placeholder = "Module name";
+    moduleName.placeholder = getLocaleText("common.moduleNamePlaceholder");
     moduleName.value = module.name ?? "";
     const entanglementCheckbox = document.createElement("input");
     entanglementCheckbox.type = "checkbox";
@@ -1208,16 +1219,16 @@ function createAdminModulePanelSlot(module, isLocked) {
 
     const moduleInfo = document.createElement("textarea");
     moduleInfo.className = "moduleInfoPanel inputStyle2";
-    moduleInfo.placeholder = "General info";
+    moduleInfo.placeholder = getLocaleText("common.generalInfoPlaceholder");
     moduleInfo.value = module.additionalInfo ?? "";
     const moduleLocation = document.createElement("textarea");
     moduleLocation.className = "moduleLocationShortPanel inputStyle2";
-    moduleLocation.placeholder = "Short location info";
+    moduleLocation.placeholder = getLocaleText("common.shortLocationInfoPlaceholder");
     moduleLocation.value = module.locationInfoShort ?? "";
     const moduleCapacity = document.createElement("input");
     moduleCapacity.className = "moduleCapacityInput inputStyle2";
     moduleCapacity.type = "number";
-    moduleCapacity.placeholder = "capacity";
+    moduleCapacity.placeholder = getLocaleText("common.capacity");
     moduleCapacity.value = module.capacity ?? "";
 
     modulePanelSlot.append(deleteButton, nameEntangleContainer, moduleInfo, moduleLocation, moduleCapacity);
@@ -1229,7 +1240,7 @@ function createAdminModulePanelSlot(module, isLocked) {
         copyButton.className = "copyUserListButton";
         const copyIcon = document.createElement("img");
         copyIcon.src = "icons/copy.svg";
-        copyIcon.alt = "copy";
+        copyIcon.alt = getLocaleText("common.copy");
         copyButton.append(copyIcon);
 
         const assignedUsersList = document.createElement("div");
@@ -1327,7 +1338,7 @@ function addSlotEditingPanelLogic() {
     if (addModuleButton && adminModulePanel) {
         addModuleButton.onclick = async () => {
             if (eventData.isLocked){
-                alert("to delete or add modules to a slot please unlock the event")
+                alert(getLocaleText("messages.unlockEventToEditModules"))
                 return
             }
             const selectedSlotUUID = SlotAndModuleEditPanel.dataset.idOfSelectedSlot;
@@ -1464,7 +1475,7 @@ function deleteModuleButtons() {
 
         button.addEventListener("click", async event => {
             if (eventData.isLocked){
-                alert("to delete or add modules to a slot please unlock the event")
+                alert(getLocaleText("messages.unlockEventToEditModules"))
                 return
             }
             if (button.dataset.deleting === "true") {

@@ -1,3 +1,137 @@
 {
-    "buttonSvg":"icons/unionjack.svg"
+    "buttonSvg": "icons/unionjack.svg",
+    "languages": {
+        "en": "English",
+        "de": "German"
+    },
+    "common": {
+        "appName": "Pref",
+        "footer": "Jarno Wagner © 2026",
+        "date": "Date",
+        "startTime": "Start Time",
+        "endTime": "End Time",
+        "language": "Language",
+        "logOut": "Log out",
+        "save": "save",
+        "submit": "submit",
+        "close": "Close",
+        "delete": "Delete",
+        "deleteLower": "delete",
+        "new": "New",
+        "edit": "Edit",
+        "open": "Open",
+        "closed": "Closed",
+        "copy": "copy",
+        "capacity": "capacity",
+        "moduleNamePlaceholder": "Module name",
+        "generalInfoPlaceholder": "General info",
+        "shortLocationInfoPlaceholder": "Location info"
+    },
+    "accessibility": {
+        "openSettings": "Open settings",
+        "changeLanguage": "Change language",
+        "themeMode": "Toggle light and dark mode",
+        "selectAllRegisteredUsers": "Select all registered users",
+        "selectAllUnregisteredUsers": "Select all unregistered users",
+        "selectAllRegisteredAdmins": "Select all registered admins",
+        "selectAllUnregisteredAdmins": "Select all unregistered admins"
+    },
+    "login": {
+        "pageTitle": "Pref Login",
+        "heading": "Login",
+        "username": "Username",
+        "organizationId": "Organization ID",
+        "password": "Password",
+        "usernamePlaceholder": "Username",
+        "organizationIdPlaceholder": "Organization ID",
+        "passwordPlaceholder": "Password"
+    },
+    "accountCreation": {
+        "pageTitle": "Pref Login",
+        "heading": "Create Account",
+        "username": "Username",
+        "usernamePlaceholder": "Username",
+        "password": "Password",
+        "passwordPlaceholder": "Password",
+        "confirmPassword": "Confirm Password",
+        "confirmPasswordPlaceholder": "Confirm Password",
+        "submitButton": "Create Account"
+    },
+    "user": {
+        "selectEvent": "Select Event",
+        "preference": "preference",
+        "noModulesForTimeSlot": "No modules for this time slot"
+    },
+    "admin": {
+        "pageTitle": "Pref Admin",
+        "selectEvent": "Select Event",
+        "createEvent": "Create Event",
+        "editEvent": "Edit Event",
+        "eventName": "Event Name",
+        "eventNamePlaceholder": "Event name",
+        "startDate": "Start Date",
+        "endDate": "End Date",
+        "earliestStartTime": "Earliest Start Time",
+        "latestEndTime": "Latest End Time",
+        "newSlot": "New Slot",
+        "clickToSetModules": "Click to set Modules",
+        "registeredUsers": "Registered Users",
+        "unregisteredUsers": "Unregistered Users"
+    },
+    "superUser": {
+        "pageTitle": "Pref Admin",
+        "heading": "Pref Superuser",
+        "selectOrganization": "Select Organization",
+        "editOrganization": "Edit Organization",
+        "createOrganization": "Create Organization",
+        "organizationName": "Organization Name",
+        "organizationNamePlaceholder": "Organization name",
+        "registeredAdmins": "Registered admins",
+        "unregisteredAdmins": "Unregistered admins"
+    },
+    "calendar": {
+        "weekdays": ["MO", "TU", "WE", "TH", "FR", "SA", "SU"],
+        "months": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+        ],
+        "shortMonths": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    },
+    "messages": {
+        "pleaseFillOutAllInformation": "please fill out all information",
+        "pleaseFillOutAllInformationCapitalized": "Please fill out all information",
+        "slotOverlap": "The slot you are trying to create seems to overlap with an already existing slot",
+        "slotStartsAfterItEnds": "It seems the slot should start after it ends with the current specifications",
+        "slotOutsideEventBounds": "The specified Slot would be outside the bounds of the event",
+        "eventEndsBeforeStarting": "The event cannot end before starting",
+        "noUsersSelectedForDeletion": "no users to delete selected",
+        "couldNotDeleteUsers": "an error occured cannot delete users",
+        "unlockEventToEditModules": "to delete or add modules to a slot please unlock the event",
+        "couldNotFindUser": "could not find user with the given information",
+        "passwordsDoNotMatch": "Passwords do not match",
+        "noEventsForUser": "error could not find any events connected to this user",
+        "organizationNameRequired": "Please enter an organization name",
+        "couldNotUpdateOrganization": "Could not update organization",
+        "deleteOrganizationConfirmation": "Delete organization \"{organizationName}\"?",
+        "couldNotDeleteOrganization": "Could not delete organization",
+        "organizationNameRequiredForCreation": "please set a name organization name",
+        "couldNotCreateOrganization": "Could not create organization with name: {organizationName}"
+    },
+    "imageAlt": {
+        "light": "Light mode",
+        "dark": "Dark mode",
+        "submit": "Submit",
+        "add": "add",
+        "disableChoice": "disable choice"
+    }
 }

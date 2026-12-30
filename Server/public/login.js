@@ -9,6 +9,7 @@ const authSites = ["tempToUser.html", "user.html", "admin.html" , "superUser.htm
 
 //defining the behaviour of the login button
 loginButton.addEventListener("click", async event => {
+    await localeReady;
     //checking if we find the needed inputs are even there
     if (!(passwordInput && organizationInput && userNameInput)){
         console.log("could not find html objects");
@@ -16,7 +17,7 @@ loginButton.addEventListener("click", async event => {
     }
     //checking if the user has assigned information to each input
     if (!(passwordInput.value && userNameInput.value)){
-        alert("Please fill out all information");
+        alert(getLocaleText("messages.pleaseFillOutAllInformationCapitalized"));
         return;
     }
 
@@ -33,7 +34,7 @@ loginButton.addEventListener("click", async event => {
     const responseJson = await response.json();
     console.log(responseJson)
     if (responseJson.success !== true){
-        alert("could not find user with the given information")
+        alert(getLocaleText("messages.couldNotFindUser"))
         return;
     }
     console.log(responseJson.success);

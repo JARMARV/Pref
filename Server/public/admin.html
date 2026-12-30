@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Pref Admin</title>
+    <title data-i18n="admin.pageTitle">Pref Admin</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="/icons/pref.svg" type="image/x-icon">
 </head>
@@ -13,7 +13,7 @@
     <div id="darkenedSite"></div>
 
     <div id="header">
-        <div id="headerTitle">Pref</div>
+        <div id="headerTitle" data-i18n="common.appName">Pref</div>
         <button id="selectEventButton" class="headerButton scaleHover"><img src="icons\calendar.svg" alt=""></button>
         <button id="newSlotButton" class="headerButton scaleHover"><img src="icons\add_slot.svg" alt=""></button>
         <button id="usersOfEventButton" class="headerButton scaleHover"><img src="icons\group.svg" alt=""></button>
@@ -25,17 +25,25 @@
 
     <template id="eventSelectorTemplate">
         <button class="topRightButton" id="createEventButton"><img src="icons\add.svg" alt=""></button>
-        <div id="eventsHeader">Select Event</div>
+        <div id="eventsHeader" data-i18n="admin.selectEvent">Select Event</div>
         <div id="eventButtonsContainer"></div>
     </template>
 
     <div id="userPanel">
         <div id="userPanelButtonsContainer">
             <button id="languageButton">
-                <img src="" alt="Language">
+                <img src="" alt="Language" data-i18n-alt="common.language">
             </button>
+            <div id="themeSlider">
+                <img src="icons/dark.svg" alt="dark" data-i18n-alt="imageAlt.dark">
+                <label class="switch">
+                    <input id="themeModeToggle" type="checkbox" aria-label="Toggle light/dark mode" data-i18n-aria-label="accessibility.themeMode">
+                    <span class="slider round"></span>
+                </label>
+                <img src="icons/light.svg" alt="light" data-i18n-alt="imageAlt.light">
+            </div>
             <button id="logoutButton">
-                <img src="icons\logout.svg" alt="Log out">
+                <img src="icons\logout.svg" alt="Log out" data-i18n-alt="common.logOut">
             </button>
         </div>
         <div id="languageSelectionPanel">
@@ -43,34 +51,34 @@
     </div>
 
     <template id="adminCalendarSettingsTemplate">
-        <button class="topRightButton closePanelButton" id="closeCalendarSettingsButton"><img src="icons\close.svg" alt="Close"></button>
+        <button class="topRightButton closePanelButton" id="closeCalendarSettingsButton"><img src="icons\close.svg" alt="Close" data-i18n-alt="common.close"></button>
         <div>
-            <div id="calendarSettingsHeader">Create Event</div>
+            <div id="calendarSettingsHeader" data-i18n="admin.createEvent">Create Event</div>
         </div>
         <div class="formContainer">
             <div class="inputContainer">
-                <label for="eventNameInput">Event Name</label>
-                <input class="inputStyle1" id="eventNameInput" type="text" value="" placeholder="Event name">
+                <label for="eventNameInput" data-i18n="admin.eventName">Event Name</label>
+                <input class="inputStyle1" id="eventNameInput" type="text" value="" placeholder="Event name" data-i18n-placeholder="admin.eventNamePlaceholder">
             </div>
             <div class="inputContainer">
-                <label for="startDate">Start Date</label>
+                <label for="startDate" data-i18n="admin.startDate">Start Date</label>
                 <input class="inputStyle1" id="startDate" type="date" value="">
             </div>
             <div class="inputContainer">
-                <label for="endDate">End Date</label>
+                <label for="endDate" data-i18n="admin.endDate">End Date</label>
                 <input class="inputStyle1" id="endDate" type="date" value="">
             </div>
             <div class="inputContainer">
-                <label for="startTime">Earliest Start Time</label>
+                <label for="startTime" data-i18n="admin.earliestStartTime">Earliest Start Time</label>
                 <input class="inputStyle1" id="startTime" type="time" value="">
             </div>
             <div class="inputContainer">
-                <label for="endTime">Latest End Time</label>
+                <label for="endTime" data-i18n="admin.latestEndTime">Latest End Time</label>
                 <input class="inputStyle1" id="endTime" type="time" value="" >
             </div>
         </div>
         <div id="createEventButtonContainer">
-            <button id="submitCalendarSettingsButton"><img src="icons\save.svg" alt="submit"></button>
+            <button id="submitCalendarSettingsButton"><img src="icons\save.svg" alt="submit" data-i18n-alt="common.submit"></button>
         </div>
     </template>
 
@@ -78,52 +86,52 @@
     <template id="adminSlotCreationTemplate">
         <div id="adminSlotCreationPanelContainer">
             <button class="topRightButton closePanelButton" id="closeSlotCreationButton"><img src="icons\close.svg" alt=""></button>
-            <div id="adminSlotCreationHeader">
+            <div id="adminSlotCreationHeader" data-i18n="admin.newSlot">
                 New Slot
             </div>
             <div class="inputContainer slotCreationInputContainer">
-                <label for="dayOfSlot">Date</label>
+                <label for="dayOfSlot" data-i18n="common.date">Date</label>
                 <input class="inputStyle1" id="dayOfSlot" type="date" value="">
             </div>
             <div class="inputContainer slotCreationInputContainer">
-                <label for="startTimeSlot">Start Time</label>
+                <label for="startTimeSlot" data-i18n="common.startTime">Start Time</label>
                 <input class="inputStyle1" id="startTimeSlot" type="time" value="">
             </div>
             <div class="inputContainer slotCreationInputContainer">
-                <label for="endTimeSlot">End Time</label>
+                <label for="endTimeSlot" data-i18n="common.endTime">End Time</label>
                 <input class="inputStyle1" id="endTimeSlot" type="time" value="" >
             </div>
             <button id="submitSlotCreationButton" class="scaleHover">
-                <img src="icons\save.svg" alt="submit">
+                <img src="icons\save.svg" alt="submit" data-i18n-alt="common.submit">
             </button>
         </div>
     </template>
 
     <template id="slotAndModuleEditTemplate">
-        <button class="topRightButton closePanelButton closeModulesWindow"><img src="icons\close.svg" alt="x"></button>
+        <button class="topRightButton closePanelButton closeModulesWindow"><img src="icons\close.svg" alt="X"></button>
         <div id="adminSlotPanel">
             <div id="adminSlotPanelInputContainer">
                 <div class="slotPanelItem">
-                    <label for="dayOfSlotPanel">Date</label>
+                    <label for="dayOfSlotPanel" data-i18n="common.date">Date</label>
                     <input class="inputStyle1" id="dayOfSlotPanel" type="date" value="2026-06-29">
                 </div>
                 <div class="slotPanelItem">
-                    <label for="startTimeSlotPanel">Start Time</label>
+                    <label for="startTimeSlotPanel" data-i18n="common.startTime">Start Time</label>
                     <input class="inputStyle1" id="startTimeSlotPanel" type="time" value="09:30">
                 </div>
                 <div class="slotPanelItem">
-                    <label for="endTimeSlotPanel">End Time</label>
+                    <label for="endTimeSlotPanel" data-i18n="common.endTime">End Time</label>
                     <input class="inputStyle1" id="endTimeSlotPanel" type="time" value="10:20" >
                 </div>
             </div>
             <div id="adminSlotPanelButtonContainer">
-                <button id="addModuleButton"><img src="icons\add_slot.svg" alt="add"></button>
+                <button id="addModuleButton"><img src="icons\add_slot.svg" alt="add" data-i18n-alt="imageAlt.add"></button>
 
-                <button id="disableUserChoiceButton"><img src="icons\lock_open.svg" alt="disable choice"></button>
+                <button id="disableUserChoiceButton"><img src="icons\lock_open.svg" alt="disable choice" data-i18n-alt="imageAlt.disableChoice"></button>
 
-                <button id ="saveSlotAndModuleSettings"><img src="icons\save.svg" alt="save"></button>
+                <button id ="saveSlotAndModuleSettings"><img src="icons\save.svg" alt="save" data-i18n-alt="common.save"></button>
 
-                <button class="deleteButton" id ="deleteSlotAndModules"><img src="icons\delete.svg" alt="delete"></button>
+                <button class="deleteButton" id ="deleteSlotAndModules"><img src="icons\delete.svg" alt="delete" data-i18n-alt="common.deleteLower"></button>
             </div>
         </div>
         <div id="adminModulePanel"></div>
@@ -133,33 +141,33 @@
 
         <button class="topRightButton closePanelButton" id="closeEventEditor"><img src="icons\close.svg" alt=""></button>
         <div>
-            <div id="eventEditingTitle">Edit Event</div>
+            <div id="eventEditingTitle" data-i18n="admin.editEvent">Edit Event</div>
         </div>
         <div class="formContainer">
             <div class="inputContainer">
-                <label for="editEventName">Event Name</label>
-                <input class="inputStyle1" id="editEventName" type="text" value="" placeholder="Event name">
+                <label for="editEventName" data-i18n="admin.eventName">Event Name</label>
+                <input class="inputStyle1" id="editEventName" type="text" value="" placeholder="Event name" data-i18n-placeholder="admin.eventNamePlaceholder">
             </div>
             <div class="inputContainer">
-                <label for="editStartDate">Start Date</label>
+                <label for="editStartDate" data-i18n="admin.startDate">Start Date</label>
                 <input class="inputStyle1" id="editStartDate" type="date" value="">
             </div>
             <div class="inputContainer">
-                <label for="editEndDate">End Date</label>
+                <label for="editEndDate" data-i18n="admin.endDate">End Date</label>
                 <input class="inputStyle1" id="editEndDate" type="date" value="">
             </div>
             <div class="inputContainer">
-                <label for="editStartTime">Earliest Start Time</label>
+                <label for="editStartTime" data-i18n="admin.earliestStartTime">Earliest Start Time</label>
                 <input class="inputStyle1" id="editStartTime" type="time" value="">
             </div>
             <div class="inputContainer">
-                <label for="editEndTime">Latest End Time</label>
+                <label for="editEndTime" data-i18n="admin.latestEndTime">Latest End Time</label>
                 <input class="inputStyle1" id="editEndTime" type="time" value="" >
             </div>
         </div>
         <div id="eventEditorButtonsContainer">
-            <button id="editEventSettingsButton"><img src="icons\save.svg" alt="save"></button>
-            <button class="deleteButton" id="deleteEventButton"><img src="icons\delete.svg" alt="delete"></button>
+            <button id="editEventSettingsButton"><img src="icons\save.svg" alt="save" data-i18n-alt="common.save"></button>
+            <button class="deleteButton" id="deleteEventButton"><img src="icons\delete.svg" alt="delete" data-i18n-alt="common.deleteLower"></button>
         </div>
         
     </template>
@@ -176,15 +184,15 @@
             <div id="userListContainer">
                 <div id="standardUserContainer">
                     <div class="usersPanelHeader">
-                        <div id="standardUserHeader">Registered Users</div>
-                        <input id="selectAllUsers" class="selectAllCheckbox" type="checkbox" aria-label="Select all registered users">
+                        <div id="standardUserHeader" data-i18n="admin.registeredUsers">Registered Users</div>
+                        <input id="selectAllUsers" class="selectAllCheckbox" type="checkbox" aria-label="Select all registered users" data-i18n-aria-label="accessibility.selectAllRegisteredUsers">
                     </div>
                     <div id="standardUserList"></div>
                 </div>
                 <div id="tempUserContainer">
                     <div class="usersPanelHeader">
-                        <div id="tempUserHeader">Unregistered Users</div>
-                        <input id="selectAllTempUsers" class="selectAllCheckbox" type="checkbox" aria-label="Select all unregistered users">
+                        <div id="tempUserHeader" data-i18n="admin.unregisteredUsers">Unregistered Users</div>
+                        <input id="selectAllTempUsers" class="selectAllCheckbox" type="checkbox" aria-label="Select all unregistered users" data-i18n-aria-label="accessibility.selectAllUnregisteredUsers">
                     </div>
                     <div id="tempUserList"></div>
                 </div>
@@ -229,7 +237,7 @@
             </div>
         </div>
     </div>
-    <footer class="siteFooter">
+    <footer class="siteFooter" data-i18n="common.footer">
         Jarno Wagner © 2026
     </footer>
     <script src="config.js"></script>

@@ -1,3 +1,138 @@
 {
-    "buttonSvg":"icons/german_flag.svg"
+    "buttonSvg": "icons/german_flag.svg",
+
+    "languages": {
+        "en": "Englisch",
+        "de": "Deutsch"
+    },
+    "common": {
+        "appName": "Pref",
+        "footer": "Jarno Wagner © 2026",
+        "date": "Datum",
+        "startTime": "Startzeit",
+        "endTime": "Endzeit",
+        "language": "Sprache",
+        "logOut": "Abmelden",
+        "save": "Speichern",
+        "submit": "Absenden",
+        "close": "Schließen",
+        "delete": "Löschen",
+        "deleteLower": "löschen",
+        "new": "Neu",
+        "edit": "Bearbeiten",
+        "open": "Öffnen",
+        "closed": "Geschlossen",
+        "copy": "Kopieren",
+        "capacity": "Kapazität",
+        "moduleNamePlaceholder": "Modulname",
+        "generalInfoPlaceholder": "Allgemeine Informationen",
+        "shortLocationInfoPlaceholder": "Standortinfo"
+    },
+    "accessibility": {
+        "openSettings": "Einstellungen öffnen",
+        "changeLanguage": "Sprache ändern",
+        "themeMode": "Hell- und Dunkelmodus umschalten",
+        "selectAllRegisteredUsers": "Alle registrierten Nutzer auswählen",
+        "selectAllUnregisteredUsers": "Alle nicht registrierten Nutzer auswählen",
+        "selectAllRegisteredAdmins": "Alle registrierten Admins auswählen",
+        "selectAllUnregisteredAdmins": "Alle nicht registrierten Admins auswählen"
+    },
+    "login": {
+        "pageTitle": "Pref Anmeldung",
+        "heading": "Anmelden",
+        "username": "Nutzername",
+        "organizationId": "Organisations-ID",
+        "password": "Passwort",
+        "usernamePlaceholder": "Nutzername",
+        "organizationIdPlaceholder": "Organisations-ID",
+        "passwordPlaceholder": "Passwort"
+    },
+    "accountCreation": {
+        "pageTitle": "Pref Konto erstellen",
+        "heading": "Konto erstellen",
+        "username": "Nutzername",
+        "usernamePlaceholder": "Nutzername",
+        "password": "Passwort",
+        "passwordPlaceholder": "Passwort",
+        "confirmPassword": "Passwort bestätigen",
+        "confirmPasswordPlaceholder": "Passwort bestätigen",
+        "submitButton": "Konto erstellen"
+    },
+    "user": {
+        "selectEvent": "Veranstaltung auswählen",
+        "preference": "Präferenz",
+        "noModulesForTimeSlot": "Keine Module in diesem Zeitslot"
+    },
+    "admin": {
+        "pageTitle": "Pref Admin",
+        "selectEvent": "Veranstaltung auswählen",
+        "createEvent": "Veranstaltung erstellen",
+        "editEvent": "Veranstaltung bearbeiten",
+        "eventName": "Veranstaltungsname",
+        "eventNamePlaceholder": "Veranstaltungsname",
+        "startDate": "Startdatum",
+        "endDate": "Enddatum",
+        "earliestStartTime": "Früheste Startzeit",
+        "latestEndTime": "Späteste Endzeit",
+        "newSlot": "Neuer Zeitslot",
+        "clickToSetModules": "Klicken, um Module festzulegen",
+        "registeredUsers": "Registrierte Nutzer",
+        "unregisteredUsers": "Nicht registrierte Nutzer"
+    },
+    "superUser": {
+        "pageTitle": "Pref Superuser",
+        "heading": "Pref Superuser",
+        "selectOrganization": "Organisation auswählen",
+        "editOrganization": "Organisation bearbeiten",
+        "createOrganization": "Organisation erstellen",
+        "organizationName": "Organisationsname",
+        "organizationNamePlaceholder": "Organisationsname",
+        "registeredAdmins": "Registrierte Admins",
+        "unregisteredAdmins": "Nicht registrierte Admins"
+    },
+    "calendar": {
+        "weekdays": ["MO", "DI", "MI", "DO", "FR", "SA", "SO"],
+        "months": [
+            "Januar",
+            "Februar",
+            "März",
+            "April",
+            "Mai",
+            "Juni",
+            "Juli",
+            "August",
+            "September",
+            "Oktober",
+            "November",
+            "Dezember"
+        ],
+        "shortMonths": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+    },
+    "messages": {
+        "pleaseFillOutAllInformation": "Bitte füllen Sie alle Felder aus.",
+        "pleaseFillOutAllInformationCapitalized": "Bitte füllen Sie alle Felder aus.",
+        "slotOverlap": "Der zu erstellende Zeitslot überschneidet sich vermutlich mit einem bereits vorhandenen Zeitslot.",
+        "slotStartsAfterItEnds": "Der Startzeitpunkt liegt gemäß den aktuellen Angaben nach dem Endzeitpunkt.",
+        "slotOutsideEventBounds": "Der angegebene Zeitslot liegt außerhalb des Veranstaltungszeitraums.",
+        "eventEndsBeforeStarting": "Die Veranstaltung kann nicht vor ihrem Beginn enden.",
+        "noUsersSelectedForDeletion": "Keine Nutzer zum Löschen ausgewählt.",
+        "couldNotDeleteUsers": "Fehler: Nutzer konnten nicht gelöscht werden.",
+        "unlockEventToEditModules": "Zum Löschen oder Hinzufügen von Modulen zu einem Zeitslot entsperren Sie bitte die Veranstaltung.",
+        "couldNotFindUser": "Mit diesen Angaben wurde kein Nutzer gefunden.",
+        "passwordsDoNotMatch": "Die Passwörter stimmen nicht überein.",
+        "noEventsForUser": "Für diesen Nutzer wurden keine Veranstaltungen gefunden.",
+        "organizationNameRequired": "Bitte geben Sie einen Organisationsnamen ein.",
+        "couldNotUpdateOrganization": "Die Organisation konnte nicht aktualisiert werden.",
+        "deleteOrganizationConfirmation": "Organisation \"{organizationName}\" löschen?",
+        "couldNotDeleteOrganization": "Die Organisation konnte nicht gelöscht werden.",
+        "organizationNameRequiredForCreation": "Bitte geben Sie einen Organisationsnamen ein.",
+        "couldNotCreateOrganization": "Die Organisation \"{organizationName}\" konnte nicht erstellt werden."
+    },
+    "imageAlt": {
+        "light": "Heller Modus",
+        "dark": "Dunkler Modus",
+        "submit": "Absenden",
+        "add": "Hinzufügen",
+        "disableChoice": "Wahl deaktivieren"
+    }
 }

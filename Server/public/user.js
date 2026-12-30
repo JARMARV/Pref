@@ -34,9 +34,9 @@ let saveUserPreference;
 const darkenedSite = document.getElementById("darkenedSite"); // Dark overlay when modals are open
 
 // ---- Lookup Arrays ----
-const monthsOfTheYear = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const shortMonthsOfTheYear = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const daysOfTheWeek = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+let monthsOfTheYear;
+let shortMonthsOfTheYear;
+let daysOfTheWeek;
 
 // ---- Calendar & Display Elements ----
 const headerTitle = document.getElementById("headerTitle");
@@ -48,6 +48,7 @@ const calendarMonth = document.getElementById("calendarMonth"); // Displays curr
 
 function showUserPanelParent(template, display) {
     userPanelParent.replaceChildren(template.content.cloneNode(true));
+    applyLocaleToPage(userPanelParent);
     userPanelParent.dataset.panel = template.id;
     userPanelParent.style.display = display;
     eventButtonsContainer = document.getElementById("eventButtonsContainer");
@@ -60,7 +61,12 @@ function showUserPanelParent(template, display) {
     bindUserPreferenceSaving();
 }
 
-initialize();
+localeReady.then(() => {
+    monthsOfTheYear = getLocaleArray("calendar.months");
+    shortMonthsOfTheYear = getLocaleArray("calendar.shortMonths");
+    daysOfTheWeek = getLocaleArray("calendar.weekdays");
+    return initialize();
+}).catch(error => console.error("Could not initialize user page", error));
 
 async function initialize()  {
     renderEventSelector()
@@ -160,7 +166,7 @@ function drawSlots() {
             slotButton.style.top = `${topPosition}px`
             slotButton.style.height = `${slotHeight}px`
             const placeholder = document.createElement("div")
-            placeholder.textContent = "No modules for this time slot"
+            placeholder.textContent = getLocaleText("user.noModulesForTimeSlot")
             slotButton.append(placeholder)
             targetColumn.append(slotButton)
         }
@@ -259,13 +265,14 @@ function createUserModulePanelSlot(module, showPreference) {
     modulePanelSlot.id = module.moduleID;
 
     for (const [className, placeholder, value] of [
-        ["moduleNamePanel inputStyle2", "Module name", module.name],
-        ["moduleInfoPanel inputStyle2", "General info", module.additionalInfo],
-        ["moduleLocationShortPanel inputStyle2", "Short location info", module.locationInfoShort]
+        ["moduleNamePanel inputStyle2", getLocaleText("common.moduleNamePlaceholder"), module.name],
+        ["moduleInfoPanel inputStyle2", getLocaleText("common.generalInfoPlaceholder"), module.additionalInfo],
+        ["moduleLocationShortPanel inputStyle2", getLocaleText("common.shortLocationInfoPlaceholder"), module.locationInfoShort]
     ]) {
         const field = document.createElement("textarea");
         field.readOnly = true;
         field.disabled = true;
+        field.tabIndex = -1;
         field.className = className;
         field.placeholder = placeholder;
         field.value = value ?? "";
@@ -277,7 +284,11 @@ function createUserModulePanelSlot(module, showPreference) {
         preferenceContainer.className = "preferenceContainer";
         const minMaxValues = document.createElement("div");
         minMaxValues.className = "minMaxValuesSlider";
-        for (const label of ["0", "preference", String(preferenceRange)]) {
+        for (const label of [
+            "0",
+            getLocaleText("user.preference"),
+            String(preferenceRange)
+        ]) {
             const value = document.createElement("div");
             value.textContent = label;
             minMaxValues.append(value);
@@ -373,7 +384,7 @@ async function renderEventSelector(){
     const responseJson = await response.json()
     console.log(responseJson)
     //alert if there are no events
-    if (responseJson.events.length === 0) alert("error could not find any events connected to this user")
+    if (responseJson.events.length === 0) alert(getLocaleText("messages.noEventsForUser"))
     //automatically redirecting the user if only connected to one event
     else if (responseJson.events.length === 1){
         eventID = responseJson.events[0].eventID;
@@ -416,7 +427,7 @@ async function renderEventSelector(){
         eventButton.textContent = event.eventName;
         const openEventEditorButton = document.createElement("button");
         openEventEditorButton.className = "openEventEditorButton";
-        openEventEditorButton.textContent = "x";
+        openEventEditorButton.textContent = "X";
         eventContainer.append(eventButton, openEventEditorButton);
         eventButtonsContainer.append(eventContainer);
     }

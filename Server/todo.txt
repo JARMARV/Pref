@@ -1,17 +1,17 @@
 need to make the site "user friendly" and in general more appealing
-css optimization with something like CSS Dedup or Stylelint
-deutsch/english
+double check translations
+figure out lightmode colors
 give admins ability to choose "fairness" and "maximum absolute user satisfaction" weight
 user feedback
 set cookies to secure : true
-add a "npm run prod" command?
+add a "npm run prod" command
 rate limiting for api requests?
 ddos protection?
 Datenschutz?
 cookie / localstorage usage disclosure
+css optimization with something like CSS Dedup or Stylelint
 
 figure out what font to use
-dark/light mode
 deleting slots when changing event start/end date if they would fall out of event bounds
 grey out days in the calendar that are displayed but outside of event bounds
 changing all focus to focus-visible and adding a focus-visible to every button and input

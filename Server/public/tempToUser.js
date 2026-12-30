@@ -5,18 +5,19 @@ const confirmPasswordInput = document.getElementById("confirmPassword");
 const authSites = ["tempToUser.html", "user.html", "admin.html" , "superUser.html"];
 
 createAccountButton.addEventListener("click", async event => {
+    await localeReady;
     if (!(passwordInput && userNameInput && confirmPasswordInput)){
         console.log("could not find html objects");
         return;
     }
     //checking if the user has assigned information to each input
     if (!(passwordInput.value && userNameInput.value && confirmPasswordInput.value)){
-        alert("Please fill out all information");
+        alert(getLocaleText("messages.pleaseFillOutAllInformationCapitalized"));
         return;
     }
     //password confirmation check
     if (confirmPasswordInput .value !== passwordInput.value){
-        alert("Passwords do not match");
+        alert(getLocaleText("messages.passwordsDoNotMatch"));
         return;
     }
     const response = await fetch(apiURL + "/api/v1/users/user", {

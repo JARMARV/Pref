@@ -1,6 +1,10 @@
 const apiURL = ""; //only change api URL if the frontend is running on a seperate server from the backend
 const preferenceRange = 4; //should be the same as defined in the backends active .env file
 const availableLanguages = ["en", "de"]; 
+const availableThemes = ["dark","light"]
+const localeCache = new Map();
+let activeLocale;
+let englishLocale;
 
 
 //useful global functions
@@ -29,47 +33,121 @@ async function copyTextToClipboard(text) {
         throw new Error("The browser blocked clipboard access");
     }
 }
-//get users preferred language
-function getPreferredLanguage(){
-    if(!availableLanguages.includes(localStorage.language)){
-        localStorage.language = ""
+
+async function setThemeCss(requestedTheme = localStorage.getItem("theme") || "light") {
+    let theme = requestedTheme;
+
+    if (!availableThemes.includes(theme)) {
+        console.warn(`Could not find theme: ${theme}. Reverting to light mode.`);
+        theme = "light";
     }
 
-    if(localStorage.language){
-        return
+    const response = await fetch(`/themes/${theme}.json`);
+    if (!response.ok) {
+        throw new Error(`Could not load theme "${theme}": ${response.status}`);
     }
+
+    const themeJson = await response.json();
+    if (!themeJson.colors || typeof themeJson.colors !== "object" || Array.isArray(themeJson.colors)) {
+        throw new TypeError(`Theme "${theme}" must contain a colors object`);
+    }
+
+    for (const [key, value] of Object.entries(themeJson.colors)) {
+        document.documentElement.style.setProperty(key, value);
+    }
+    localStorage.setItem("theme", theme);
+    return theme;
+}
+
+const themeReady = setThemeCss();
+
+function getPreferredLanguage(){
+    if (availableLanguages.includes(localStorage.getItem("language"))) return;
    
     for (const browserLanguage of navigator.languages || [navigator.language]) {
         const languageCode = browserLanguage.split("-")[0].toLowerCase();
 
         if (availableLanguages.includes(languageCode)) {
-            localStorage.language = languageCode;
-            return languageCode;
+            localStorage.setItem("language", languageCode);
+            return;
         }
     }
-    localStorage.language = "en";
+    localStorage.setItem("language", "en");
 }
 
-async function renderLanguageButtons(languageButton, languageSelectionPanel) {
+async function loadLocale(language) {
+    if (!localeCache.has(language)) {
+        localeCache.set(language, fetch(`/locales/${language}.json`).then(async response => {
+            if (!response.ok) {
+                throw new Error(`Could not load language file: ${language}.json`);
+            }
+            return response.json();
+        }));
+    }
+    return localeCache.get(language);
+}
+
+function getLocaleValue(key) {
+    const getValue = locale => key.split(".").reduce((value, part) => value?.[part], locale);
+    const value = getValue(activeLocale) ?? getValue(englishLocale);
+    if (value === undefined) {
+        throw new Error(`Missing locale entry: ${key}`);
+    }
+    return value;
+}
+
+function getLocaleText(key) {
+    const value = getLocaleValue(key);
+    if (typeof value !== "string") {
+        throw new TypeError(`Locale entry is not text: ${key}`);
+    }
+    return value;
+}
+
+function getLocaleArray(key) {
+    const value = getLocaleValue(key);
+    if (!Array.isArray(value)) {
+        throw new TypeError(`Locale entry is not an array: ${key}`);
+    }
+    return value;
+}
+
+function applyLocaleToPage(root = document) {
+    for (const element of root.querySelectorAll("[data-i18n]")) {
+        element.textContent = getLocaleText(element.dataset.i18n);
+    }
+
+    for (const attribute of ["placeholder", "alt", "aria-label"]) {
+        for (const element of root.querySelectorAll(`[data-i18n-${attribute}]`)) {
+            element.setAttribute(attribute, getLocaleText(element.getAttribute(`data-i18n-${attribute}`)));
+        }
+    }
+}
+
+async function initializeLocalization() {
     getPreferredLanguage();
+    englishLocale = await loadLocale("en");
+    const preferredLanguage = localStorage.getItem("language");
+    activeLocale = preferredLanguage === "en" ? englishLocale : await loadLocale(preferredLanguage);
+    applyLocaleToPage();
+}
+
+const localeReady = initializeLocalization();
+localeReady.catch(error => console.error("Could not initialize page locale", error));
+
+async function renderLanguageButtons(languageButton, languageSelectionPanel) {
+    await localeReady;
     languageSelectionPanel.replaceChildren();
     languageSelectionPanel.style.display = "none";
 
-    const selectedLanguage = availableLanguages.includes(localStorage.language)
-        ? localStorage.language
-        : availableLanguages[0];
-
     for (const language of availableLanguages) {
         try {
-            const response = await fetch(`/locales/${language}.json`);
-            if (!response.ok) {
-                console.error(`Could not load language file: ${language}.json`);
-                continue;
-            }
-
-            const locale = await response.json();
-            if (language === selectedLanguage) {
-                languageButton.innerHTML = `<img src="${locale.buttonSvg}" alt="Language">`;
+            const locale = await loadLocale(language);
+            if (language === localStorage.getItem("language")) {
+                const selectedLanguageImage = document.createElement("img");
+                selectedLanguageImage.alt = getLocaleText("common.language");
+                selectedLanguageImage.src = locale.buttonSvg;
+                languageButton.replaceChildren(selectedLanguageImage);
             }
 
             const button = document.createElement("button");
@@ -77,14 +155,13 @@ async function renderLanguageButtons(languageButton, languageSelectionPanel) {
             button.id = language;
 
             const buttonSvg = document.createElement("img");
-            buttonSvg.alt = language;
+            buttonSvg.alt = getLocaleText(`languages.${language}`);
             buttonSvg.src = locale.buttonSvg;
 
             button.append(buttonSvg);
             button.addEventListener("click", () => {
                 localStorage.setItem("language", language);
-                languageButton.innerHTML = `<img src="${locale.buttonSvg}" alt="Language">`;
-                languageSelectionPanel.style.display = "none";
+                window.location.reload();
             });
             languageSelectionPanel.append(button);
         } catch (error) {
@@ -99,6 +176,7 @@ function setupUserPanel() {
     const userPanel = document.getElementById("userPanel");
     const userButton = document.getElementById("userButton");
     const logoutButton = document.getElementById("logoutButton");
+    const themeSlider = document.getElementById("themeModeToggle");
 
     if (!userPanel || !userButton) return;
 
@@ -122,7 +200,9 @@ function setupUserPanel() {
             languageSelectionPanel.style.display =
                 languageSelectionPanel.style.display === "flex" ? "none" : "flex";
         });
-        renderLanguageButtons(languageButton, languageSelectionPanel);
+        renderLanguageButtons(languageButton, languageSelectionPanel).catch(error => {
+            console.error("Could not render language buttons", error);
+        });
     }
 
     if (logoutButton) {
@@ -160,6 +240,29 @@ function setupUserPanel() {
                 && !languageButton.contains(event.target)
             ) {
                 languageSelectionPanel.style.display = "none";
+            }
+        });
+    }
+    if (themeSlider){
+        themeSlider.checked = localStorage.getItem("theme") !== "dark";
+        themeSlider.disabled = true;
+        themeReady.then(theme => {
+            themeSlider.checked = theme === "light";
+        }).catch(error => {
+            console.error("Could not initialize theme", error);
+        }).finally(() => {
+            themeSlider.disabled = false;
+        });
+        themeSlider.addEventListener("change", async () => {
+            const theme = themeSlider.checked ? "light" : "dark";
+            themeSlider.disabled = true;
+            try {
+                await setThemeCss(theme);
+            } catch (error) {
+                themeSlider.checked = localStorage.getItem("theme") !== "dark";
+                console.error("Could not change theme", error);
+            } finally {
+                themeSlider.disabled = false;
             }
         });
     }

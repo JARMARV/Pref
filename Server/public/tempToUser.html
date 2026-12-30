@@ -4,48 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Pref Login</title>
+    <title data-i18n="accountCreation.pageTitle">Pref Login</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="login.css">
     <link rel="icon" href="/icons/pref.svg" type="image/x-icon">
 </head>
 <body>
     <div id="header">
-        <div id="headerTitle">Pref</div>
-        <button id="userButton" class="headerButton scaleHover" aria-label="Open settings"><img src="icons\settings.svg" alt=""></button>
+        <div id="headerTitle" data-i18n="common.appName">Pref</div>
+        <button id="userButton" class="headerButton scaleHover" aria-label="Open settings" data-i18n-aria-label="accessibility.openSettings"><img src="icons\settings.svg" alt=""></button>
     </div>
     <div id="darkenedSite"></div>
     <div id="userPanel">
         <div id="userPanelButtonsContainer">
-            <button id="languageButton" aria-label="Change language">
-                <img src="" alt="Language">
+            <button id="languageButton" aria-label="Change language" data-i18n-aria-label="accessibility.changeLanguage">
+                <img src="" alt="Language" data-i18n-alt="common.language">
             </button>
+            <div id="themeSlider">
+                <img src="icons/dark.svg" alt="dark" data-i18n-alt="imageAlt.dark">
+                <label class="switch">
+                    <input id="themeModeToggle" type="checkbox" aria-label="Toggle light/dark mode" data-i18n-aria-label="accessibility.themeMode">
+                    <span class="slider round"></span>
+                </label>
+                <img src="icons/light.svg" alt="light" data-i18n-alt="imageAlt.light">
+            </div>
         </div>
         <div id="languageSelectionPanel"></div>
     </div>
      <div id="mainGrid">
         <div id="createAccountPanel">
             <div id="createAccountTitle">
-                <div id="title">Create Account</div>
+                <div id="title" data-i18n="accountCreation.heading">Create Account</div>
             </div>
             <div id="lowerCreateAccountPanel">
                 <div class="inputContainer">
-                    <label for="userName">Username</label>
-                    <input id="userName" class="inputStyle1" type="text" placeholder="Username">
+                    <label for="userName" data-i18n="accountCreation.username">Username</label>
+                    <input id="userName" class="inputStyle1" type="text" placeholder="Username" data-i18n-placeholder="accountCreation.usernamePlaceholder">
                 </div>
                 <div class="inputContainer">
-                    <label for="password">Password</label>
-                    <input id="password" class="inputStyle1" type="password" placeholder="Password">
+                    <label for="password" data-i18n="accountCreation.password">Password</label>
+                    <input id="password" class="inputStyle1" type="password" placeholder="Password" data-i18n-placeholder="accountCreation.passwordPlaceholder">
                 </div>
                 <div class="inputContainer">
-                    <label for="confirmPassword">Confirm Password</label>
-                    <input id="confirmPassword" class="inputStyle1" type="password" placeholder="Confirm Password">
+                    <label for="confirmPassword" data-i18n="accountCreation.confirmPassword">Confirm Password</label>
+                    <input id="confirmPassword" class="inputStyle1" type="password" placeholder="Confirm Password" data-i18n-placeholder="accountCreation.confirmPasswordPlaceholder">
                 </div>
-                <button id="createAccountButton">Create Account</button>
+                <button id="createAccountButton" data-i18n="accountCreation.submitButton">Create Account</button>
             </div>
         </div>
     </div>
-    <footer class="siteFooter">
+    <footer class="siteFooter" data-i18n="common.footer">
         Jarno Wagner © 2026
     </footer>
     <script src="config.js"></script>

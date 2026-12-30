@@ -12,7 +12,7 @@
     <div id="darkenedSite"></div>
 
     <div id="header">
-        <div id="headerTitle">Pref</div>
+        <div id="headerTitle" data-i18n="common.appName">Pref</div>
         <button id="userButton" class="headerButton scaleHover"><img src="icons\settings.svg" alt=""></button>
         <button id="selectEventButton" class="headerButton scaleHover"><img src="icons\calendar.svg" alt=""></button>
     </div>
@@ -20,10 +20,18 @@
     <div id="userPanel">
         <div id="userPanelButtonsContainer">
             <button id="languageButton">
-                <img src="" alt="Language">
+                <img src="" alt="Language" data-i18n-alt="common.language">
             </button>
+            <div id="themeSlider">
+                <img src="icons/dark.svg" alt="dark" data-i18n-alt="imageAlt.dark">
+                <label class="switch">
+                    <input id="themeModeToggle" type="checkbox" aria-label="Toggle light/dark mode" data-i18n-aria-label="accessibility.themeMode">
+                    <span class="slider round"></span>
+                </label>
+                <img src="icons/light.svg" alt="light" data-i18n-alt="imageAlt.light">
+            </div>
             <button id="logoutButton">
-                <img src="icons\logout.svg" alt="Log out">
+                <img src="icons\logout.svg" alt="Log out" data-i18n-alt="common.logOut">
             </button>
         </div>
         <div id="languageSelectionPanel">
@@ -33,7 +41,7 @@
     <div id="userPanelParent"></div>
 
     <template id="userEventSelectorTemplate">
-        <div id="eventsHeader">Select Event</div>
+        <div id="eventsHeader" data-i18n="user.selectEvent">Select Event</div>
         <div id="eventButtonsContainer">   
         </div>
     </template>
@@ -43,20 +51,20 @@
         <div id="userSlotPanel">
             <div id="userSlotPanelInputContainer">
                 <div class="slotPanelItem">
-                    <label for="dayOfSlotPanel">Date</label>
-                    <input class="inputStyle1" id="dayOfSlotPanel" type="date" value="2026-06-29" tabindex="-1" aria-disabled="true">
+                    <label for="dayOfSlotPanel" data-i18n="common.date">Date</label>
+                    <input class="inputStyle1" id="dayOfSlotPanel" type="date" value="2026-06-29" disabled tabindex="-1" aria-disabled="true">
                 </div>
                 <div class="slotPanelItem">
-                    <label for="startTimeSlotPanel">Start Time</label>
-                    <input class="inputStyle1" id="startTimeSlotPanel" type="time" value="09:30" tabindex="-1" aria-disabled="true">
+                    <label for="startTimeSlotPanel" data-i18n="common.startTime">Start Time</label>
+                    <input class="inputStyle1" id="startTimeSlotPanel" type="time" value="09:30" disabled tabindex="-1" aria-disabled="true">
                 </div>
                 <div class="slotPanelItem">
-                    <label for="endTimeSlotPanel">End Time</label>
-                    <input class="inputStyle1" id="endTimeSlotPanel" type="time" value="10:20" tabindex="-1" aria-disabled="true">
+                    <label for="endTimeSlotPanel" data-i18n="common.endTime">End Time</label>
+                    <input class="inputStyle1" id="endTimeSlotPanel" type="time" value="10:20" disabled tabindex="-1" aria-disabled="true">
                 </div>
             </div>
             <div id="userSlotPanelButtonContainer">
-                <button id="saveUserPreference"><img src="icons\save.svg" alt="save"></button>
+                <button id="saveUserPreference"><img src="icons\save.svg" alt="save" data-i18n-alt="common.save"></button>
             </div>
         </div>
         <div id="userModulePanel"></div>
@@ -100,7 +108,7 @@
             </div>
         </div>
     </div>
-    <footer class="siteFooter">
+    <footer class="siteFooter" data-i18n="common.footer">
         Jarno Wagner © 2026
     </footer>
     <script src="config.js"></script>

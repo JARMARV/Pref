@@ -41,11 +41,22 @@ body{
     padding:5px;
 }
 #userPanel{
-    right:10px;
-    top:70px;
+    display:none;
+    position:absolute;
+    right:100px;
+    top:10px;
+    z-index: 15;
 }
 #userPanelButtonsContainer{
-    height:60px;
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+    padding:5px;
+    width:230px;
+    height:300px;
+    background-color: var(--color-panel);
+    border-radius: 10px;
+    border:2px solid var(--color-background);
 }
 #lowerLoginPanel,
 #lowerCreateAccountPanel{
@@ -131,4 +142,42 @@ body{
     outline:none;
     transform: scaleY(1.05) scaleX(1.02);
     background-color: var(--color-accent-hover);
+}
+.siteFooter{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+@media (max-width: 600px){
+    #userPanel{
+        right:50px;
+    }
+    #userPanelButtonsContainer{
+        display:flex;
+        flex-direction: column;
+        gap:10px;
+        padding:5px;
+        width:150px;
+        height:240px;
+        background-color: var(--color-panel);
+        border-radius: 10px;
+        border: 2px solid var(--color-background);
+    }
+    #languageSelectionPanel{
+        position: absolute;
+        right:155px;
+        top:0px;
+        width:100px;
+        height:240px;
+        background-color: var(--color-panel);
+        border-radius: 10px;
+        border: 2px solid var(--color-background);
+        gap:10px;
+        padding-top: 10px;
+        flex-direction: column;
+        overflow-y: auto;
+        scrollbar-gutter: stable both-edges;
+    }
 }

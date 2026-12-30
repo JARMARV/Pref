@@ -22,6 +22,7 @@ async function showPanel(templateID, display, panelData) {
         return
     }
     panel.replaceChildren(template.content.cloneNode(true));
+    applyLocaleToPage(panel);
     panel.dataset.panel = templateID;
     panel.style.display = display;
     body.style.overflowY ="hidden";
@@ -79,7 +80,10 @@ function renderOrganizationsPanel(){
 
         const openOrganizationEditorButton = document.createElement("button");
         openOrganizationEditorButton.className = "openOrganizationEditorButton";
-        openOrganizationEditorButton.innerHTML = '<img src="icons/edit.svg" alt="Edit">';
+        const editIcon = document.createElement("img");
+        editIcon.src = "icons/edit.svg";
+        editIcon.alt = getLocaleText("common.edit");
+        openOrganizationEditorButton.append(editIcon);
 
         organizationContainer.append(organizationButton, openOrganizationEditorButton);
         organizationButtonsContainer.append(organizationContainer);
@@ -129,7 +133,7 @@ function addOrganizationEditingPanelLogic(organization) {
     saveOrganizationButton.addEventListener("click", async () => {
         const organizationName = organizationNameInput.value.trim();
         if (!organizationName) {
-            alert("Please enter an organization name");
+            alert(getLocaleText("messages.organizationNameRequired"));
             return;
         }
 
@@ -144,7 +148,7 @@ function addOrganizationEditingPanelLogic(organization) {
         );
         const responseJson = await response.json();
         if (!responseJson.success) {
-            alert("Could not update organization");
+            alert(getLocaleText("messages.couldNotUpdateOrganization"));
             return;
         }
 
@@ -158,7 +162,7 @@ function addOrganizationEditingPanelLogic(organization) {
     });
 
     deleteOrganizationButton.addEventListener("click", async () => {
-        if (!confirm(`Delete organization "${organization.organization_name}"?`)) return;
+        if (!confirm(getLocaleText("messages.deleteOrganizationConfirmation").replace("{organizationName}", organization.organization_name))) return;
 
         const response = await fetch(
             `${apiURL}/api/v1/organization/organization/${organizationEditingPanel.dataset.organizationID}`,
@@ -169,7 +173,7 @@ function addOrganizationEditingPanelLogic(organization) {
         );
         const responseJson = await response.json();
         if (!responseJson.success) {
-            alert("Could not delete organization");
+            alert(getLocaleText("messages.couldNotDeleteOrganization"));
             return;
         }
 
@@ -270,7 +274,7 @@ function addOrganizationManagementPanelLogic(organizationID){
     if (deleteAdminsButton){
         deleteAdminsButton.addEventListener("click", async () => {
             if (selectedUsers.length === 0){
-                alert("no users to delete selected")
+                alert(getLocaleText("messages.noUsersSelectedForDeletion"))
                 return
             }
             const response2 = await fetch(apiURL + "/api/v1/users/", {
@@ -282,7 +286,7 @@ function addOrganizationManagementPanelLogic(organizationID){
             const responseJson2 = await response2.json();
             console.log(responseJson2);
             if (responseJson2.success === false){
-                alert("an error occured cannot delete users")
+                alert(getLocaleText("messages.couldNotDeleteUsers"))
                 return
             }
             selectedUsers = [];
@@ -432,7 +436,7 @@ function addOrganizationCreationPanelLogic(){
             const organizationName = organizationnameInput.value.trim();
 
             if (!organizationName){
-                alert("please set a name organization name");
+                alert(getLocaleText("messages.organizationNameRequiredForCreation"));
                 return;
             }
             const response = await fetch(apiURL + "/api/v1/organization/organization/"+organizationName, {
@@ -442,7 +446,7 @@ function addOrganizationCreationPanelLogic(){
             const responseJson = await response.json()
             console.log(responseJson)
             if (!responseJson.success){
-                alert("error could not create organization with name: organizationName");
+                alert(getLocaleText("messages.couldNotCreateOrganization").replace("{organizationName}", organizationName));
                 return;
             }
             organizations.push(responseJson.organization);
@@ -468,4 +472,4 @@ function sortOrganizationList() {
 
 
 
-init()
+localeReady.then(() => init()).catch(error => console.error("Could not initialize superuser page", error));
