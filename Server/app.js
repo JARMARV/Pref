@@ -40,6 +40,20 @@ app.get('/.well-known/appspecific/com.chrome.devtools.json', (req, res) => {
     res.status(204).end();
 });
 
+const authenticatedPages = new Set([
+    "/tempToUser.html",
+    "/user.html",
+    "/admin.html",
+    "/superUser.html"
+]);
+
+app.use((req, res, next) => {
+    if (req.method === "GET" && authenticatedPages.has(req.path) && !req.cookies.token) {
+        return res.redirect("/index.html");
+    }
+    next();
+});
+
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use('/api/v1/auth', authRouter);

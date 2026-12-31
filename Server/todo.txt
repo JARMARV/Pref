@@ -1,5 +1,4 @@
 need to make the site "user friendly" and in general more appealing
-double check translations
 figure out lightmode colors
 give admins ability to choose "fairness" and "maximum absolute user satisfaction" weight
 user feedback

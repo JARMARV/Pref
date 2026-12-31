@@ -29,7 +29,7 @@
         "shortLocationInfoPlaceholder": "Standortinfo"
     },
     "accessibility": {
-        "openSettings": "Einstellungen öffnen",
+        "openSettings": "Einstellungen",
         "changeLanguage": "Sprache ändern",
         "themeMode": "Hell- und Dunkelmodus umschalten",
         "selectAllRegisteredUsers": "Alle registrierten Nutzer auswählen",
@@ -77,7 +77,7 @@
         "newSlot": "Neuer Zeitslot",
         "clickToSetModules": "Klicken, um Module festzulegen",
         "registeredUsers": "Registrierte Nutzer",
-        "unregisteredUsers": "Nicht registrierte Nutzer"
+        "unregisteredUsers": "Unregistrierte Nutzer"
     },
     "superUser": {
         "pageTitle": "Pref Superuser",
@@ -88,7 +88,7 @@
         "organizationName": "Organisationsname",
         "organizationNamePlaceholder": "Organisationsname",
         "registeredAdmins": "Registrierte Admins",
-        "unregisteredAdmins": "Nicht registrierte Admins"
+        "unregisteredAdmins": "Unregistrierte Admins"
     },
     "calendar": {
         "weekdays": ["MO", "DI", "MI", "DO", "FR", "SA", "SO"],

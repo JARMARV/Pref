@@ -18,7 +18,7 @@ let currentWeekIndex = 0; // Tracks which week is currently being displayed
 // ---- Week Navigation Elements ----
 const weekButtonLeft = document.getElementById("weekButtonLeft"); // Button to go to previous week
 const weekButtonRight = document.getElementById("weekButtonRight"); // Button to go to next week
-
+const minSwipeDistance = 50;
 //---- User Management Elements ----
 const usersOfEventButton = document.getElementById("usersOfEventButton"); // Button to open user management panel#
 let selectedUsers = [];
@@ -1561,3 +1561,29 @@ function bindDisableingSlotChoice(){
     })
 }
 
+
+
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].screenX;
+});
+
+document.addEventListener("touchend", (event) => {
+    touchEndX = event.changedTouches[0].screenX;
+
+    const distance = touchEndX - touchStartX;
+
+    if (distance > minSwipeDistance) {
+        if (getComputedStyle(weekButtonLeft).display !== "none") {
+            weekButtonLeft.click();
+        }
+    }
+    else if (distance < -minSwipeDistance) {
+        if (getComputedStyle(weekButtonRight).display !== "none") {
+            weekButtonRight.click();
+        }
+    }
+});

@@ -10,7 +10,9 @@
     flex-direction: column;
 
 }
-
+#panel{
+    top:11vh;
+}
 #organizationsHeaderContainer{
     min-height:60px;
     font-size: 0.625rem;
@@ -20,7 +22,12 @@
     width:auto;
     box-sizing:border-box;
 }
-
+.siteFooter{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
 #createOrganizationButton{
     display:block;
     width:30px;
@@ -76,14 +83,7 @@
     flex-direction:column;
     justify-content: space-between;
 }
-#organizationEditingTitle,
-#organizationCreationTitle,
-#organizationsHeader{
-    font-size: 2rem;
-    height:50px;
-    text-align: center;
 
-}
 #editOrganizationSettingsButton,
 #submitOrganizationCreationButton{
     border:none;
@@ -106,9 +106,14 @@
     height:40px;
     width:40px;
     border-radius: 10px;
-    background-color: var(--color-accent-hover);
+    background-color: var(--color-accent-medium);
     transition: background-color 0.3s ease , transform 0.3s ease;
     color:var(--color-text);
+}
+#addAdminButton:hover,
+#addAdminButton:focus-visible{
+    background-color: var(--color-accent-full);
+    transform: scaleY(1.05) scaleX(1.02);
 }
 #deleteAdminsButton{
     border:none;
@@ -116,7 +121,4 @@
     width:40px;
     padding:3px;
     color:var(--color-text);
-}
-#adminManagementTitle{
-    font-size: 2rem;
 }

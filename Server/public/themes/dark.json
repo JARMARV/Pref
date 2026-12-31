@@ -1,4 +1,5 @@
 {
+    "svgInverted": false,
     "colors":{
         "--color-background":"#121936",
         "--color-panel":"#1e2447",
@@ -13,7 +14,6 @@
         "--color-calendar-module":"#0c217c",
         "--color-calendar-inactive":"rgba(100,100,255,0.4)",
         "--color-calendar-active":"orangered",
-        "--color-module-text":"aqua",
         "--color-delete":"red",
         "--color-user-entry":"#334399",
         "--color-scrollbar":"#888",
@@ -22,7 +22,7 @@
         "--color-calendar-border":"rgba(255,255,255,0.5)",
         "--color-blue":"blue",
         "--color-transparent":"transparent",
-        "--preference-saturation":"100%",
+        "--preference-saturation":"80%",
         "--preference-lightness":"50%",
         "--color-gradient-red":"#fc1919",
         "--color-gradient-yellow":"#FFFF00",

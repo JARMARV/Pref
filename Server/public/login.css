@@ -105,10 +105,13 @@ body{
     border-radius:10px;
     gap:2px;
 }
-#userName,#organizationID,#password,#confirmPassword{
+#organizationID,#password,#confirmPassword{
     box-sizing: border-box;
     width:200px;
     height:40px;
+}
+.userName {
+    height:fit-content;
 }
 .inputContainer label{
     cursor:pointer;

@@ -95,7 +95,7 @@ function addOrganizationsPanelLogic(){
         button.addEventListener("click", () => {
             selectedOrganizationUUID = button.parentElement.id;
             panel.dataset.organizationName = button.textContent;
-            showPanel("organizationManagementTemplate", "flex",button.parentElement.id);
+            showPanel("organizationManagementTemplate", "grid",button.parentElement.id);
         })
     }
 

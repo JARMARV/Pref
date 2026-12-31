@@ -2,9 +2,14 @@
 button{
     cursor:pointer;
     font:inherit;
+    color:var(--color-text);
 }
-html{
-    scrollbar-gutter: stable both-edges;
+input,textarea,select,a,option{
+    color:var(--color-text);
+}
+::placeholder{
+    color:var(--color-text);
+    opacity:1;
 }
 *,
 *::before,
@@ -15,6 +20,7 @@ img{
     height:100%;
     width:100%;
 }
+
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -82,8 +88,11 @@ body{
     border: none;
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
-.headerButton:hover,
-.headerButton:focus-visible{
+#header .headerButton{
+    background-color:var(--color-accent-medium);
+}
+#header .headerButton:hover,
+#header .headerButton:focus-visible{
     background-color:var(--color-accent-hover);
 }
 .headerButton:focus-visible,#editOrganizationSettingsButton:focus-visible{
@@ -165,7 +174,7 @@ label{
     box-sizing:border-box;
 }
 #panel{
-    max-width:90vw;
+    max-width:93vw;
     background-color:var(--color-panel);
     justify-content:center;
     display:none;
@@ -174,9 +183,10 @@ label{
     z-index:11;
     left:50%;
     transform:translateX(-50%);
-    top:12vh;
+    top:8vh;
     width:auto;
     min-height:400px;
+    max-height: 80vh;
     padding:10px;
     box-sizing:border-box;
 }
@@ -194,6 +204,9 @@ label{
 #panel[data-panel="adminSlotCreationTemplate"],
 #panel[data-panel="eventEditingTemplate"]{
     justify-items:center;
+}
+#userName,#organizationID,#password{
+    width:200px;
 }
 .inputStyle1{
     justify-self: center;
@@ -341,7 +354,7 @@ label{
     width:35px;
     height:35px;
     padding:3px;
-    background-color: var(--color-accent-hover);
+    background-color: var(--color-accent-medium);
     border:none;
     transition: transform 0.3s ease, background-color 0.3s ease ;
 }
@@ -441,15 +454,19 @@ label{
 #adminSlotCreationHeader{
     width:100%;
     justify-self: center;
-    text-align:center;
     margin-bottom:30px;
-    font-size: 1.25rem;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
-    filter: invert(1);
     cursor: pointer;
+}
+.svg-inverted input[type="date"]::-webkit-calendar-picker-indicator,
+.svg-inverted input[type="time"]::-webkit-calendar-picker-indicator,
+html.svg-inverted img[src$=".svg"]:not(.no-invert),
+html.svg-inverted svg:not(.no-invert),
+.inverted{
+    filter: invert(1);
 }
 #adminModulePanel,#userModulePanel {
     display: flex;
@@ -690,7 +707,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .calendarModule > *{
     overflow:hidden;
     white-space: nowrap;
-    color:var(--color-module-text)
+    color:var(--color-text)
 }
 
 .adminModulePanelSlot,.userModulePanelSlot {
@@ -927,6 +944,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     background-color: var(--color-background);
     min-height: 325px;
     border-radius: 10px;
+    max-height: 100%;
     width:auto;
     position: relative;
     height:auto;
@@ -948,7 +966,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     width:auto;
     position: relative;
     height:auto;
-    max-height: 600px;
+    max-height: 60vh;
     display:flex;
     flex-direction: column;
     gap:5px;
@@ -970,6 +988,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     width:max-content;
     position: relative;
     height:auto;
+    max-height: 100%;
     display:flex;
     flex-direction: row;
     overflow-y: visible;
@@ -1010,10 +1029,25 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     outline-offset:2px;
 }
 #eventsHeader,#eventEditingTitle,#calendarSettingsHeader{
-    font-size: 2rem;
     min-height:60px;
     padding-bottom: 10px ;
     align-content: center;
+}
+#eventsHeader,#eventEditingTitle,#calendarSettingsHeader,#organizationsHeader,
+#organizationEditingTitle,#organizationCreationTitle,#loginTitle #title,
+#createAccountTitle #title,#adminSlotCreationHeader,#adminManagementTitle,
+.usersPanelHeader > div{
+    font-size:1.7rem;
+    text-align:center;
+}
+#adminManagementTitle{
+    flex:1;
+}
+.usersPanelHeader > div{
+    flex:1;
+}
+#standardUserHeader,#standardAdminHeader,#tempUserHeader{
+    font-size:1.2rem;
 }
 
 #eventButtonsContainer{
@@ -1065,7 +1099,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #userManagementPanel,#organizationManagementPanel{
     width:max-content;
     position: relative;
-    height:auto;
+    height:100%;
     display:flex;
     align-self:flex-start;
     flex-direction: column;
@@ -1075,11 +1109,11 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .userEntry{
     background-color: var(--color-panel);
     width:auto;
-    height:60px;
-    min-height:50px;
-    flex:0 0 60px;
-    padding-left: 5px;
-    margin-right: 10px;
+    height:auto;
+    min-height:60px;
+    flex:0 0 auto;
+    padding: 3px 0px 3px 5px;
+    margin-right: 8px;
     display:flex;
     flex-direction: row;
     align-items: center;
@@ -1105,8 +1139,10 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     height:100%;
     min-height:50px;
     margin-right:5px;
-    overflow:wrap;
     text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .strongHover:hover,
@@ -1118,10 +1154,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     outline:2px solid var(--color-focus);
     outline-offset:2px;
 }
-.userName{
-    white-space:nowrap;
-    flex-shrink:0;
-}
+
 .userCheckbox{
     height:100%;
     width:20px;
@@ -1252,9 +1285,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   transform: translateX(56px) !important;
 }
 @media (max-width: 600px){
+    #tempUserHeader,#standardUserHeader,#standardAdminHeader{
+        width: 122px ;
+    }
+
     .topRightButton{
         right:8px;
-        transform:translate(80%, -90%);
+        transform:translate(80%, -130%);
     }
     #mainCalendar{
         margin-left:10px;
@@ -1322,9 +1359,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
         justify-content:center;
         margin:0;
     }
-    #userManagementHeader,#adminManagementHeader{
-        width:95%;
-    }
+
     #userPanel{
         right:50px;
     }
@@ -1354,7 +1389,32 @@ input[type="time"]::-webkit-calendar-picker-indicator {
         overflow-y: auto;
         scrollbar-gutter: stable both-edges;
     }
-
+    #themeSlider{
+        padding:2px;
+    }
+    #themeSlider img{
+        width:35px;
+    }
+    #themeSlider .switch{
+        margin-right: 2px;
+    }
+    #themeSlider input:checked + .slider:before {
+        -webkit-transform: translateX(26px) !important;
+        -ms-transform: translateX(26px) !important;
+        transform: translateX(26px) !important;
+    }
+    #standardUserList,#tempUserList{
+        scrollbar-gutter: stable;
+    }
+    .userEntry{
+        margin:0px;
+    }
+    #standardUserContainer,#tempUserContainer{
+        padding:4px;
+    }
+    .usersPanelHeader{
+        padding:4px;
+    }
 }
 
 

@@ -28,7 +28,7 @@
         "shortLocationInfoPlaceholder": "Location info"
     },
     "accessibility": {
-        "openSettings": "Open settings",
+        "openSettings": "Settings",
         "changeLanguage": "Change language",
         "themeMode": "Toggle light and dark mode",
         "selectAllRegisteredUsers": "Select all registered users",

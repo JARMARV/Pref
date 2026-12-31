@@ -51,9 +51,20 @@ async function setThemeCss(requestedTheme = localStorage.getItem("theme") || "li
     if (!themeJson.colors || typeof themeJson.colors !== "object" || Array.isArray(themeJson.colors)) {
         throw new TypeError(`Theme "${theme}" must contain a colors object`);
     }
+    if (typeof themeJson.svgInverted !== "boolean") {
+        throw new TypeError(`Theme "${theme}" must contain a boolean svgInverted value`);
+    }
 
     for (const [key, value] of Object.entries(themeJson.colors)) {
         document.documentElement.style.setProperty(key, value);
+    }
+    document.documentElement.classList.toggle("svg-inverted", themeJson.svgInverted);
+    for (const svg of document.querySelectorAll('img[src$=".svg"], svg')) {
+        if (svg.classList.contains("no-invert")) {
+            svg.classList.remove("inverted");
+            continue;
+        }
+        svg.classList.toggle("inverted", themeJson.svgInverted);
     }
     localStorage.setItem("theme", theme);
     return theme;
@@ -145,6 +156,7 @@ async function renderLanguageButtons(languageButton, languageSelectionPanel) {
             const locale = await loadLocale(language);
             if (language === localStorage.getItem("language")) {
                 const selectedLanguageImage = document.createElement("img");
+                selectedLanguageImage.classList.add("no-invert");
                 selectedLanguageImage.alt = getLocaleText("common.language");
                 selectedLanguageImage.src = locale.buttonSvg;
                 languageButton.replaceChildren(selectedLanguageImage);
@@ -155,6 +167,7 @@ async function renderLanguageButtons(languageButton, languageSelectionPanel) {
             button.id = language;
 
             const buttonSvg = document.createElement("img");
+            buttonSvg.classList.add("no-invert");
             buttonSvg.alt = getLocaleText(`languages.${language}`);
             buttonSvg.src = locale.buttonSvg;
 
