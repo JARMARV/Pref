@@ -1,6 +1,4 @@
-need to make the site "user friendly" and in general more appealing
-figure out lightmode colors
-give admins ability to choose "fairness" and "maximum absolute user satisfaction" weight
+Test behaviour of different lists when containing a large ammount of items and test each variable text on overflow behaviour
 user feedback
 set cookies to secure : true
 add a "npm run prod" command
@@ -10,11 +8,15 @@ Datenschutz?
 cookie / localstorage usage disclosure
 css optimization with something like CSS Dedup or Stylelint
 
+current day highlight
+grey out past days and time(on the 20th the 19th would be grey and at 8:00 everything before 8:00 would be greyed out on this spcific date)
 figure out what font to use
 deleting slots when changing event start/end date if they would fall out of event bounds
 grey out days in the calendar that are displayed but outside of event bounds
 changing all focus to focus-visible and adding a focus-visible to every button and input
 setting for the visually impaired( Font/img size and high contrast color)
-choosing if a slot is mandatory to attend or not
+choosing if a slot is mandatory to attend or not(how does the backend solver handle this?)
+per slot fairness?
+minimum user satisfaction?
 choosing between relative and absolute max user so either eg 20 users or 45% of users
 send error messages to admin when trying to lock an event to figure out what they have to change

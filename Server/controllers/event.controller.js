@@ -2,6 +2,7 @@ import pool from "../postgre_database/database.js";
 import solver from "javascript-lp-solver";
 import { createAppError } from "../middlewares/app.error.js";
 import {requireUserInEvent} from "../middlewares/auth.middleware.js";
+import { PREFERENCE_RANGE } from "../config/env.js";
 //creation
 export const newEvent = async (req, res, next) => {
     const client = await pool.connect();
@@ -201,6 +202,8 @@ export const lockEvent = async (req,res,next) =>{
     const eventID = req.params.eventID
     const client = await pool.connect();
     try{
+        const fairnessFactor = parseFloat(req.body.fairnessFactor);
+        const balancePenaltyWeight = parseFloat(req.body.balancePenaltyWeight);
         await client.query("BEGIN");
         const isLocked = await client.query(`
             SELECT * FROM events
@@ -210,7 +213,7 @@ export const lockEvent = async (req,res,next) =>{
         );
         if (!isLocked.rows[0].is_locked){
 
-            const assignments = await assignUsersToModules(client, eventID);
+            const assignments = await assignUsersToModules(client, eventID,fairnessFactor, balancePenaltyWeight);
             if (!assignments.success){
                 await client.query("ROLLBACK");
                 return next(createAppError("found no feasible assignment with the current constraints", 400));
@@ -917,6 +920,9 @@ async function checkEventAccess(client, userID, req){
 }
 
 async function getUserPreferenceData(client, eventID) {
+    const defaultPreference = Math.floor(
+        Number.parseInt(PREFERENCE_RANGE, 10) / 2
+    );
 
     const pref = await client.query(`
         SELECT 
@@ -1004,7 +1010,7 @@ async function getUserPreferenceData(client, eventID) {
                     );
                     return {
                         moduleID: module.module_id,
-                        preference: preference ?? 0,
+                        preference: preference ?? defaultPreference,
                         capacity: module.capacity,
                         moduleName: module.module_name,
                         isEntangled: module.is_entangled
@@ -1021,9 +1027,7 @@ async function getUserPreferenceData(client, eventID) {
     return(users);
 }
 
-
-const BALANCE_PENALTY_WEIGHT = 5;
-async function assignUsersToModules(client, eventID) {
+async function assignUsersToModules(client, eventID, fairnessFactor, balancePenaltyWeight) {
 
     const userData = await getUserPreferenceData(client, eventID);
 
@@ -1052,7 +1056,13 @@ async function assignUsersToModules(client, eventID) {
         return {success: false,assignments: []};
     }
 
-    const {fairnessModel,variableMap} = buildFairnessModel(userData,0.9,satisfactionMaxxing.result,entangledFamilys);
+    const {fairnessModel,variableMap} = buildFairnessModel(
+        userData,
+        fairnessFactor,
+        satisfactionMaxxing.result,
+        entangledFamilys,
+        balancePenaltyWeight
+    );
 
     const fairnessMaxxing = solver.Solve(fairnessModel);
 
@@ -1289,6 +1299,24 @@ function buildFairnessModel(users,fairnessFactor,maxSatisfaction,entangledFamily
 
     const avgSatisfaction = maxSatisfaction / users.length;
     const variableMap =new Map();
+    const activeSlotCount = users[0].slots.filter(
+        slot => slot.modules.length > 0
+    ).length;
+    const maxPossibleSatisfactionPerUser =
+        activeSlotCount * Number.parseInt(PREFERENCE_RANGE, 10);
+    const fairnessNormalization = Math.max(
+        1,
+        users.length * maxPossibleSatisfactionPerUser
+    );
+    const softBalanceGroups = buildSoftBalanceGroups(
+        users,
+        entangledFamilys
+    );
+    // Each group's total absolute count deviation is bounded by twice the attendee count.
+    const balanceNormalization = Math.max(
+        1,
+        2 * users.length * softBalanceGroups.length
+    );
     const model = {
         optimize: "unfairness",
         opType: "min",
@@ -1332,7 +1360,7 @@ function buildFairnessModel(users,fairnessFactor,maxSatisfaction,entangledFamily
             /*
              * Normal user fairness penalty.
              */
-            unfairness: 1,
+            unfairness: 1 / fairnessNormalization,
 
             /*
              * Deviation constraints.
@@ -1461,11 +1489,6 @@ function buildFairnessModel(users,fairnessFactor,maxSatisfaction,entangledFamily
      * SOFT CAPACITY BALANCING
      * ------------------------------------------------
      */
-    const softBalanceGroups = buildSoftBalanceGroups(
-            users,
-            entangledFamilys
-        );
-
     /*
      * For every soft-capacity module we create:
      *
@@ -1525,7 +1548,7 @@ function buildFairnessModel(users,fairnessFactor,maxSatisfaction,entangledFamily
                  * objective as user unfairness.
                  */
                 unfairness:
-                    balancePenaltyWeight,
+                    balancePenaltyWeight / balanceNormalization,
 
                 /*
                  * actual - deviation <= target

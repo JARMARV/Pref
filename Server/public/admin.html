@@ -34,14 +34,14 @@
             <button id="languageButton">
                 <img src="" alt="Language" data-i18n-alt="common.language">
             </button>
-            <div id="themeSlider">
+            <label id="themeSlider" for="themeModeToggle">
                 <img src="icons/dark.svg" alt="dark" data-i18n-alt="imageAlt.dark">
                 <label class="switch">
                     <input id="themeModeToggle" type="checkbox" aria-label="Toggle light/dark mode" data-i18n-aria-label="accessibility.themeMode">
                     <span class="slider round"></span>
                 </label>
                 <img src="icons/light.svg" alt="light" data-i18n-alt="imageAlt.light">
-            </div>
+            </label>
             <button id="logoutButton">
                 <img src="icons\logout.svg" alt="Log out" data-i18n-alt="common.logOut">
             </button>
@@ -172,6 +172,36 @@
         
     </template>
     
+    <template id="eventLockingTemplate">
+        <div id="eventLockingPanel">
+            <div id = "eventLockingHeader" data-i18n="admin.eventLockingSettings">User Assignment Settings</div>
+            <button class="topRightButton closePanelButton" id="closeEventLockingPanelButton">
+                <img src="icons\close.svg" alt="Close" data-i18n-alt="common.close">
+            </button>
+            <div id="eventLockingSettingsContainer">
+                <div class="eventLockingSetting">
+                    <div class="eventLockingSliderLabels">
+                        <span>0%</span>
+                        <label for="fairnessFactorSlider" data-i18n="admin.minimumOverallSatisfaction">Minimum overall satisfaction</label>
+                        <span>100%</span>
+                    </div>
+                    <input class="eventLockingSlider" id="fairnessFactorSlider" type="range" min="0" max="1" step="0.01" value="0.9">
+                </div>
+                <div class="eventLockingSetting">
+                    <div class="eventLockingSliderLabels">
+                        <span>0%</span>
+                        <label for="balancePenaltyWeightSlider" data-i18n="admin.balancePenaltyWeight">Uncapped-module balance weight</label>
+                        <span>500%</span>
+                    </div>
+                    <input class="eventLockingSlider" id="balancePenaltyWeightSlider" type="range" min="0" max="5" step="0.1" value="0">
+                </div>
+            </div>
+            <button class="buttonBase strongHover" id="confirmEventLockingButton">
+                <img src="icons\save.svg" alt="Save" data-i18n-alt="common.save">
+            </button>
+        </div>
+    </template>
+
     <template id="userManagementTemplate">
         <div id="userManagementPanel">
             <button class="topRightButton closePanelButton" id="closeUserManagementButton"><img src="icons\close.svg" alt=""></button>

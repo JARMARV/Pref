@@ -64,6 +64,7 @@
         "noModulesForTimeSlot": "Keine Module in diesem Zeitslot"
     },
     "admin": {
+        "eventLockingSettings": "Einstellungen zur Nutzerzuweisung",
         "pageTitle": "Pref Admin",
         "selectEvent": "Veranstaltung auswählen",
         "createEvent": "Veranstaltung erstellen",
@@ -77,7 +78,9 @@
         "newSlot": "Neuer Zeitslot",
         "clickToSetModules": "Klicken, um Module festzulegen",
         "registeredUsers": "Registrierte Nutzer",
-        "unregisteredUsers": "Unregistrierte Nutzer"
+        "unregisteredUsers": "Unregistrierte Nutzer",
+        "minimumOverallSatisfaction": "Mindestzufriedenheit insgesamt",
+        "balancePenaltyWeight": "Gewicht der Gleichverteilung für unbegrenzte Module"
     },
     "superUser": {
         "pageTitle": "Pref Superuser",

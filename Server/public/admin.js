@@ -95,6 +95,10 @@ function showAdminPanel(templateID, display) {
             bindEventDeleting();
             break;
         }
+        case "eventLockingTemplate": {
+            bindEventLockingPanel();
+            break;
+        }
         case "userManagementTemplate": {
             bindUserManagementClosing();
             populateUserManagementPanel();
@@ -555,49 +559,102 @@ function bindSlotSaving() {
 }
 
 
-/*
-  Locks/unlocks the users from changing their preferences
- */
-if (eventLockingButton){
-    eventLockingButton.addEventListener("click", async () => {
+function closeEventLockingPanel() {
+    panel.style.display = "none";
+    darkenedSite.style.display = "none";
+    body.style.overflowY = "auto";
+}
+
+function bindEventLockingPanel() {
+    const closeButton = document.getElementById("closeEventLockingPanelButton");
+    const confirmButton = document.getElementById("confirmEventLockingButton");
+
+    closeButton.addEventListener("click", closeEventLockingPanel);
+    confirmButton.addEventListener("click", async () => {
+        confirmButton.disabled = true;
+        try {
+            const fairnessFactor = parseFloat(document.getElementById("fairnessFactorSlider").value);
+            const balancePenaltyWeight = parseFloat(document.getElementById("balancePenaltyWeightSlider").value);
+            await toggleEventLock(fairnessFactor, balancePenaltyWeight);
+        } finally {
+            confirmButton.disabled = false;
+        }
+    });
+}
+
+async function toggleEventLock(fairnessFactor, balancePenaltyWeight) {
+    if (!eventData || !eventID) {
+        console.error("Cannot lock or unlock without a selected event");
+        return;
+    }
+
+    if (eventData.isLocked) {
         const moduleIDs = eventData.slots.flatMap(
             slot => slot.modules.map(module => module.moduleID)
         );
-
-        if (eventData.isLocked){
-            const responseDel = await fetch (apiURL + "/api/v1/events/assignments/"+eventID, {
-            method:"DELETE",
-            credentials:"include",
-            headers:{"Content-Type": "application/json"},
-            body: JSON.stringify({moduleIDs: moduleIDs})
-            });
-            responseDelJson = await responseDel.json()
-            console.log(responseDelJson);
-
+        if (moduleIDs.length > 0) {
+            const responseDel = await fetch(
+                apiURL + "/api/v1/events/assignments/" + eventID,
+                {
+                    method: "DELETE",
+                    credentials: "include",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({moduleIDs})
+                }
+            );
+            const responseDelJson = await responseDel.json();
+            if (!responseDel.ok || responseDelJson.success !== true) {
+                console.error("Could not clear event assignments", responseDelJson);
+                return;
+            }
         }
-        const response = await fetch(apiURL + "/api/v1/events/lock/"+ eventID, {
-            method:"PATCH",
-            credentials:"include"
-        });
-        console.log(await response.json());
-        eventData.isLocked = !eventData.isLocked;
-        const result = await getEventData();
-        if (result.success === false) {
-            console.error(result);
+    }
+
+    const response = await fetch(apiURL + "/api/v1/events/lock/" + eventID, {
+        method: "PATCH",
+        credentials: "include",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({fairnessFactor, balancePenaltyWeight})
+    });
+    const responseJson = await response.json();
+    if (!response.ok || responseJson.success !== true) {
+        console.error("Could not change event lock state", responseJson);
+        return;
+    }
+
+    eventData.isLocked = !eventData.isLocked;
+    setEventLockingButtonIcon(
+        eventData.isLocked ? "icons/lock_closed.svg" : "icons/lock_open.svg",
+        eventData.isLocked ? "common.closed" : "common.open"
+    );
+    closeEventLockingPanel();
+
+    const result = await getEventData();
+    if (!result.success) {
+        console.error(result);
+        return;
+    }
+    eventData = result.event;
+    renderCalendar();
+}
+
+if (eventLockingButton) {
+    eventLockingButton.addEventListener("click", async () => {
+        if (!eventData || !eventID) return;
+        if (eventData.isLocked) {
+            eventLockingButton.disabled = true;
+            try {
+                await toggleEventLock();
+            } finally {
+                eventLockingButton.disabled = false;
+            }
             return;
         }
-        if (!eventData.isLocked) {
-            setEventLockingButtonIcon("icons/lock_open.svg", "common.open");
-        }
-        else{
-            setEventLockingButtonIcon("icons/lock_closed.svg", "common.closed");
-        }
-        eventData = result.event;
-    })
+        showAdminPanel("eventLockingTemplate", "grid");
+    });
+} else {
+    console.log("error could not find locking button");
 }
-else{
-    console.log("error could not find locking button")
-};
 
 
 

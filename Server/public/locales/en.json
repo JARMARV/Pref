@@ -63,6 +63,7 @@
         "noModulesForTimeSlot": "No modules for this time slot"
     },
     "admin": {
+        "eventLockingSettings": "User Assignment Settings",
         "pageTitle": "Pref Admin",
         "selectEvent": "Select Event",
         "createEvent": "Create Event",
@@ -76,7 +77,9 @@
         "newSlot": "New Slot",
         "clickToSetModules": "Click to set Modules",
         "registeredUsers": "Registered Users",
-        "unregisteredUsers": "Unregistered Users"
+        "unregisteredUsers": "Unregistered Users",
+        "minimumOverallSatisfaction": "Minimum overall satisfaction",
+        "balancePenaltyWeight": "Uncapped-module balance weight"
     },
     "superUser": {
         "pageTitle": "Pref Admin",
