@@ -1,4 +1,3 @@
-Test behaviour of different lists when containing a large ammount of items and test each variable text on overflow behaviour
 user feedback
 set cookies to secure : true
 add a "npm run prod" command
@@ -8,12 +7,9 @@ Datenschutz?
 cookie / localstorage usage disclosure
 css optimization with something like CSS Dedup or Stylelint
 
-current day highlight
 grey out past days and time(on the 20th the 19th would be grey and at 8:00 everything before 8:00 would be greyed out on this spcific date)
-figure out what font to use
 deleting slots when changing event start/end date if they would fall out of event bounds
 grey out days in the calendar that are displayed but outside of event bounds
-changing all focus to focus-visible and adding a focus-visible to every button and input
 setting for the visually impaired( Font/img size and high contrast color)
 choosing if a slot is mandatory to attend or not(how does the backend solver handle this?)
 per slot fairness?

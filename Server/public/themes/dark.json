@@ -28,6 +28,7 @@
         "--color-gradient-yellow":"#FFFF00",
         "--color-gradient-green":"#12eb00",
         "--color-gradient-dark-red":"#af0404",
-        "--color-gradient-dark-green":"#11a705"
+        "--color-gradient-dark-green":"#11a705",
+        "--color-calendar-current-day": "rgba(43, 186, 255, 0.8)"
     }
 }

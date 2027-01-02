@@ -15,7 +15,7 @@ export const newEvent = async (req, res, next) => {
         const endDate = req.body.endDate;
         const eventName = req.body.eventName;
         const response = await client.query(`INSERT INTO events (organization_id, event_name, start_date, end_date) 
-            VALUES($1,$2,$3::timestamp AT TIME ZONE 'Europe/Berlin',$4::timestamp AT TIME ZONE 'Europe/Berlin')
+            VALUES($1,$2,$3::timestamp AT TIME ZONE 'UTC',$4::timestamp AT TIME ZONE 'UTC')
             RETURNING event_id
             `,
             [organizationID,eventName,startDate,endDate]
@@ -40,7 +40,7 @@ export const newSlot = async (req, res, next) => {
 
         const result = await client.query(`INSERT INTO 
             slots (event_id, start_time, end_time) 
-            VALUES($1,$2::timestamp AT TIME ZONE 'Europe/Berlin',$3::timestamp AT TIME ZONE 'Europe/Berlin')
+            VALUES($1,$2::timestamp AT TIME ZONE 'UTC',$3::timestamp AT TIME ZONE 'UTC')
             RETURNING slot_id
             `,
             [eventID,startDate,endDate]
@@ -105,8 +105,8 @@ export const updateEvent = async (req,res,next) => {
         }
 
         const result = await client.query(`UPDATE events SET 
-            start_date = $1::timestamp AT TIME ZONE 'Europe/Berlin',
-            end_date = $2::timestamp AT TIME ZONE 'Europe/Berlin',
+            start_date = $1::timestamp AT TIME ZONE 'UTC',
+            end_date = $2::timestamp AT TIME ZONE 'UTC',
             event_name = $3
             WHERE event_id = $4
             RETURNING event_id
@@ -142,8 +142,8 @@ export const updateSlot = async (req,res,next) => {
             return next(createAppError("missing information", 400));
         }
         const result = await client.query(`UPDATE slots SET 
-            start_time = $1::timestamp AT TIME ZONE 'Europe/Berlin',
-            end_time = $2::timestamp AT TIME ZONE 'Europe/Berlin'
+            start_time = $1::timestamp AT TIME ZONE 'UTC',
+            end_time = $2::timestamp AT TIME ZONE 'UTC'
             WHERE slot_id = $3 AND event_id = $4
             RETURNING slot_id
             `,
@@ -693,8 +693,8 @@ export const getEventJson = async (req, res, next)=>{
             }
         }
         const event = {
-            startDate: berlinDateTime(result.rows[0].start_date),
-            endDate: berlinDateTime(result.rows[0].end_date),
+            startDate: utcDateTime(result.rows[0].start_date),
+            endDate: utcDateTime(result.rows[0].end_date),
             eventID: result.rows[0].event_id,
             eventName: result.rows[0].event_name,
             isLocked: result.rows[0].is_locked,
@@ -709,8 +709,8 @@ export const getEventJson = async (req, res, next)=>{
             if (!slot && row.slot_id !== null) {
 
                 slot = {
-                    start: berlinDateTime(row.start_time),
-                    end: berlinDateTime(row.end_time),
+                    start: utcDateTime(row.start_time),
+                    end: utcDateTime(row.end_time),
                     slotID: row.slot_id,
                     modules: [],
                     choiceEnabled: row.choice_enabled
@@ -887,23 +887,8 @@ export const getEventsConnectedToUser = async (req,res,next) =>{
     }
 };
 
-//function to do some timezone magic
-function berlinDateTime(utcString) {
-    const date = new Date(utcString);
-
-    const parts = new Intl.DateTimeFormat("sv-SE", {
-        timeZone: "Europe/Berlin",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-    }).formatToParts(date);
-
-    const get = type => parts.find(p => p.type === type).value;
-
-    return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+function utcDateTime(dateTime) {
+    return new Date(dateTime).toISOString();
 }
 // checks if the requested event is connected to the user in the users_in_events table and return true or false
 async function checkEventAccess(client, userID, req){
@@ -1028,7 +1013,6 @@ async function getUserPreferenceData(client, eventID) {
 }
 
 async function assignUsersToModules(client, eventID, fairnessFactor, balancePenaltyWeight) {
-
     const userData = await getUserPreferenceData(client, eventID);
 
     let entangledFamilys = {};

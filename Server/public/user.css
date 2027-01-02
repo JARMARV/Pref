@@ -1,7 +1,7 @@
 /* Styles for the user-facing page */
 
 
-.inputStyle2,.inputStyle1,label:not(.switch) {
+.inputStyle2,.inputStyle1,label:not(.switch):not(#themeSlider) {
     cursor:default !important;
     pointer-events:none;
     user-select:none;
@@ -105,9 +105,4 @@ input[type="range"]::-webkit-slider-thumb {
 
 #saveUserPreference{
     width:100px;
-}
-
-.openEventEditorButton{
-    font-size:2rem;
-    font-weight:700;
 }

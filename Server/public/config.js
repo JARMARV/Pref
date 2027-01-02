@@ -6,6 +6,41 @@ const localeCache = new Map();
 let activeLocale;
 let englishLocale;
 
+function parseUtcDateTime(value) {
+    const normalized = /(?:Z|[+-]\d{2}:\d{2})$/i.test(value)
+        ? value
+        : `${value}Z`;
+    const date = new Date(normalized);
+    if (Number.isNaN(date.getTime())) {
+        throw new TypeError(`Invalid UTC date-time: ${value}`);
+    }
+    return date;
+}
+
+function getUtcWeekStart(value) {
+    const date = parseUtcDateTime(value);
+    const weekStart = new Date(Date.UTC(
+        date.getUTCFullYear(),
+        date.getUTCMonth(),
+        date.getUTCDate()
+    ));
+    weekStart.setUTCDate(
+        weekStart.getUTCDate() - ((weekStart.getUTCDay() + 6) % 7)
+    );
+    return weekStart;
+}
+
+function getUtcWeekIndex(startValue, targetValue) {
+    const startWeek = getUtcWeekStart(startValue);
+    const targetWeek = getUtcWeekStart(targetValue);
+    return Math.floor((targetWeek.getTime() - startWeek.getTime()) / 604800000);
+}
+
+function getUtcLastWeekIndex(startValue, endValue) {
+    const lastIncludedInstant = new Date(parseUtcDateTime(endValue).getTime() - 1);
+    return getUtcWeekIndex(startValue, lastIncludedInstant.toISOString());
+}
+
 
 //useful global functions
 async function copyTextToClipboard(text) {

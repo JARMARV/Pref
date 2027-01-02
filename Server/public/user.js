@@ -119,15 +119,15 @@ function drawCalendarTimeColumn() {
     calendarTimeColumn.replaceChildren()
     if (!eventData) return
 
-    const startTimeValue = eventData.startDate.split("T")[1].split(":")
-    const endTimeValue = eventData.endDate.split("T")[1].split(":")
-    const maxTimeSpan = (parseInt(endTimeValue[0]) + 1) - (parseInt(startTimeValue[0]) - 1)
+    const startHour = parseUtcDateTime(eventData.startDate).getUTCHours()
+    const endHour = parseUtcDateTime(eventData.endDate).getUTCHours()
+    const maxTimeSpan = (endHour + 1) - (startHour - 1)
     mainCalendar.style.height = `${(maxTimeSpan * hourIncrement) + 100}px`
 
     for (let i = 0; i < maxTimeSpan; i++) {
         const timeSlot = document.createElement("div")
         timeSlot.className = "calendarTimeSlot"
-        timeSlot.textContent = `${parseInt(startTimeValue[0]) + i}:00 `
+        timeSlot.textContent = `${startHour + i}:00 `
         calendarTimeColumn.append(timeSlot)
     }
 
@@ -143,21 +143,21 @@ function drawSlots() {
         calendarColumns.children[i].replaceChildren()
     }
 
-    const eventStartDate = new Date(eventData.startDate)
-    const eventStartHours = new Date(eventData.startDate).getHours()
+    const eventStartDate = parseUtcDateTime(eventData.startDate)
+    const eventStartHours = eventStartDate.getUTCHours()
 
     for (let i = 0; i < eventData.slots.length; i++) {
-        const slotStartDate = new Date(eventData.slots[i].start)
-        const columnIndex = (slotStartDate.getDay() + 6) % 7
+        const slotStartDate = parseUtcDateTime(eventData.slots[i].start)
+        const columnIndex = (slotStartDate.getUTCDay() + 6) % 7
         const targetColumn = calendarColumns.children[columnIndex]
         if (!targetColumn) continue
 
-        const slotStartHours = slotStartDate.getHours() + 0.5 + (slotStartDate.getMinutes() / 60)
+        const slotStartHours = slotStartDate.getUTCHours() + 0.5 + (slotStartDate.getUTCMinutes() / 60)
         const topPosition = (slotStartHours - eventStartHours) * hourIncrement
-        const slotDurationHours = ((new Date(eventData.slots[i].end).getTime() - new Date(eventData.slots[i].start).getTime()) / 3600000) % 24
+        const slotDurationHours = ((parseUtcDateTime(eventData.slots[i].end).getTime() - slotStartDate.getTime()) / 3600000) % 24
         const slotHeight = slotDurationHours * hourIncrement
 
-        const slotWeekIndex = Math.trunc((slotStartDate - eventStartDate) / 604800000)
+        const slotWeekIndex = getUtcWeekIndex(eventData.startDate, eventData.slots[i].start)
         if (slotWeekIndex !== currentWeekIndex) continue;
         if (!eventData.slots[i].modules.length) {
             const slotButton = document.createElement("button")
@@ -250,8 +250,8 @@ function makeSlotLogic() {
 
             if (selectedSlot) {
                 if (dayOfSlotPanel) dayOfSlotPanel.value = selectedSlot.start.split("T")[0]
-                if (startTimeSlotPanel) startTimeSlotPanel.value = selectedSlot.start.split("T")[1]
-                if (endTimeSlotPanel) endTimeSlotPanel.value = selectedSlot.end.split("T")[1]
+                if (startTimeSlotPanel) startTimeSlotPanel.value = selectedSlot.start.slice(11, 16)
+                if (endTimeSlotPanel) endTimeSlotPanel.value = selectedSlot.end.slice(11, 16)
             }
 
             bindModulePanelInteractions()
@@ -337,33 +337,31 @@ function bindModulePanelInteractions() {
 function drawDateRow() {
     if (!eventData || !calendarDateRow || !calendarMonth) return
 
-    const startDateValue = new Date(eventData.startDate)
-    const weekStart = new Date(startDateValue)
-    weekStart.setDate(startDateValue.getDate() - ((startDateValue.getDay() + 6) % 7))
-    weekStart.setDate(weekStart.getDate() + (currentWeekIndex * 7))
+    const weekStart = getUtcWeekStart(eventData.startDate)
+    weekStart.setUTCDate(weekStart.getUTCDate() + (currentWeekIndex * 7))
 
     for (let i = 0; i < calendarDateRow.children.length; i++) {
         const outputDate = new Date(weekStart)
-        outputDate.setDate(weekStart.getDate() + i)
+        outputDate.setUTCDate(weekStart.getUTCDate() + i)
         const dayName = document.createElement("div")
         dayName.className = "calendarDayName"
         dayName.textContent = daysOfTheWeek[i]
         const dayNumber = document.createElement("div")
         dayNumber.className = "calendarDayNumber"
-        dayNumber.textContent = outputDate.getDate()
+        dayNumber.textContent = outputDate.getUTCDate()
         calendarDateRow.children[i].replaceChildren(dayName, dayNumber)
 
         if (i === 0) {
             const monthName = document.createElement("div")
             const fullMonthName = document.createElement("span")
             fullMonthName.className = "calendarMonthFull"
-            fullMonthName.textContent = monthsOfTheYear[outputDate.getMonth()]
+            fullMonthName.textContent = monthsOfTheYear[outputDate.getUTCMonth()]
             const shortMonthName = document.createElement("span")
             shortMonthName.className = "calendarMonthShort"
-            shortMonthName.textContent = shortMonthsOfTheYear[outputDate.getMonth()]
+            shortMonthName.textContent = shortMonthsOfTheYear[outputDate.getUTCMonth()]
             monthName.append(fullMonthName, shortMonthName)
             const year = document.createElement("div")
-            year.textContent = outputDate.getFullYear()
+            year.textContent = outputDate.getUTCFullYear()
             calendarMonth.replaceChildren(monthName, year)
         }
     }
@@ -526,7 +524,7 @@ else{
  * Shows both buttons if there are multiple weeks
  */
 function renderWeekChangeButtons() {
-    const maxWeekIndex = (Math.ceil((new Date(eventData.endDate)-new Date(eventData.startDate))/604800000))-1;
+    const maxWeekIndex = getUtcLastWeekIndex(eventData.startDate, eventData.endDate);
     if (maxWeekIndex === 0){
         // Only one week - hide both buttons
         weekButtonLeft.style.display = "none";

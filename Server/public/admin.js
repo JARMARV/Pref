@@ -208,8 +208,8 @@ async function renderEventSelector(){
             editEventName.value = eventData.eventName;
             editStartDate.value = start[0];
             editEndDate.value = end[0];
-            editStartTime.value = start[1];
-            editEndTime.value = end[1];
+            editStartTime.value = start[1].slice(0, 5);
+            editEndTime.value = end[1].slice(0, 5);
             eventEditingPanel.dataset.eventID = eventData.eventID
 
             eventEditingPanel.dataset.eventID = eventData.eventID;
@@ -333,8 +333,8 @@ function bindSlotCreation() {
     const eventStartTime = eventData.startDate.split("T");
     const eventEndTime = eventData.endDate.split("T");
     dayOfSlot.value = eventStartTime[0];
-    startTimeSlot.value = eventStartTime[1];
-    endTimeSlot.value = eventEndTime[1];
+    startTimeSlot.value = eventStartTime[1].slice(0, 5);
+    endTimeSlot.value = eventEndTime[1].slice(0, 5);
 
     const closeSlotCreationButton= document.getElementById("closeSlotCreationButton");
     if (closeSlotCreationButton){
@@ -352,18 +352,18 @@ function bindSlotCreation() {
         const slotDay = dayOfSlot?.value
         const slotStartTime = startTimeSlot?.value
         const slotEndTime = endTimeSlot?.value
-        
-        // Check for overlapping slots
-        for (let i = 0; i < eventData?.slots?.length; i++) {
-            if (!(new Date(eventData.slots[i].start) > new Date(slotDay +"T"+ slotEndTime) || new Date(eventData.slots[i].end) < new Date(slotDay +"T"+ slotStartTime))){
-                alert(getLocaleText("messages.slotOverlap"))
-                return
-            }
-        }
-        
+
         if (!slotDay || !slotStartTime || !slotEndTime) {
             alert(getLocaleText("messages.pleaseFillOutAllInformation"))
             return
+        }
+        
+        // Check for overlapping slots
+        for (let i = 0; i < eventData?.slots?.length; i++) {
+            if (!(parseUtcDateTime(eventData.slots[i].start) > parseUtcDateTime(`${slotDay}T${slotEndTime}`) || parseUtcDateTime(eventData.slots[i].end) < parseUtcDateTime(`${slotDay}T${slotStartTime}`))){
+                alert(getLocaleText("messages.slotOverlap"))
+                return
+            }
         }
         
         if (!(slotStartTime < slotEndTime) ) {
@@ -371,11 +371,11 @@ function bindSlotCreation() {
             return
         }
 
-        const slotStart = new Date(`${slotDay}T${slotStartTime}`);
-        const slotEnd = new Date(`${slotDay}T${slotEndTime}`);
+        const slotStart = parseUtcDateTime(`${slotDay}T${slotStartTime}`);
+        const slotEnd = parseUtcDateTime(`${slotDay}T${slotEndTime}`);
 
-        const eventStart = new Date(eventData.startDate);
-        const eventEnd = new Date(eventData.endDate);
+        const eventStart = parseUtcDateTime(eventData.startDate);
+        const eventEnd = parseUtcDateTime(eventData.endDate);
 
         if (slotStart < eventStart || slotEnd > eventEnd) {
             alert(getLocaleText("messages.slotOutsideEventBounds"));
@@ -400,8 +400,8 @@ function bindSlotCreation() {
         
         if (eventData) {
             eventData.slots.push({
-                start: slotDay + "T" + slotStartTime,
-                end: slotDay + "T" + slotEndTime,
+                start: slotStart.toISOString(),
+                end: slotEnd.toISOString(),
                 slotID: slotID,
                 modules: []
             })
@@ -443,8 +443,8 @@ function bindSlotSaving() {
             responseJson = await response.json()
 
             // Update local data with new slot times
-            eventData.slots[selectedSlotID].start = startTime;
-            eventData.slots[selectedSlotID].end = endTime;
+            eventData.slots[selectedSlotID].start = parseUtcDateTime(startTime).toISOString();
+            eventData.slots[selectedSlotID].end = parseUtcDateTime(endTime).toISOString();
 
             const moduleCount = eventData.slots[selectedSlotID].modules.length;
             
@@ -703,8 +703,8 @@ function bindCalendarSettings() {
             alert(getLocaleText("messages.pleaseFillOutAllInformation"))
             return
         }
-        const start = new Date(startDate.value + "T" + startTime.value);
-        const end = new Date(endDate.value + "T" + endTime.value);
+        const start = parseUtcDateTime(startDate.value + "T" + startTime.value);
+        const end = parseUtcDateTime(endDate.value + "T" + endTime.value);
         if (start > end){
             alert(getLocaleText("messages.eventEndsBeforeStarting"))
             return
@@ -786,8 +786,8 @@ function bindEventEditing() {
                 alert(getLocaleText("messages.pleaseFillOutAllInformation"))
                 return
             }
-            const startDate = new Date(editStartDate.value+"T" + editStartTime.value);
-            const endDate = new Date(editEndDate.value+"T" + editEndTime.value);
+            const startDate = parseUtcDateTime(editStartDate.value+"T" + editStartTime.value);
+            const endDate = parseUtcDateTime(editEndDate.value+"T" + editEndTime.value);
             if (startDate > endDate){
                 alert(getLocaleText("messages.eventEndsBeforeStarting"))
                 return
@@ -1074,9 +1074,9 @@ function drawCalendarTimeColumn() {
         return;
     }
     // Extract hours from event start/end times
-    const startTimeValue = eventData.startDate.split("T")[1].split(":");
-    const endTimeValue = eventData.endDate.split("T")[1].split(":");
-    const maxTimeSpan = (parseInt(endTimeValue[0]) + 1) - (parseInt(startTimeValue[0]) - 1);
+    const startHour = parseUtcDateTime(eventData.startDate).getUTCHours();
+    const endHour = parseUtcDateTime(eventData.endDate).getUTCHours();
+    const maxTimeSpan = (endHour + 1) - (startHour - 1);
     
     // Set calendar height based on number of hours
     mainCalendar.style.height = `${(maxTimeSpan * hourIncrement) + 100}px`;
@@ -1085,7 +1085,7 @@ function drawCalendarTimeColumn() {
     for (let i = 0; i < maxTimeSpan; i++) {
         const timeSlot = document.createElement("div");
         timeSlot.className = "calendarTimeSlot";
-        timeSlot.textContent = `${parseInt(startTimeValue[0]) + i}:00 `;
+        timeSlot.textContent = `${startHour + i}:00 `;
         calendarTimeColumn.append(timeSlot);
     }
 
@@ -1110,21 +1110,20 @@ function drawSlots() {
 
     // Render each slot
     for (let i = 0; i < eventData.slots.length; i++) {
-        const slotStartDate = new Date(eventData.slots[i].start);
-        const columnIndex = (slotStartDate.getDay() + 6) % 7; // Convert Sunday=0 to Monday=0
+        const slotStartDate = parseUtcDateTime(eventData.slots[i].start);
+        const columnIndex = (slotStartDate.getUTCDay() + 6) % 7; // Convert Sunday=0 to Monday=0
         const targetColumn = calendarColumns.children[columnIndex];
         if (!targetColumn) continue;
 
         // Calculate vertical position and height
-        const slotStartHours = slotStartDate.getHours() + 0.5 + (slotStartDate.getMinutes() / 60);
-        const eventStartHours = new Date(eventData.startDate).getHours();
+        const slotStartHours = slotStartDate.getUTCHours() + 0.5 + (slotStartDate.getUTCMinutes() / 60);
+        const eventStartHours = parseUtcDateTime(eventData.startDate).getUTCHours();
         const topPosition = (slotStartHours - eventStartHours) * hourIncrement;
-        const slotDurationHours = ((new Date(eventData.slots[i].end).getTime() - new Date(eventData.slots[i].start).getTime()) / 3600000) % 24;
+        const slotDurationHours = ((parseUtcDateTime(eventData.slots[i].end).getTime() - slotStartDate.getTime()) / 3600000) % 24;
         const slotHeight = slotDurationHours * hourIncrement;
 
         // Calculate which week this slot belongs to and skip if not current week
-        const eventStartDate = new Date(eventData.startDate);
-        const slotWeekIndex = Math.trunc(((slotStartDate - eventStartDate)/604800000));
+        const slotWeekIndex = getUtcWeekIndex(eventData.startDate, eventData.slots[i].start);
         if (slotWeekIndex !== currentWeekIndex) continue;
         
         // Create slot display - different styling for empty vs filled slots
@@ -1244,8 +1243,8 @@ function populateSlotEditingPanel(selectedSlot){
 
     if (selectedSlot) {
         if (dayOfSlotPanel) dayOfSlotPanel.value = selectedSlot.start.split("T")[0];
-        if (startTimeSlotPanel) startTimeSlotPanel.value = selectedSlot.start.split("T")[1];
-        if (endTimeSlotPanel) endTimeSlotPanel.value = selectedSlot.end.split("T")[1];
+        if (startTimeSlotPanel) startTimeSlotPanel.value = selectedSlot.start.slice(11, 16);
+        if (endTimeSlotPanel) endTimeSlotPanel.value = selectedSlot.end.slice(11, 16);
     }
 }
 
@@ -1449,25 +1448,28 @@ function drawDateRow() {
         console.log("error data needed to draw the calendar is missing");
         return;
     } 
+    const currentDate = new Date().toISOString().split("T")[0];
 
-    const eventStart = new Date(eventData.startDate);
-    const weekStart = new Date(eventStart);
-
-    // Set weekStart to Monday of eventStart week
-    weekStart.setDate(eventStart.getDate() - ((eventStart.getDay() + 6) % 7));
-    // Adjust weekStart to the currentWeek selected using currentWeekIndex
-    weekStart.setDate(weekStart.getDate() + (currentWeekIndex * 7));
+    const weekStart = getUtcWeekStart(eventData.startDate);
+    console.log(weekStart.toISOString().split("T")[0]);
+    weekStart.setUTCDate(weekStart.getUTCDate() + (currentWeekIndex * 7));
 
     // Populate each day column in the header
     for (let i = 0; i < calendarDateRow.children.length; i++) {
         const outputDate = new Date(weekStart);
-        outputDate.setDate(weekStart.getDate() + i);
+        outputDate.setUTCDate(weekStart.getUTCDate() + i);
+        if (outputDate.toISOString().split("T")[0] === currentDate) {
+            calendarDateRow.children[i].classList.add("currentDay");
+        }
+        else if (calendarDateRow.children[i].classList.contains("currentDay")) {
+            calendarDateRow.children[i].classList.remove("currentDay");
+        }
         const dayName = document.createElement("div");
         dayName.className = "calendarDayName";
         dayName.textContent = daysOfTheWeek[i];
         const dayNumber = document.createElement("div");
         dayNumber.className = "calendarDayNumber";
-        dayNumber.textContent = outputDate.getDate();
+        dayNumber.textContent = outputDate.getUTCDate();
         calendarDateRow.children[i].replaceChildren(dayName, dayNumber);
 
         // Update month display for the first day of the week
@@ -1475,13 +1477,13 @@ function drawDateRow() {
             const monthName = document.createElement("div");
             const fullMonthName = document.createElement("span");
             fullMonthName.className = "calendarMonthFull";
-            fullMonthName.textContent = monthsOfTheYear[outputDate.getMonth()];
+            fullMonthName.textContent = monthsOfTheYear[outputDate.getUTCMonth()];
             const shortMonthName = document.createElement("span");
             shortMonthName.className = "calendarMonthShort";
-            shortMonthName.textContent = shortMonthsOfTheYear[outputDate.getMonth()];
+            shortMonthName.textContent = shortMonthsOfTheYear[outputDate.getUTCMonth()];
             monthName.append(fullMonthName, shortMonthName);
             const year = document.createElement("div");
-            year.textContent = outputDate.getFullYear();
+            year.textContent = outputDate.getUTCFullYear();
             calendarMonth.replaceChildren(monthName, year);
         }
     }
@@ -1494,7 +1496,7 @@ function drawDateRow() {
  * Shows both buttons if there are multiple weeks
  */
 function renderWeekChangeButtons() {
-    const maxWeekIndex = (Math.ceil((new Date(eventData.endDate)-new Date(eventData.startDate))/604800000))-1;
+    const maxWeekIndex = getUtcLastWeekIndex(eventData.startDate, eventData.endDate);
     
     if (maxWeekIndex === 0){
         // Only one week - hide both buttons

@@ -1,4 +1,16 @@
+@font-face {
+    font-family: "DM Sans";
+    src: url("/fonts/DMSans_18pt-Medium.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
 
+@font-face {
+    font-family: "DM Sans";
+    src: url("/fonts/DMSans_18pt-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+}
 button{
     cursor:pointer;
     font:inherit;
@@ -40,9 +52,15 @@ body{
     min-height:100vh;
     display:flex;
     flex-direction:column;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400;
     overflow-x: hidden;
     overflow-y:auto;
+}
+[id$="Header"],[id$="Title"],
+.usersPanelHeader > div,.calendarDayName,#calendarMonth{
+    font-family:"DM Sans",sans-serif;
+    font-weight:600;
 }
 .siteFooter{
     width:calc(100% - 20px);
@@ -278,6 +296,14 @@ label{
     width:60px;
     height:40px;
     padding:5px;
+}
+.currentDay{
+    border-radius:50%;
+    height:auto;
+    aspect-ratio: 1/1;
+    box-shadow: 0 0 30px 2px var(--color-calendar-current-day);
+    background-color: rgba(0, 170, 255, 0.6);
+    border: 2px solid var(--color-calendar-current-day);
 }
 #userName,#organizationID,#password{
     width:200px;
@@ -688,8 +714,14 @@ html.svg-inverted svg:not(.no-invert),
     box-sizing: border-box;
     color:var(--color-text);
     justify-self: center;
-    align-self: center;
-    
+    align-self: stretch;
+    text-align: center;
+    display:flex;
+    flex-direction:column;
+    justify-content: center;
+    align-items: center;
+    margin:10px 0px;
+    box-sizing: border-box;
 }
 .calendarDayName{
     font-size: clamp(2rem, 2.5vw,2.5rem);
@@ -1158,7 +1190,7 @@ html.svg-inverted svg:not(.no-invert),
     padding:5px;
     border-radius: 10px;
     border:none;
-    height:100%;
+    height:auto;
     background-color: var(--color-accent-subtle);
     transition: background-color 0.3s ease , transform 0.3s ease;
 }
@@ -1300,7 +1332,14 @@ html.svg-inverted svg:not(.no-invert),
     background-color: var(--color-panel);
     border-radius: 10px;
     border:2px solid var(--color-background);
+}
+#userPanelButtonsContainer::before,#languageSelectionPanel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     box-shadow: 0 0 30px 2px var(--color-accent-medium);
+    z-index: -1;
 }
 #languageSelectionPanel{
     position: absolute;
@@ -1314,9 +1353,8 @@ html.svg-inverted svg:not(.no-invert),
     gap:10px;
     padding-top: 10px;
     flex-direction: column;
-    overflow-y: auto;
     scrollbar-gutter: stable both-edges;
-    box-shadow: 0 0 30px 2px var(--color-accent-medium);
+
 }
 #languageButton{
     height:40px;
@@ -1395,7 +1433,7 @@ html.svg-inverted svg:not(.no-invert),
         padding-left:4px;
     }
     #calendarMonth{
-        font-size:clamp(1.4rem, 3.5vw, 1.7rem);
+        font-size:1.1rem;
         padding:0 2px;
     }
     .calendarMonthFull{
@@ -1508,6 +1546,13 @@ html.svg-inverted svg:not(.no-invert),
     }
     .usersPanelHeader{
         padding:4px;
+    }
+    .currentDay{
+        aspect-ratio:auto; 
+    }
+    .calendarDaySlot{
+        margin:20px 0px;
+        padding:0px 5px;
     }
 }
 
